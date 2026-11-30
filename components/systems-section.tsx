@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState, type KeyboardEvent } from 'react'
+import { X } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
 import { useLens, type Lens } from '@/lib/lens-context'
 import { t } from '@/lib/translations'
@@ -37,8 +38,18 @@ function SystemRow({
 }) {
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-expanded={isSelected}
+      aria-controls={isSelected ? 'system-spec' : undefined}
       onClick={onSelect}
-      className={`w-full text-left py-3.5 px-4 rounded-xl border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group cursor-pointer ${
+      onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onSelect()
+        }
+      }}
+      className={`w-full text-left py-3.5 px-4 rounded-xl border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 ${
         isSelected
           ? 'bg-white/[0.05] border-white/20 shadow-lg shadow-white/[0.02]'
           : 'bg-transparent border-transparent hover:bg-white/[0.02] hover:border-white/[0.06]'
@@ -101,7 +112,7 @@ function SystemRow({
 
         <div className="flex items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 font-mono text-[11px] text-zinc-500 shrink-0">
           <span className="text-xs text-zinc-400 group-hover:text-white transition-colors flex items-center justify-end gap-1 min-w-0 sm:min-w-[6.5rem]">
-            {isSelected ? (lang === 'es' ? 'Inspeccionando' : 'Inspecting') : (lang === 'es' ? 'Ver Ficha' : 'View Spec')}
+            {isSelected ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Ver detalle' : 'View details')}
             <span className={`inline-block transition-transform duration-200 ${isSelected ? 'translate-x-1 text-white' : 'group-hover:translate-x-1'}`}>
               →
             </span>
@@ -198,16 +209,21 @@ function SpecSheet({
   lens,
   lang,
   liveStats,
+  onClose,
 }: {
   system: SystemProject
   lens: Lens
   lang: 'es' | 'en'
   liveStats?: ProjectLiveStats
+  onClose: () => void
 }) {
   const prodSpec = PRODUCT_SPECS[system.id]
 
   return (
-    <div className="p-6 rounded-2xl bg-black/40 border border-white/10 shadow-2xl relative overflow-hidden transition-all duration-300">
+    <div
+      id="system-spec"
+      className="scroll-mt-24 p-6 rounded-2xl bg-black/40 border border-white/10 shadow-2xl relative overflow-hidden transition-all duration-300"
+    >
       
       {/* SpecSheet Header: Title + Active Perspective Badge */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
@@ -246,21 +262,31 @@ function SpecSheet({
           </h3>
         </div>
 
-        {/* Global Lens Status Indicator (Driven by Header Master Switch) */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.03] self-start sm:self-auto text-xs font-mono">
-          <span
-            className={`w-2 h-2 rounded-full ${
-              lens === 'product'
-                ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
-                : 'bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]'
-            }`}
-          />
-          <span className="text-zinc-400">
-            {lang === 'es' ? 'Perspectiva:' : 'Perspective:'}
-          </span>
-          <span className="font-semibold text-white">
-            {lens === 'product' ? t(lang, 'systems.lens_product') : t(lang, 'systems.lens_arch')}
-          </span>
+        {/* Lens status + close */}
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-mono">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                lens === 'product'
+                  ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
+                  : 'bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]'
+              }`}
+            />
+            <span className="text-zinc-400">
+              {lang === 'es' ? 'Perspectiva:' : 'Perspective:'}
+            </span>
+            <span className="font-semibold text-white">
+              {lens === 'product' ? t(lang, 'systems.lens_product') : t(lang, 'systems.lens_arch')}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={lang === 'es' ? 'Cerrar ficha técnica' : 'Close spec sheet'}
+            className="p-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-zinc-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
       </div>
 
@@ -305,46 +331,6 @@ function SpecSheet({
                 {prodSpec ? prodSpec.highlight[lang] : system.tagline[lang]}
               </span>
             </div>
-
-            {/* Product Context Action Button */}
-            {system.links.demo ? (
-              <a
-                href={system.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 hover:border-emerald-500/50 text-emerald-300 hover:text-white text-xs font-mono font-medium transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group shadow-sm shadow-emerald-500/10"
-              >
-                <span>🚀</span>
-                <span>
-                  {lang === 'es' ? 'Explorar Experiencia en Vivo (Demo)' : 'Launch Live Product Demo'}
-                </span>
-                <span className="text-xs text-emerald-400 group-hover:translate-x-0.5 transition-transform">↗</span>
-              </a>
-            ) : system.links.github ? (
-              <a
-                href={system.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 text-zinc-300 hover:text-white text-xs font-mono font-medium transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group"
-              >
-                <span>📦</span>
-                <span>
-                  {lang === 'es' ? 'Inspeccionar Repositorio & Documentación' : 'Inspect Repository & Documentation'}
-                </span>
-                <span className="text-xs text-zinc-400 group-hover:translate-x-0.5 transition-transform">↗</span>
-              </a>
-            ) : (
-              <a
-                href="#contact"
-                className="w-full py-2.5 px-3 rounded-lg border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/15 text-amber-300 hover:text-white text-xs font-mono font-medium transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group"
-              >
-                <span>💬</span>
-                <span>
-                  {lang === 'es' ? 'Consultar por Implementación y Alcance' : 'Inquire for Implementation & Scope'}
-                </span>
-                <span className="text-xs text-amber-400 group-hover:translate-x-0.5 transition-transform">→</span>
-              </a>
-            )}
           </div>
         ) : (
           /* ARCHITECTURE LENS CONTENT */
@@ -438,12 +424,17 @@ function SpecSheet({
 
 export function SystemsSection() {
   const { lang } = useLanguage()
-  const [selected, setSelected] = useState<string>(systems[0].id)
+  const [selected, setSelected] = useState<string | null>(null)
   const { lens } = useLens()
   const { getStats, isLive: hasAnyLiveSync } = useLiveStats()
 
-  const selectedSystem = systems.find((s) => s.id === selected)!
-  const selectedLiveStats = getStats(selectedSystem.id)
+  const selectedSystem = selected ? systems.find((s) => s.id === selected) : undefined
+  const selectedLiveStats = selectedSystem ? getStats(selectedSystem.id) : undefined
+
+  useEffect(() => {
+    if (!selected) return
+    document.getElementById('system-spec')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [selected])
 
   return (
     <section id="systems" className="pt-14 pb-24 scroll-mt-20">
@@ -471,20 +462,23 @@ export function SystemsSection() {
               key={s.id}
               system={s}
               isSelected={s.id === selected}
-              onSelect={() => setSelected(s.id)}
+              onSelect={() => setSelected((current) => (current === s.id ? null : s.id))}
               lang={lang}
               liveStats={getStats(s.id)}
             />
           ))}
         </div>
 
-        {/* Spec Sheet Inspector */}
-        <SpecSheet
-          system={selectedSystem}
-          lens={lens}
-          lang={lang}
-          liveStats={selectedLiveStats}
-        />
+        {/* Spec Sheet Inspector (expanded on demand) */}
+        {selectedSystem && (
+          <SpecSheet
+            system={selectedSystem}
+            lens={lens}
+            lang={lang}
+            liveStats={selectedLiveStats}
+            onClose={() => setSelected(null)}
+          />
+        )}
       </div>
     </section>
   )

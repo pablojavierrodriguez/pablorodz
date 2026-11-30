@@ -459,93 +459,108 @@ export const education = {
   ],
 }
 
-// ─── DESIGN PILLARS (Universal & Agnostic) ───────────────────────────────────
-export interface DesignPillar {
+// ─── BUSINESS STAGES (Scenarios & Decisions) ─────────────────────────────────
+export interface BusinessStage {
+  id: string
+  number: string
+  badge: { es: string; en: string }
+  title: { es: string; en: string }
+  decision: { es: string; en: string }
+  tradeoff: { es: string; en: string }
+  metric: { es: string; en: string }
+}
+
+export const stages: BusinessStage[] = [
+  {
+    id: 'startup-01',
+    number: '01',
+    badge: { es: 'Fase 0→1 · Startups', en: '0→1 Phase · Startups' },
+    title: { es: 'Velocidad de validación', en: 'Validation speed' },
+    decision: {
+      es: 'Monolito modular sobre infraestructura simple: validar la propuesta antes de escalar.',
+      en: 'A modular monolith on simple infrastructure: validate the proposal before scaling.',
+    },
+    tradeoff: {
+      es: 'La escala masiva se posterga; los límites entre módulos se mantienen limpios.',
+      en: 'Massive scale waits; module boundaries stay clean.',
+    },
+    metric: { es: 'Time-to-value < 3 semanas', en: 'Time-to-value < 3 weeks' },
+  },
+  {
+    id: 'enterprise-noc',
+    number: '02',
+    badge: { es: 'Escala Enterprise · Operación crítica', en: 'Enterprise Scale · Critical Ops' },
+    title: { es: 'Continuidad operativa', en: 'Operational continuity' },
+    decision: {
+      es: 'Integración event-driven con una fuente única de registro y contratos claros entre sistemas.',
+      en: 'Event-driven integration with a single source of record and clear contracts between systems.',
+    },
+    tradeoff: {
+      es: 'Más validación y observabilidad antes de cada salida a producción.',
+      en: 'More validation and observability before every production release.',
+    },
+    metric: { es: '−25% MTTR · 130k+ incidentes/mes', en: '−25% MTTR · 130k+ incidents/mo' },
+  },
+  {
+    id: 'local-first-ai',
+    number: '03',
+    badge: { es: 'Privacidad & IA · Local-first', en: 'Privacy & AI · Local-first' },
+    title: { es: 'Datos bajo control del usuario', en: 'Data under user control' },
+    decision: {
+      es: 'Arquitectura local-first conectada a agentes vía MCP; la nube queda como respaldo cifrado opcional.',
+      en: 'A local-first architecture wired to agents via MCP; the cloud stays as an optional encrypted backup.',
+    },
+    tradeoff: {
+      es: 'Sincronizar entre dispositivos exige cifrar en el cliente (AES-GCM).',
+      en: 'Cross-device sync requires client-side encryption (AES-GCM).',
+    },
+    metric: { es: 'Adopción < 60s vía npx', en: 'Adoption < 60s via npx' },
+  },
+]
+
+// ─── PRINCIPLES (How I work) ─────────────────────────────────────────────────
+export interface Principle {
   id: string
   number: string
   title: { es: string; en: string }
-  body: { es: string; en: string }
-  productProposal: { es: string; en: string }
-  archRecommendation: { es: string; en: string }
-  relatedAdrId: string
-  relatedLabel: { es: string; en: string }
+  line: { es: string; en: string }
 }
 
-export const principles: DesignPillar[] = [
+export const principles: Principle[] = [
   {
-    id: 'data-autonomy',
+    id: 'open-standards',
     number: '01',
-    title: { es: 'Interoperabilidad y Estándares Abiertos', en: 'Open Standards & Interoperability' },
-    body: {
-      es: 'Priorizamos interfaces limpias y estándares abiertos para evitar dependencias innecesarias. Desacoplar las piezas clave permite que el producto evolucione con libertad y que los datos sigan bajo control del negocio.',
-      en: 'We prioritize clean interfaces and open standards to avoid unnecessary lock-in. Decoupling core capabilities allows the product to evolve freely while keeping data under business control.',
+    title: { es: 'Interoperabilidad y estándares abiertos', en: 'Open standards & interoperability' },
+    line: {
+      es: 'Interfaces limpias y formatos abiertos (Markdown, SQLite, OpenAPI) antes de acoplar un proveedor.',
+      en: 'Clean interfaces and open formats (Markdown, SQLite, OpenAPI) before coupling to a vendor.',
     },
-    productProposal: {
-      es: 'Evitar costos cautivos y asegurar que la información del usuario sea siempre portable y accesible.',
-      en: 'Avoid captive vendor costs and ensure user data remains portable and accessible at all times.',
-    },
-    archRecommendation: {
-      es: 'Definir adaptadores e interfaces basadas en formatos estándar (Markdown, SQLite, OpenAPI) antes de acoplar proveedores.',
-      en: 'Define adapters and open-format interfaces (Markdown, SQLite, OpenAPI) before coupling to specific vendors.',
-    },
-    relatedAdrId: 'local-first-ai',
-    relatedLabel: { es: 'Relacionado: ADR-003 (Local-First)', en: 'Related: ADR-003 (Local-First)' },
   },
   {
-    id: 'dual-layer-protocols',
+    id: 'humans-and-agents',
     number: '02',
-    title: { es: 'Diseño para Personas y Agentes', en: 'Design for Humans & Agents' },
-    body: {
-      es: 'Hoy los productos no solo se usan desde una pantalla; también interactúan con agentes de IA y automatizaciones. Proponemos construir experiencias claras para las personas apoyadas en contratos bien definidos (APIs, CLI, MCP).',
-      en: 'Modern products are not just used through screens; they also interact with AI agents and automations. We propose building clear human experiences backed by well-defined contracts (APIs, CLI, MCP).',
+    title: { es: 'Diseño para personas y agentes', en: 'Design for humans & agents' },
+    line: {
+      es: 'Una misma lógica de dominio, expuesta a personas por la UI y a agentes por contratos tipados (MCP, REST).',
+      en: 'One domain logic, exposed to people through the UI and to agents through typed contracts (MCP, REST).',
     },
-    productProposal: {
-      es: 'Multiplicar el valor del producto permitiendo que el usuario opere tanto desde la interfaz visual como desde su asistente de IA.',
-      en: 'Multiply product value by letting users work seamlessly from both the visual UI and their AI assistants.',
-    },
-    archRecommendation: {
-      es: 'Exponer la misma lógica de dominio mediante contratos tipados (JSON-RPC, MCP, REST) consumibles por humanos y máquinas.',
-      en: 'Expose core domain logic through typed contracts (JSON-RPC, MCP, REST) consumable by both humans and machines.',
-    },
-    relatedAdrId: 'local-first-ai',
-    relatedLabel: { es: 'Aplicado en: gripm & gripm-playbook', en: 'Applied in: gripm & gripm-playbook' },
   },
   {
-    id: 'resilient-simplicity',
+    id: 'purposeful-simplicity',
     number: '03',
-    title: { es: 'Simplicidad con Propósito', en: 'Purposeful Simplicity' },
-    body: {
-      es: 'El mejor diseño suele ser el más simple que resuelve el problema con solidez. Evitar complejidad innecesaria acelera la entrega de valor hoy y facilita la evolución del sistema mañana.',
-      en: 'The best design is often the simplest one that reliably solves the problem. Avoiding unnecessary complexity accelerates value delivery today and makes system evolution easier tomorrow.',
+    title: { es: 'Simplicidad con propósito', en: 'Purposeful simplicity' },
+    line: {
+      es: 'La solución más simple que resuelve el problema con solidez; escalar solo cuando la demanda real lo justifique.',
+      en: 'The simplest solution that reliably solves the problem; scale only when real demand justifies it.',
     },
-    productProposal: {
-      es: 'Concentrar el esfuerzo en resolver el problema real del usuario y validar impacto antes de escalar la inversión.',
-      en: 'Focus effort on solving the real user problem and validating impact before scaling investment.',
-    },
-    archRecommendation: {
-      es: 'Empezar con una arquitectura modular simple y extraer servicios distribuidos solo cuando la demanda real lo justifique.',
-      en: 'Start with a clean modular architecture and extract distributed services only when real demand justifies it.',
-    },
-    relatedAdrId: 'startup-01',
-    relatedLabel: { es: 'Relacionado: ADR-001 (Fase 0→1)', en: 'Related: ADR-001 (0→1 Phase)' },
   },
   {
-    id: 'systems-thinking',
+    id: 'end-to-end',
     number: '04',
-    title: { es: 'Alineación entre Negocio, UX y Operación', en: 'Business, UX & Operations Alignment' },
-    body: {
-      es: 'Los mayores desafíos rara vez están en un componente aislado, sino en cómo se conectan el negocio, la experiencia de uso y la operación diaria. Acompañar el flujo de punta a punta ayuda a que las soluciones generen impacto medible.',
-      en: 'The biggest challenges rarely live in an isolated component, but in how business, UX, and daily operations connect. Supporting the end-to-end flow helps solutions deliver measurable impact.',
+    title: { es: 'Alineación entre negocio, UX y operación', en: 'Business, UX & operations alignment' },
+    line: {
+      es: 'Diseñar el flujo de punta a punta, no el componente aislado: el impacto se mide donde opera el sistema.',
+      en: 'Design the end-to-end flow, not the isolated component: impact is measured where the system operates.',
     },
-    productProposal: {
-      es: 'Diseñar flujos pensados para las personas que operan el sistema todos los días, reduciendo fricción y tiempos de respuesta.',
-      en: 'Design workflows around the people operating the system daily, reducing friction and response times.',
-    },
-    archRecommendation: {
-      es: 'Asegurar trazabilidad, manejo de errores claro y desacoplamiento asíncrono en las integraciones críticas.',
-      en: 'Ensure observability, clear error recovery, and async decoupling across mission-critical integrations.',
-    },
-    relatedAdrId: 'enterprise-noc',
-    relatedLabel: { es: 'Relacionado: ADR-002 (Operación Crítica)', en: 'Related: ADR-002 (Critical Ops)' },
   },
 ]

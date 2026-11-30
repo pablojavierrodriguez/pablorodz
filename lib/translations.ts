@@ -59,7 +59,7 @@ export const translations = {
     },
     principles: {
       title: 'Principios de Ingeniería & Producto',
-      subtitle: 'Recomendaciones técnicas y propuestas de producto orientadas a construir soluciones con impacto y valor real.',
+      subtitle: 'Tres etapas de negocio y cuatro principios que guían cómo encaro cada proyecto.',
     },
     contact: {
       title: '¿Construimos algo juntos?',
@@ -145,7 +145,7 @@ export const translations = {
     },
     principles: {
       title: 'Engineering & Product Principles',
-      subtitle: 'Technical recommendations and product proposals focused on building impactful, value-driven solutions.',
+      subtitle: 'Three business stages and four principles that guide how I approach every project.',
     },
     contact: {
       title: "Let's build something together.",
