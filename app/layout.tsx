@@ -128,10 +128,6 @@ const jsonLd = {
           '@type': 'CollegeOrUniversity',
           name: 'Universidad Nacional de Lomas de Zamora (UNLZ)',
         },
-        {
-          '@type': 'CollegeOrUniversity',
-          name: 'Universidad Tecnológica Nacional (UTN)',
-        },
       ],
       knowsAbout: [
         'Solution Architecture',
