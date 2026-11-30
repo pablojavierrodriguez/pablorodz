@@ -162,7 +162,7 @@ export function Hero() {
                   ? 'Retrato y resumen de perfil interactivo'
                   : 'Interactive portrait and profile snapshot'
               }
-              className="relative w-full max-w-[440px] h-[340px] sm:h-[380px] md:h-[420px] flex items-center justify-center select-none"
+              className="relative w-full max-w-[440px] h-[375px] sm:h-[380px] md:h-[420px] flex items-center justify-center select-none"
             >
               {/* STATE 1: RESTING (Clean Portrait Node with Orbital Rings) */}
               <div
@@ -412,7 +412,7 @@ export function Hero() {
                 </div>
 
                 {/* Card Footer */}
-                <div className="flex items-center justify-between pt-2 border-t border-white/[0.05] font-mono text-[9px] sm:text-[10px] text-zinc-500">
+                <div className="hidden sm:flex items-center justify-between pt-2 border-t border-white/[0.05] font-mono text-[9px] sm:text-[10px] text-zinc-500">
                   <span>
                     {lang === 'es'
                       ? 'Clic en cada fila para ir a la sección'
