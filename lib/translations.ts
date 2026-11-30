@@ -43,11 +43,9 @@ export const translations = {
     },
     chronicle: {
       title: 'Experiencia',
-      subtitle: 'Evolución de roles, sistemas construidos y casos de impacto medible.',
+      subtitle: 'Trayectoria en arquitectura, producto y operaciones críticas.',
       linkedin_cta: 'Perfil completo en LinkedIn →',
       current: 'Actual',
-      former: 'Anterior',
-      outcomes_label: 'Resultados:',
     },
     education: {
       title: 'Formación & Credenciales',
@@ -129,11 +127,9 @@ export const translations = {
     },
     chronicle: {
       title: 'Experience',
-      subtitle: 'Evolution of roles, systems built, and measurable impact cases.',
+      subtitle: 'A track record across architecture, product, and critical operations.',
       linkedin_cta: 'Full profile on LinkedIn →',
       current: 'Current',
-      former: 'Former',
-      outcomes_label: 'Outcomes:',
     },
     education: {
       title: 'Education & Credentials',

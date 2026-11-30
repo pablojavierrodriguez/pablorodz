@@ -212,220 +212,102 @@ export const systems: SystemProject[] = [
   },
 ]
 
-// ─── ENTERPRISE IMPACT CASES (Architectural Chronicle) ────────────────────────
-export interface EnterpriseCase {
+// ─── PROFESSIONAL EXPERIENCE (Chronological timeline) ─────────────────────────
+export interface ExperienceEntry {
   id: string
-  title: { es: string; en: string }
-  period: string
-  role: { es: string; en: string }
-  company: string
-  description: { es: string; en: string }
-  outcomes: { es: string; en: string }[]
-  tags: string[]
-}
-
-export const enterpriseCases: EnterpriseCase[] = [
-  {
-    id: 'netops-migration',
-    title: { es: 'Migración NetOps & Ticketing OSS', en: 'NetOps & OSS Ticketing Migration' },
-    period: '2025',
-    role: { es: 'Project Lead & Product Owner', en: 'Project Lead & Product Owner' },
-    company: 'Personal (Telecom)',
-    description: {
-      es: 'Lideré end-to-end el proyecto de migración del sistema de tickets OSS (ITSM, BMC Helix + NetOps) para 3,500+ usuarios y 130,000+ incidentes mensuales.',
-      en: 'Led end-to-end the migration project of the OSS ticketing system (ITSM, BMC Helix + NetOps) for 3,500+ users and 130,000+ monthly incidents.',
-    },
-    outcomes: [
-      {
-        es: '130,000+ incidentes gestionados por mes en el nuevo sistema',
-        en: '130,000+ monthly incidents managed in the new platform',
-      },
-      {
-        es: 'Implementado en tiempo récord con alta tasa de adopción',
-        en: 'Delivered in record time with high organizational adoption',
-      },
-      {
-        es: 'Sin interrupción de operaciones críticas durante la migración',
-        en: 'Zero disruption to mission-critical operations during migration',
-      },
-    ],
-    tags: ['ITSM', 'Enterprise Migration', 'Change Management', 'OSS'],
-  },
-  {
-    id: 'digital-noc',
-    title: { es: 'Digital NOC Initiative', en: 'Digital NOC Initiative' },
-    period: '2024 - Presente',
-    role: { es: 'Technical Product Owner', en: 'Technical Product Owner' },
-    company: 'Personal (Telecom)',
-    description: {
-      es: 'Arquitecté e implementé la automatización de procesos manuales de gestión de incidentes de red, reduciendo la dependencia de intervención humana en operaciones repetibles.',
-      en: 'Architected and implemented automation of manual network incident management processes, reducing dependency on human intervention for repeatable operations.',
-    },
-    outcomes: [
-      {
-        es: '+30% de automatización de procesos → MTTR -25%',
-        en: '+30% process automation → -25% MTTR reduction',
-      },
-      {
-        es: '-20% de FTE necesarios en operaciones de assurance',
-        en: '-20% manual FTE effort required in assurance operations',
-      },
-      {
-        es: 'Reducción medible de MTTD y mejora de NPS de operaciones',
-        en: 'Measurable MTTD reduction and improved operations NPS',
-      },
-    ],
-    tags: ['Automation', 'AI/ML Integration', 'Operational Excellence', 'NOC'],
-  },
-  {
-    id: 'cross-oss',
-    title: { es: 'Convergencia OSS: Proyecto CROSS', en: 'OSS Convergence: CROSS Project' },
-    period: '2019 - 2021',
-    role: { es: 'Sr. Analista de Mejora Continua', en: 'Sr. Continuous Improvement Analyst' },
-    company: 'Telecom Argentina',
-    description: {
-      es: 'Lideré la unificación del sistema de tickets post-fusión Telecom + Cablevisión. Un solo sistema de gestión de incidentes/problemas/cambios para toda la operación convergente.',
-      en: 'Led the unification of the ticketing system post-merger Telecom + Cablevisión. A single incident/problem/change management system for the entire converged operation.',
-    },
-    outcomes: [
-      {
-        es: '+30% de eficiencia en procesos cross-empresa',
-        en: '+30% efficiency across cross-company operational processes',
-      },
-      {
-        es: 'Implementado en CTO y operaciones regionales sin disrupciones',
-        en: 'Rolled out across CTO and regional operations with zero disruption',
-      },
-      {
-        es: '3,500+ usuarios migrados a sistema unificado',
-        en: '3,500+ users migrated to a single unified platform',
-      },
-    ],
-    tags: ['Enterprise Integration', 'Post-Merger', 'Process Design', 'ITSM'],
-  },
-  {
-    id: 'usability-transformation',
-    title: { es: 'Transformación de Usabilidad OSS', en: 'OSS Usability Transformation' },
-    period: '2023',
-    role: { es: 'Product Manager & Product Owner', en: 'Product Manager & Product Owner' },
-    company: 'Telecom Argentina',
-    description: {
-      es: 'Lideré el rediseño del producto OSS principal mejorando experiencia de usuario e indicadores operacionales. Transformación agile del equipo completo implementada en paralelo.',
-      en: 'Led the redesign of the main OSS product improving user experience and operational indicators. Full-team agile transformation implemented in parallel.',
-    },
-    outcomes: [
-      {
-        es: 'KPI de usabilidad clave +25%',
-        en: '+25% improvement in core usability KPI',
-      },
-      {
-        es: 'Velocidad de sprints del equipo +30% de eficiencia',
-        en: '+30% sprint delivery efficiency across the product team',
-      },
-      {
-        es: 'Transformación agile completa del equipo de producto',
-        en: 'End-to-end agile transformation of the product organization',
-      },
-    ],
-    tags: ['UX Research', 'Product Design', 'User Advocacy', 'Agile Transformation'],
-  },
-]
-
-// ─── PROFESSIONAL EXPERIENCE (Chronological roles) ────────────────────────────
-export interface Role {
   title: { es: string; en: string }
   company: string
   period: { es: string; en: string }
-  isCurrent: boolean
-  highlights: { es: string; en: string }[]
+  isCurrent?: boolean
+  summary: { es: string; en: string }
+  outcomes?: { es: string; en: string }[]
 }
 
-export const roles: Role[] = [
+export const experience: ExperienceEntry[] = [
   {
+    id: 'solutions-architect',
     title: { es: 'Arquitecto de Soluciones', en: 'Solutions Architect' },
     company: 'Personal',
     period: { es: 'Jun 2026 - Presente', en: 'Jun 2026 - Present' },
     isCurrent: true,
-    highlights: [
+    summary: {
+      es: 'Arquitectura de soluciones OSS (tickets, órdenes y workflows): límites entre plataformas, contratos de integración y evolución hacia TM Forum ODA.',
+      en: 'OSS solution architecture (tickets, orders, and workflows): platform boundaries, integration contracts, and evolution toward TM Forum ODA.',
+    },
+    outcomes: [
       {
-        es: 'Definición de arquitecturas de solución para el dominio OSS, Inventario y Assurance, con foco en Tickets, Órdenes y Workflows, transformando necesidades de negocio en soluciones escalables.',
-        en: 'Defining solution architectures across the OSS, Inventory, and Assurance domain, focused on Tickets, Orders, and Workflows, transforming business needs into scalable solutions.',
-      },
-      {
-        es: 'Referente arquitectónico del dominio: definición de responsabilidades de sistemas, contratos de integración y límites funcionales entre aplicaciones y plataformas.',
-        en: 'Domain architectural lead: defining system boundaries, integration contracts, component responsibilities, and data flows across platforms.',
-      },
-      {
-        es: 'Evolución de capacidades OSS alineadas a TM Forum Open Digital Architecture (ODA), Autonomous Networks y automatización operativa impulsada por IA.',
-        en: 'Driving OSS evolution aligned with TM Forum Open Digital Architecture (ODA), Autonomous Networks, and AI-driven operational automation.',
+        es: '130k+ incidentes/mes sobre el dominio',
+        en: '130k+ monthly incidents across the domain',
       },
     ],
   },
   {
-    title: { es: 'Technical Product Owner: OSS Core', en: 'Technical Product Owner: OSS Core' },
+    id: 'technical-product-owner',
+    title: { es: 'Technical Product Owner · OSS Core', en: 'Technical Product Owner · OSS Core' },
     company: 'Personal',
-    period: { es: 'Dic 2025 - Jun 2026', en: 'Dec 2025 - Jun 2026' },
-    isCurrent: false,
-    highlights: [
-      {
-        es: 'Ownership end-to-end de la ticketera OSS core para operaciones críticas de red; alineación de roadmap con OKRs operativos mediante discovery y arquitectura modular.',
-        en: 'End-to-end ownership of the core OSS ticketing platform for critical network operations; roadmap alignment with operational OKRs via discovery and modular architecture.',
-      },
-      {
-        es: 'Gobernanza técnica y mitigación de deuda técnica en BMC Helix ITSM + NetOps + integraciones con el ecosistema OSS.',
-        en: 'Technical governance and technical debt mitigation across BMC Helix ITSM + NetOps + OSS integrations.',
-      },
-      {
-        es: 'Resultado 2026: +30% automatización ITSM → reducción del 25% en MTTR.',
-        en: 'Outcome 2026: +30% ITSM automation → 25% reduction in MTTR.',
-      },
+    period: { es: 'Mar 2023 - Jun 2026', en: 'Mar 2023 - Jun 2026' },
+    summary: {
+      es: 'Ownership end-to-end de la ticketera OSS core (BMC Helix ITSM + NetOps), incluida la migración de la app core en 2025 sin interrumpir la operación.',
+      en: 'End-to-end ownership of the core OSS ticketing platform (BMC Helix ITSM + NetOps), including the 2025 core app migration without operational disruption.',
+    },
+    outcomes: [
+      { es: '+30% automatización ITSM → MTTR −25%', en: '+30% ITSM automation → −25% MTTR' },
+      { es: '−20% FTE en assurance (2024)', en: '−20% assurance FTE (2024)' },
     ],
   },
   {
+    id: 'business-analyst-po',
     title: { es: 'Sr. Business Analyst & Product Owner', en: 'Sr. Business Analyst & Product Owner' },
-    company: 'Telecom Argentina',
-    period: { es: 'Feb 2022 - Dic 2025', en: 'Feb 2022 - Dec 2025' },
-    isCurrent: false,
-    highlights: [
-      {
-        es: '2025: Lideré el proyecto de reemplazo y migración de la app core OSS para la transformación digital de redes y plataformas.',
-        en: '2025: Led the replacement and migration of the core OSS app for digital transformation across networks and platforms.',
-      },
-      {
-        es: '2024: Automatización operativa con mejoras en MTTD, MTTR y NPS; reducción del 20% de FTE en aseguramiento.',
-        en: '2024: Operational automation driving improvements in MTTD, MTTR, NPS, and a 20% FTE reduction in assurance operations.',
-      },
-      {
-        es: '2023: Rediseño integral de producto (+25% KPI de usabilidad) y transformación ágil full-team (+30% eficiencia de sprints).',
-        en: '2023: Comprehensive product redesign (+25% usability KPIs) and full-team agile transformation (+30% sprint efficiency).',
-      },
+    company: 'Personal',
+    period: { es: 'Feb 2022 - Feb 2023', en: 'Feb 2022 - Feb 2023' },
+    summary: {
+      es: 'Discovery basado en datos y priorización del backlog técnico y funcional entre negocio, ingeniería y operaciones.',
+      en: 'Data-driven discovery and technical/functional backlog prioritization across business, engineering, and operations.',
+    },
+    outcomes: [
+      { es: '+25% KPI de usabilidad', en: '+25% usability KPI' },
+      { es: '+30% eficiencia de sprints', en: '+30% sprint efficiency' },
     ],
   },
   {
+    id: 'process-analyst',
     title: { es: 'Analista Sr. de Procesos y Mejora Continua', en: 'Sr. Continuous Improvement & Process Analyst' },
-    company: 'Telecom Argentina',
-    period: { es: 'Jun 2019 - Feb 2022', en: 'Jun 2019 - Feb 2022' },
-    isCurrent: false,
-    highlights: [
+    company: 'Personal',
+    period: { es: 'Jun 2019 - Ene 2022', en: 'Jun 2019 - Jan 2022' },
+    summary: {
+      es: 'Convergencia post-fusión Telecom + Cablevisión: un único sistema de tickets para la operación combinada.',
+      en: 'Post-merger Telecom + Cablevisión convergence: a single ticketing system for the combined operation.',
+    },
+    outcomes: [
       {
-        es: 'Implementación y arquitectura de procesos y sistemas convergentes post-fusión Telecom/Cablevisión para 3500+ usuarios en el ecosistema OSS.',
-        en: 'Implementation and architecture of converged post-merger Telecom/Cablevisión processes and systems for 3,500+ users in the OSS ecosystem.',
-      },
-      {
-        es: 'Referente de procesos y agente de cambio organizacional.',
-        en: 'Process reference and organizational change agent during cross-company convergence.',
+        es: '3.500+ usuarios migrados sin interrupciones',
+        en: '3,500+ users migrated with zero disruption',
       },
     ],
   },
   {
+    id: 'mediavint',
     title: { es: 'Co-fundador', en: 'Co-founder' },
     company: 'Mediavint',
     period: { es: 'Abr 2020 - Abr 2021', en: 'Apr 2020 - Apr 2021' },
-    isCurrent: false,
-    highlights: [
+    summary: {
+      es: 'En paralelo: consultoría en comunicación y estrategia digital para emprendedores en etapa temprana.',
+      en: 'In parallel: digital strategy and communication consulting for early-stage founders.',
+    },
+  },
+  {
+    id: 'cablevision',
+    title: { es: 'Mejora continua, scripting y atención técnica', en: 'Continuous improvement, scripting & technical support' },
+    company: 'Cablevisión · Fibertel',
+    period: { es: '2008 - 2019', en: '2008 - 2019' },
+    summary: {
+      es: 'Tres roles en once años: procesos y mejora continua, scripting y atención técnica B2C.',
+      en: 'Three roles across eleven years: process improvement, scripting, and B2C technical support.',
+    },
+    outcomes: [
       {
-        es: 'Consultoría estratégica en comunicación y estrategia digital para emprendedores en etapa temprana.',
-        en: 'Strategic consulting in digital strategy and product communication for early-stage entrepreneurs.',
+        es: 'Rediseño de atención técnica: mejora de FCR y AHT',
+        en: 'Technical support redesign: better FCR and AHT',
       },
     ],
   },
