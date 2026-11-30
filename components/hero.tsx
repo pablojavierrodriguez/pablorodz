@@ -337,13 +337,13 @@ export function Hero() {
                     <div className="flex flex-col gap-0.5">
                       <span className="text-xs font-semibold text-zinc-100">
                         {lang === 'es'
-                          ? 'Product Owner & Project Lead · Telecom'
-                          : 'Product Owner & Project Lead · Telecom'}
+                          ? 'Technical Product Owner · OSS Core'
+                          : 'Technical Product Owner · OSS Core'}
                       </span>
                       <span className="font-mono text-[9px] sm:text-[10px] text-zinc-400">
                         {lang === 'es'
-                          ? 'Ticketing OSS (ITSM, BMC Helix) y liderazgo de migración crítica'
-                          : 'OSS Ticketing (ITSM, BMC Helix) & critical migration leadership'}
+                          ? 'Ticketing OSS (BMC Helix ITSM + NetOps) y migración core 2025'
+                          : 'OSS Ticketing (BMC Helix ITSM + NetOps) & 2025 core migration'}
                       </span>
                     </div>
                     <span className="font-mono text-[9px] sm:text-[10px] text-zinc-300 bg-white/[0.05] border border-white/10 px-2 py-0.5 rounded-md shrink-0">

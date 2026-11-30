@@ -322,12 +322,6 @@ export const education = {
       period: '2015',
       status: { es: 'Completado', en: 'Completed' },
     },
-    {
-      degree: { es: 'Ingeniería en Sistemas de Información', en: 'Systems Engineering' },
-      institution: 'Universidad Tecnológica Nacional (UTN)',
-      period: '2017',
-      status: { es: 'En Pausa', en: 'On Hold' },
-    },
   ],
   certifications: [
     'Introduction to Model Context Protocol (MCP) · Anthropic',

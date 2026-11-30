@@ -53,7 +53,7 @@ export const translations = {
       certs: 'Certificaciones',
       continuous: 'Aprendizaje continuo',
       continuous_text:
-        'Arquitectura de sistemas, desarrollo web, agentes autónomos y metodologías de liderazgo: la versatilidad y la curiosidad intelectual son ventajas competitivas reales.',
+        'Estudios parciales de Ingeniería en Sistemas (UTN) y formación autodidacta en arquitectura, desarrollo web y agentes autónomos. La versatilidad y la curiosidad intelectual son ventajas competitivas reales.',
     },
     principles: {
       title: 'Principios de Ingeniería & Producto',
@@ -137,7 +137,7 @@ export const translations = {
       certs: 'Certifications',
       continuous: 'Continuous learning',
       continuous_text:
-        'Systems architecture, web development, autonomous agents, and leadership methodologies: versatility and intellectual curiosity are real competitive advantages.',
+        'Partial Systems Engineering studies (UTN) plus self-taught work in architecture, web development, and autonomous agents. Versatility and intellectual curiosity are real competitive advantages.',
     },
     principles: {
       title: 'Engineering & Product Principles',
