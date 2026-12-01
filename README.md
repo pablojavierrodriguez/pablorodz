@@ -1,8 +1,9 @@
-# /pablorodz — Personal Website & Systems Monograph
+# /pablorodz — Personal Site
 
-> **Open-source digital presence, living system index, and architectural chronicle of Pablo Javier Rodríguez (Solutions Architect & Digital Products Builder).**
+> **Profile summary and contact page for Pablo Javier Rodríguez (Solutions Architect & Digital Products Builder).**
 
 [![Production Website](https://img.shields.io/badge/Live_Site-pablorodz.vercel.app-emerald?style=for-the-badge&logo=vercel&logoColor=white)](https://pablorodz.vercel.app)
+[![Release](https://img.shields.io/badge/release-v1.0.0-emerald?style=for-the-badge)](CHANGELOG.md)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-pablorodz-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pablojavierrodriguez/pablorodz)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=nextdotjs)](https://nextjs.org/)
@@ -18,14 +19,15 @@
 
 ## 🏛️ Architectural Overview
 
-This repository hosts the personal website and portfolio for **Pablo Javier Rodríguez**. Unlike conventional developer portfolios or generic landing pages, it is designed as an **Architectural Monograph & Living System Index** that showcases systems thinking, product depth, and engineering leadership.
+This repository hosts the personal site for **Pablo Javier Rodríguez**: a concise profile summary, the systems he builds, and a direct way to get in touch.
 
 ### Key Capabilities
 
-- **Living System Index:** A curated, interactive index of public open-source tools ([`gripm`](https://github.com/pablojavierrodriguez/gripm), [`gripm-playbook`](https://github.com/pablojavierrodriguez/gripm-playbook)), private enterprise systems (`c3admin`), and incubating projects (`DOM`).
+- **Profile Summary:** Editorial hero with an interactive snapshot of current scope, previous role, and active products.
+- **Systems Index:** A curated, interactive index of public open-source tools ([`gripm`](https://github.com/pablojavierrodriguez/gripm), [`gripm-playbook`](https://github.com/pablojavierrodriguez/gripm-playbook)), private enterprise systems (`c3admin`), and incubating projects (`DOM`).
 - **Dual-Lens Toggle:** Allows visitors to view every system from either a **Product Lens** (value proposition, operational impact, and live demo) or an **Architecture Lens** (system topology schematic, full tech stack, and protocol contracts).
-- **Architectural Chronicle:** A career trajectory structured around systems built, transformations led, and measurable operational outcomes (e.g., Telecom / Personal OSS ecosystem serving 130K+ incidents/month, +30% automation, -25% MTTR).
-- **Universal Design Pillars:** Four foundational principles for resilient, vendor-independent, human-and-machine-friendly digital products.
+- **Experience Timeline:** Six roles from the 2026 CV, with dates and outcome metrics taken from the source document.
+- **Engineering & Product Principles:** Three business stages and four one-line principles.
 - **Native Bilingual i18n (ES / EN):** Automatic browser language detection with persistent client toggle and Spanish fallback.
 - **Live Dynamic Telemetry:** Real-time GitHub stars and npm download metrics aggregated via edge endpoint (`/api/live-stats`) with stale-while-revalidate caching and graceful resilience fallbacks.
 - **Single Source of Truth (`lib/content.ts`):** All professional data, project specifications, career roles, and credentials are decoupled from the presentation layer.
@@ -60,9 +62,9 @@ This repository hosts the personal website and portfolio for **Pablo Javier Rodr
                     │               (Production Next.js 16)                  │
                     ├───────────────────────────┬────────────────────────────┤
                     │   Static Pre-rendered UI  │  Edge Serverless APIs      │
-                    │   - Dual-Lens System Index│  - /api/live-stats         │
-                    │   - Architectural Archive │  - /opengraph-image        │
-                    │   - Bilingual Monograph   │  - /sitemap.xml            │
+                    │   - Profile & Systems     │  - /api/live-stats         │
+                    │   - Experience Timeline   │  - /opengraph-image        │
+                    │   - Bilingual UI          │  - /sitemap.xml            │
                     └───────────────────────────┴────────────────────────────┘
 ```
 
@@ -90,7 +92,7 @@ This repository hosts the personal website and portfolio for **Pablo Javier Rodr
 
 2. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Run the local development server:
