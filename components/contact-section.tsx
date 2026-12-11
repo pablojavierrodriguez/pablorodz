@@ -62,63 +62,80 @@ export function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Direct Channels */}
-          <div className="lg:col-span-5 rounded-lg border border-hairline-strong bg-surface-1 p-5 sm:p-6 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-2">
-                  Email
-                </p>
-                <div className="flex items-center justify-between gap-3">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="inline-flex items-center gap-2 font-mono text-sm text-ink-primary hover:text-accent transition-colors break-all"
-                  >
-                    <MailIcon size={15} className="text-ink-muted shrink-0" />
-                    <span>{profile.email}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer shrink-0"
-                  >
-                    {copiedEmail ? <CheckIcon size={12} className="text-positive" /> : <CopyIcon size={12} />}
-                    <span>{copiedEmail ? (lang === 'es' ? 'Copiado' : 'Copied') : (lang === 'es' ? 'Copiar' : 'Copy')}</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-hairline">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-2">
-                  {lang === 'es' ? 'Zona horaria' : 'Timezone'}
-                </p>
-                <p className="text-xs font-mono text-ink-secondary">
-                  {lang === 'es'
-                    ? 'UTC-3 · Solapamiento horario completo con EE. UU. y Américas'
-                    : 'UTC-3 · Full US & Americas business-hours overlap'}
-                </p>
+          <div className="lg:col-span-5 rounded-lg border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden flex flex-col">
+            <div className="flex-1 flex flex-col justify-center px-5 py-4">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
+                Email
+              </p>
+              <div className="flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-ink-primary hover:text-accent transition-colors break-all"
+                >
+                  <MailIcon size={14} className="text-ink-muted shrink-0" />
+                  <span>{profile.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer shrink-0"
+                >
+                  {copiedEmail ? <CheckIcon size={12} className="text-positive" /> : <CopyIcon size={12} />}
+                  <span>{copiedEmail ? (lang === 'es' ? 'Copiado' : 'Copied') : (lang === 'es' ? 'Copiar' : 'Copy')}</span>
+                </button>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-hairline flex flex-wrap items-center gap-4 font-mono text-xs">
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-accent hover:text-accent-hover transition-colors"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRightIcon size={13} />
-              </a>
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
-              >
-                <span>GitHub</span>
-                <ArrowUpRightIcon size={13} />
-              </a>
+            <div className="flex-1 flex flex-col justify-center px-5 py-4">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
+                {lang === 'es' ? 'Zona horaria' : 'Timezone'}
+              </p>
+              <p className="font-mono text-xs text-ink-secondary">
+                {lang === 'es'
+                  ? 'UTC-3 · Solapamiento horario completo con EE. UU. y Américas'
+                  : 'UTC-3 · Full US & Americas business-hours overlap'}
+              </p>
             </div>
+
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-between gap-3 px-5 py-4 hover:bg-surface-2/60 transition-colors group"
+            >
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
+                  LinkedIn
+                </p>
+                <p className="font-mono text-xs text-ink-primary group-hover:text-accent transition-colors truncate">
+                  linkedin.com/in/pablojavierrodriguez
+                </p>
+              </div>
+              <ArrowUpRightIcon
+                size={14}
+                className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
+              />
+            </a>
+
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-between gap-3 px-5 py-4 hover:bg-surface-2/60 transition-colors group"
+            >
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
+                  GitHub
+                </p>
+                <p className="font-mono text-xs text-ink-primary group-hover:text-accent transition-colors truncate">
+                  github.com/pablojavierrodriguez
+                </p>
+              </div>
+              <ArrowUpRightIcon
+                size={14}
+                className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
+              />
+            </a>
           </div>
 
           {/* Right: Where I fit best */}
