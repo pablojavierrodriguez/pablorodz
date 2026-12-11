@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useLanguage } from '@/lib/language-context'
 import { useTheme } from '@/lib/theme-context'
-import { profile, systems } from '@/lib/content'
+import { profile } from '@/lib/content'
 import { openSiteSpecs } from '@/components/site-specs-modal'
 import {
   ArrowRightIcon,
@@ -62,7 +62,6 @@ export function CommandPalette() {
   const [copiedEmail, setCopiedEmail] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
-  const gripm = systems[0]
 
   const closePalette = useCallback(() => {
     setIsOpen(false)
@@ -232,26 +231,14 @@ export function CommandPalette() {
         },
       },
       {
-        id: 'link-gripm-gh',
-        title: 'gripm · GitHub',
-        subtitle: 'github.com/pablojavierrodriguez/gripm',
+        id: 'link-github',
+        title: 'GitHub',
+        subtitle: 'github.com/pablojavierrodriguez',
         group: 'links',
         external: true,
-        keywords: ['github', 'gripm', 'repo', 'code'],
+        keywords: ['github', 'profile', 'repos', 'code'],
         perform: () => {
-          if (gripm.links.github) window.open(gripm.links.github, '_blank', 'noopener,noreferrer')
-          closePalette()
-        },
-      },
-      {
-        id: 'link-gripm-npm',
-        title: '@gripm/board · npm',
-        subtitle: 'npmjs.com/package/@gripm/board',
-        group: 'links',
-        external: true,
-        keywords: ['npm', 'gripm', 'package'],
-        perform: () => {
-          if (gripm.links.npm) window.open(gripm.links.npm, '_blank', 'noopener,noreferrer')
+          window.open(profile.links.github, '_blank', 'noopener,noreferrer')
           closePalette()
         },
       },
@@ -269,7 +256,7 @@ export function CommandPalette() {
       },
     ]
     return list
-  }, [lang, theme, copiedEmail, gripm.links.github, gripm.links.npm, scrollTo, toggleTheme, setLang, closePalette])
+  }, [lang, theme, copiedEmail, scrollTo, toggleTheme, setLang, closePalette])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
