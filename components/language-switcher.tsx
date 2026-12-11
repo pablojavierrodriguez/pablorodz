@@ -7,8 +7,9 @@ export function LanguageSwitcher() {
 
   return (
     <button
+      type="button"
       onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-      className="px-2.5 py-1 rounded-md text-xs font-mono font-medium border border-white/10 text-zinc-400 hover:text-white hover:border-white/20 transition-all cursor-pointer"
+      className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 px-2.5 py-1.5 rounded-[2px] text-xs font-mono font-medium border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer"
       aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
     >
       {lang === 'es' ? 'EN' : 'ES'}

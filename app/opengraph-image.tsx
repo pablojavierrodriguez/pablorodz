@@ -18,80 +18,46 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0d0f14',
-          backgroundImage:
-            'radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%), radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.1) 0%, transparent 45%)',
+          backgroundColor: '#151413',
           padding: '56px 64px',
           boxSizing: 'border-box',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          color: '#f4f4f5',
+          border: '1px solid rgba(235, 232, 224, 0.14)',
+          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          color: '#ebe8e0',
           position: 'relative',
         }}
       >
-        {/* Top Header Bar */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             width: '100%',
+            paddingBottom: '20px',
+            borderBottom: '1px solid rgba(235, 232, 224, 0.14)',
           }}
         >
-          {/* Status Badge */}
-          <div
+          <span
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.28)',
-              borderRadius: '9999px',
-              padding: '8px 18px',
-            }}
-          >
-            <div
-              style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: '#10b981',
-                marginRight: '10px',
-              }}
-            />
-            <span
-              style={{
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                color: '#34d399',
-                textTransform: 'uppercase',
-              }}
-            >
-              Sistemas · Producto · Arquitectura
-            </span>
-          </div>
-
-          {/* Monogram / Handle Badge */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '10px',
-              padding: '6px 16px',
-              color: '#f4f4f5',
-              fontSize: 16,
-              fontWeight: 700,
+              fontSize: 15,
+              fontWeight: 600,
               fontFamily: 'monospace',
+              color: '#ebe8e0',
             }}
           >
-            <span style={{ color: '#10b981', marginRight: '2px' }}>/</span>
-            <span>{profile.handle}</span>
-          </div>
+            /{profile.handle}
+          </span>
+          <span
+            style={{
+              fontSize: 13,
+              fontFamily: 'monospace',
+              color: '#9e9a91',
+            }}
+          >
+            Argentina · {profile.location.timezone}
+          </span>
         </div>
 
-        {/* Center Main Hero */}
         <div
           style={{
             display: 'flex',
@@ -100,42 +66,39 @@ export default async function Image() {
             marginBottom: '12px',
           }}
         >
-          {/* Main Title */}
           <div
             style={{
               display: 'flex',
-              fontSize: 56,
-              fontWeight: 800,
+              fontSize: 58,
+              fontWeight: 600,
               lineHeight: 1.08,
-              letterSpacing: '-0.03em',
-              color: '#ffffff',
+              letterSpacing: '-0.025em',
+              color: '#ebe8e0',
               marginBottom: '12px',
+              fontFamily: 'Georgia, serif',
             }}
           >
             {profile.name}
           </div>
 
-          {/* Subtitle / Role */}
           <div
             style={{
               display: 'flex',
-              fontSize: 24,
-              fontWeight: 600,
-              color: '#34d399',
-              letterSpacing: '-0.01em',
+              fontSize: 22,
+              fontWeight: 500,
+              color: '#d97c38',
               marginBottom: '18px',
             }}
           >
             {profile.role.es}
           </div>
 
-          {/* Core Thesis (synchronized with lib/content.ts) */}
           <div
             style={{
               display: 'flex',
               fontSize: 18,
               lineHeight: 1.55,
-              color: '#a1a1aa',
+              color: '#b8b3a8',
               maxWidth: '980px',
             }}
           >
@@ -143,90 +106,77 @@ export default async function Image() {
           </div>
         </div>
 
-        {/* Bottom Stats & Pillars Bar */}
         <div
           style={{
             display: 'flex',
             width: '100%',
-            justifyContent: 'space-between',
+            border: '1px solid rgba(235, 232, 224, 0.14)',
+            backgroundColor: '#1d1c1a',
           }}
         >
-          {/* Card 1 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(255, 255, 255, 0.025)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '12px',
-              padding: '14px 18px',
+              flex: 1,
+              padding: '16px 20px',
+              borderRight: '1px solid rgba(235, 232, 224, 0.14)',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px' }}>
+            <span style={{ fontSize: 22, fontWeight: 600, color: '#ebe8e0', fontFamily: 'monospace' }}>
               3,500+
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
+            <span style={{ fontSize: 12, color: '#9e9a91', marginTop: '4px' }}>
               Usuarios en Sistemas Críticos OSS
             </span>
           </div>
 
-          {/* Card 2 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(16, 185, 129, 0.05)',
-              border: '1px solid rgba(16, 185, 129, 0.2)',
-              borderRadius: '12px',
-              padding: '14px 18px',
+              flex: 1,
+              padding: '16px 20px',
+              borderRight: '1px solid rgba(235, 232, 224, 0.14)',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#34d399', marginBottom: '4px' }}>
+            <span style={{ fontSize: 22, fontWeight: 600, color: '#d97c38', fontFamily: 'monospace' }}>
               130k+ / mes
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
+            <span style={{ fontSize: 12, color: '#9e9a91', marginTop: '4px' }}>
               Incidentes ITSM · -25% MTTR
             </span>
           </div>
 
-          {/* Card 3 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(99, 102, 241, 0.05)',
-              border: '1px solid rgba(99, 102, 241, 0.2)',
-              borderRadius: '12px',
-              padding: '14px 18px',
+              flex: 1,
+              padding: '16px 20px',
+              borderRight: '1px solid rgba(235, 232, 224, 0.14)',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#818cf8', marginBottom: '4px' }}>
+            <span style={{ fontSize: 22, fontWeight: 600, color: '#ebe8e0', fontFamily: 'monospace' }}>
               gripm &amp; MCP
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
+            <span style={{ fontSize: 12, color: '#9e9a91', marginTop: '4px' }}>
               Tooling Open Source &amp; Agentes IA
             </span>
           </div>
 
-          {/* Card 4 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(255, 255, 255, 0.025)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '12px',
-              padding: '14px 18px',
+              flex: 1,
+              padding: '16px 20px',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px' }}>
+            <span style={{ fontSize: 22, fontWeight: 600, color: '#ebe8e0', fontFamily: 'monospace' }}>
               End-to-End
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
+            <span style={{ fontSize: 12, color: '#9e9a91', marginTop: '4px' }}>
               Negocio, Producto &amp; Arquitectura
             </span>
           </div>

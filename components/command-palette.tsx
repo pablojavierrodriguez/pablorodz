@@ -2,24 +2,23 @@
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import {
-  Search,
-  Layers,
-  Briefcase,
-  Compass,
-  Mail,
-  Terminal,
-  Copy,
-  Check,
-  ExternalLink,
-  Globe,
-  Sliders,
-  X,
-  CornerDownLeft,
-  Command,
-  Sparkles,
-  Cpu,
-  Zap,
-} from 'lucide-react'
+  SearchIcon,
+  LayersIcon,
+  BriefcaseIcon,
+  CompassIcon,
+  MailIcon,
+  TerminalIcon,
+  CopyIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  GlobeIcon,
+  SlidersIcon,
+  CloseIcon,
+  ReturnIcon,
+  CommandIcon,
+  CpuIcon,
+  BoltIcon,
+} from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
 import { useLens } from '@/lib/lens-context'
 
@@ -34,7 +33,6 @@ export interface CommandPaletteAction {
   perform: () => void | Promise<void>
 }
 
-// Programmatic trigger helper for any component in the app
 export function openCommandPalette() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('pablorodz:open-palette'))
@@ -48,16 +46,16 @@ export function CommandPaletteTrigger({ className = '' }: { className?: string }
     <button
       type="button"
       onClick={openCommandPalette}
-      className={`group inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-mono border border-white/10 bg-white/[0.04] text-zinc-300 hover:text-white hover:border-white/20 hover:bg-white/[0.08] transition-all cursor-pointer ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 min-h-[36px] sm:min-h-0 px-2 py-1 rounded-[2px] text-[10px] sm:text-[11px] font-mono border border-hairline bg-canvas text-ink-secondary hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer ${className}`}
       aria-label={lang === 'es' ? 'Abrir paleta de comandos (Ctrl+K)' : 'Open command palette (Cmd+K)'}
       title={lang === 'es' ? 'Buscar / Paleta de comandos (Ctrl+K)' : 'Search / Command palette (Cmd+K)'}
     >
-      <Search className="w-3 h-3 text-zinc-400 group-hover:text-emerald-400 transition-colors shrink-0" />
-      <span className="hidden xl:inline text-zinc-400 group-hover:text-zinc-200">
+      <SearchIcon size={12} className="text-ink-muted shrink-0" />
+      <span className="hidden xl:inline text-ink-secondary">
         {lang === 'es' ? 'Buscar' : 'Search'}
       </span>
-      <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1 py-0.2 rounded bg-white/[0.08] text-[9px] text-zinc-400 border border-white/[0.08] font-mono">
-        <Command className="w-2.5 h-2.5" />
+      <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1 py-0.5 rounded-[2px] bg-surface-1 text-[9px] text-ink-muted border border-hairline font-mono">
+        <CommandIcon size={10} />
         <span>K</span>
       </kbd>
     </button>
@@ -72,7 +70,7 @@ export function CommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const [feedback, setFeedback] = useState<{
-    type: 'info' | 'success' | 'terminal'
+    type: 'info' | 'success' | 'terminal' | 'error'
     message: string
   } | null>(null)
 
@@ -86,7 +84,6 @@ export function CommandPalette() {
     setFeedback(null)
   }, [])
 
-  // Listen for global keyboard shortcuts: Cmd+K, Ctrl+K, and '/'
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const isInput =
@@ -94,21 +91,18 @@ export function CommandPalette() {
         e.target instanceof HTMLTextAreaElement ||
         (e.target instanceof HTMLElement && e.target.isContentEditable)
 
-      // Cmd+K or Ctrl+K
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setIsOpen((prev) => !prev)
         return
       }
 
-      // '/' when not in an input
       if (e.key === '/' && !isInput && !isOpen) {
         e.preventDefault()
         setIsOpen(true)
         return
       }
 
-      // Escape to close
       if (e.key === 'Escape' && isOpen) {
         e.preventDefault()
         closePalette()
@@ -128,7 +122,6 @@ export function CommandPalette() {
     }
   }, [isOpen, closePalette])
 
-  // Focus input when opened and lock background scroll
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
@@ -141,7 +134,6 @@ export function CommandPalette() {
     }
   }, [isOpen])
 
-  // Scroll to section helper
   const navigateTo = useCallback(
     (selector: string) => {
       closePalette()
@@ -155,7 +147,6 @@ export function CommandPalette() {
     [closePalette]
   )
 
-  // Copy email helper
   const handleCopyEmail = useCallback(async () => {
     const email = 'pabjrodriguez@gmail.com'
     try {
@@ -165,29 +156,35 @@ export function CommandPalette() {
         type: 'success',
         message:
           lang === 'es'
-            ? '✓ Email copiado: pabjrodriguez@gmail.com'
-            : '✓ Email copied: pabjrodriguez@gmail.com',
+            ? `Email copiado: ${email}`
+            : `Email copied: ${email}`,
       })
       setTimeout(() => {
         setCopied(false)
         closePalette()
       }, 1200)
     } catch {
-      window.location.href = `mailto:${email}`
-      closePalette()
+      setFeedback({
+        type: 'error',
+        message:
+          lang === 'es'
+            ? `No se pudo copiar al portapapeles. Email directo: ${email}`
+            : `Clipboard unavailable. Direct email: ${email}`,
+      })
     }
   }, [lang, closePalette])
 
-  // Actions registry
   const actions: CommandPaletteAction[] = useMemo(() => {
     return [
-      // Navigation
       {
         id: 'nav-systems',
         title: lang === 'es' ? 'Ir a Sistemas & Desarrollos' : 'Go to Systems & Projects',
-        subtitle: lang === 'es' ? 'gripm, telecom OSS, arquitecturas y demos' : 'gripm, telecom OSS, architectures and demos',
+        subtitle:
+          lang === 'es'
+            ? 'gripm, telecom OSS, arquitecturas y demos'
+            : 'gripm, telecom OSS, architectures and demos',
         group: 'navigation',
-        icon: <Layers className="w-4 h-4 text-emerald-400" />,
+        icon: <LayersIcon size={15} className="text-lens-product" />,
         keywords: ['systems', 'sistemas', 'gripm', 'proyectos', 'projects', 'demos', '#systems'],
         badge: '#systems',
         perform: () => navigateTo('#systems'),
@@ -195,9 +192,12 @@ export function CommandPalette() {
       {
         id: 'nav-chronicle',
         title: lang === 'es' ? 'Ir a Experiencia & Trayectoria' : 'Go to Chronicle & Experience',
-        subtitle: lang === 'es' ? 'Telecom Argentina, roles, liderazgo y métricas' : 'Telecom Argentina, leadership and metrics',
+        subtitle:
+          lang === 'es'
+            ? 'Telecom Argentina, roles, liderazgo y métricas'
+            : 'Telecom Argentina, leadership and metrics',
         group: 'navigation',
-        icon: <Briefcase className="w-4 h-4 text-sky-400" />,
+        icon: <BriefcaseIcon size={15} className="text-lens-arch" />,
         keywords: ['experience', 'experiencia', 'trayectoria', 'chronicle', 'telecom', '#experience'],
         badge: '#experience',
         perform: () => navigateTo('#experience'),
@@ -205,9 +205,12 @@ export function CommandPalette() {
       {
         id: 'nav-principles',
         title: lang === 'es' ? 'Ir a Principios de Ingeniería' : 'Go to Engineering Principles',
-        subtitle: lang === 'es' ? 'Criterios de diseño, arquitectura y producto' : 'Architecture, system design and product criteria',
+        subtitle:
+          lang === 'es'
+            ? 'Criterios de diseño, arquitectura y producto'
+            : 'Architecture, system design and product criteria',
         group: 'navigation',
-        icon: <Compass className="w-4 h-4 text-amber-400" />,
+        icon: <CompassIcon size={15} className="text-accent" />,
         keywords: ['principles', 'principios', 'engineering', 'arquitectura', '#principles'],
         badge: '#principles',
         perform: () => navigateTo('#principles'),
@@ -215,15 +218,16 @@ export function CommandPalette() {
       {
         id: 'nav-contact',
         title: lang === 'es' ? 'Ir a Contacto & Consultoría' : 'Go to Contact & Advisory',
-        subtitle: lang === 'es' ? 'Email directo, agenda y colaboración' : 'Direct email, advisory and partnership',
+        subtitle:
+          lang === 'es'
+            ? 'Email directo, agenda y colaboración'
+            : 'Direct email, advisory and partnership',
         group: 'navigation',
-        icon: <Mail className="w-4 h-4 text-indigo-400" />,
+        icon: <MailIcon size={15} className="text-ink-primary" />,
         keywords: ['contact', 'contacto', 'email', 'hablemos', '#contact', 'hire'],
         badge: '#contact',
         perform: () => navigateTo('#contact'),
       },
-
-      // Preferences
       {
         id: 'pref-toggle-lens',
         title:
@@ -243,9 +247,9 @@ export function CommandPalette() {
               ? 'Ver métricas de negocio, valor y problemas resueltos'
               : 'View business metrics, value and problems solved',
         group: 'preferences',
-        icon: <Sliders className="w-4 h-4 text-purple-400" />,
+        icon: <SlidersIcon size={15} className="text-lens-arch" />,
         keywords: ['lens', 'lente', 'product', 'arch', 'arquitectura', 'producto', 'toggle'],
-        badge: lens === 'product' ? 'PM → ARCH' : 'ARCH → PM',
+        badge: lens === 'product' ? 'PM -> ARCH' : 'ARCH -> PM',
         perform: () => {
           toggleLens()
           setFeedback({
@@ -253,11 +257,11 @@ export function CommandPalette() {
             message:
               lens === 'product'
                 ? lang === 'es'
-                  ? '📐 Lente cambiada a Arquitectura'
-                  : '📐 Lens switched to Architecture'
+                  ? 'Lente cambiada a Arquitectura'
+                  : 'Lens switched to Architecture'
                 : lang === 'es'
-                  ? '🎯 Lente cambiada a Producto'
-                  : '🎯 Lens switched to Product',
+                  ? 'Lente cambiada a Producto'
+                  : 'Lens switched to Product',
           })
           setTimeout(closePalette, 800)
         },
@@ -265,35 +269,38 @@ export function CommandPalette() {
       {
         id: 'pref-toggle-lang',
         title:
-          lang === 'es'
-            ? 'Switch language to English'
-            : 'Cambiar idioma a Español',
+          lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a Español',
         subtitle:
           lang === 'es'
             ? 'Switch entire portfolio content to English'
             : 'Cambiar todo el contenido del portfolio a Español',
         group: 'preferences',
-        icon: <Globe className="w-4 h-4 text-cyan-400" />,
+        icon: <GlobeIcon size={15} className="text-ink-secondary" />,
         keywords: ['language', 'idioma', 'english', 'español', 'translate', 'en', 'es'],
-        badge: lang === 'es' ? 'ES → EN' : 'EN → ES',
+        badge: lang === 'es' ? 'ES -> EN' : 'EN -> ES',
         perform: () => {
           const nextLang = lang === 'es' ? 'en' : 'es'
           setLang(nextLang)
           setFeedback({
             type: 'info',
-            message: nextLang === 'en' ? '🌐 Language set to English' : '🌐 Idioma configurado en Español',
+            message:
+              nextLang === 'en'
+                ? 'Language set to English'
+                : 'Idioma configurado en Español',
           })
           setTimeout(closePalette, 800)
         },
       },
-
-      // Quick Links
       {
         id: 'quick-copy-email',
         title: lang === 'es' ? 'Copiar Email Directo' : 'Copy Direct Email',
         subtitle: 'pabjrodriguez@gmail.com',
         group: 'quickLinks',
-        icon: copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-zinc-400" />,
+        icon: copied ? (
+          <CheckIcon size={15} className="text-lens-product" />
+        ) : (
+          <CopyIcon size={15} className="text-ink-secondary" />
+        ),
         keywords: ['email', 'correo', 'copy', 'copiar', 'pabjrodriguez@gmail.com'],
         badge: 'Clipboard',
         perform: handleCopyEmail,
@@ -301,9 +308,12 @@ export function CommandPalette() {
       {
         id: 'quick-github',
         title: 'GitHub · @pablojavierrodriguez',
-        subtitle: lang === 'es' ? 'Repositorios abiertos, código de gripm y agentes' : 'Open-source repositories, gripm codebase and agents',
+        subtitle:
+          lang === 'es'
+            ? 'Repositorios abiertos, código de gripm y agentes'
+            : 'Open-source repositories, gripm codebase and agents',
         group: 'quickLinks',
-        icon: <ExternalLink className="w-4 h-4 text-zinc-400" />,
+        icon: <ExternalLinkIcon size={15} className="text-ink-secondary" />,
         keywords: ['github', 'gh', 'code', 'repo', 'open source'],
         badge: 'github.com',
         perform: () => {
@@ -314,9 +324,12 @@ export function CommandPalette() {
       {
         id: 'quick-linkedin',
         title: 'LinkedIn · Pablo Javier Rodríguez',
-        subtitle: lang === 'es' ? 'Perfil profesional, validaciones y red' : 'Professional profile, endorsements and network',
+        subtitle:
+          lang === 'es'
+            ? 'Perfil profesional, validaciones y red'
+            : 'Professional profile, endorsements and network',
         group: 'quickLinks',
-        icon: <ExternalLink className="w-4 h-4 text-sky-400" />,
+        icon: <ExternalLinkIcon size={15} className="text-ink-secondary" />,
         keywords: ['linkedin', 'in', 'red', 'cv', 'profile'],
         badge: 'linkedin.com',
         perform: () => {
@@ -324,14 +337,12 @@ export function CommandPalette() {
           closePalette()
         },
       },
-
-      // Terminal / Easter Eggs
       {
         id: 'term-ping',
         title: 'ping',
         subtitle: 'Measure edge runtime latency',
         group: 'terminal',
-        icon: <Zap className="w-4 h-4 text-emerald-400" />,
+        icon: <BoltIcon size={15} className="text-lens-product" />,
         keywords: ['ping', 'latency', 'edge', 'pong', 'network'],
         badge: 'Terminal',
         perform: () => {
@@ -346,7 +357,7 @@ export function CommandPalette() {
         title: 'sudo hire',
         subtitle: 'Elevated priority contact dispatch',
         group: 'terminal',
-        icon: <Sparkles className="w-4 h-4 text-amber-400" />,
+        icon: <TerminalIcon size={15} className="text-accent" />,
         keywords: ['sudo', 'hire', 'contract', 'recruiting', 'priority'],
         badge: 'Terminal',
         perform: () => {
@@ -364,13 +375,13 @@ export function CommandPalette() {
         title: 'sysinfo',
         subtitle: 'Runtime environment & architectural stack',
         group: 'terminal',
-        icon: <Cpu className="w-4 h-4 text-indigo-400" />,
+        icon: <CpuIcon size={15} className="text-lens-arch" />,
         keywords: ['sysinfo', 'stack', 'specs', 'info', 'nextjs', 'turbopack'],
         badge: 'Terminal',
         perform: () => {
           setFeedback({
             type: 'terminal',
-            message: 'Next.js 16 Turbo Edge, TypeScript, Lucide, Tailwind 4',
+            message: 'Next.js 16 Turbo Edge · TypeScript · Tailwind 4 · Fraunces / IBM Plex · Custom SVG Icons',
           })
         },
       },
@@ -379,7 +390,7 @@ export function CommandPalette() {
         title: 'clear',
         subtitle: 'Clear command line and search buffer',
         group: 'terminal',
-        icon: <Terminal className="w-4 h-4 text-zinc-400" />,
+        icon: <TerminalIcon size={15} className="text-ink-muted" />,
         keywords: ['clear', 'cls', 'reset'],
         badge: 'Terminal',
         perform: () => {
@@ -391,7 +402,6 @@ export function CommandPalette() {
     ]
   }, [lang, lens, copied, toggleLens, setLang, navigateTo, handleCopyEmail, closePalette])
 
-  // Filter actions based on query
   const filteredActions = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return actions
@@ -406,7 +416,6 @@ export function CommandPalette() {
     })
   }, [actions, query])
 
-  // Handle arrow navigation and enter execution in the search input
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
@@ -421,7 +430,6 @@ export function CommandPalette() {
     } else if (e.key === 'Enter') {
       e.preventDefault()
       const cleanQ = query.trim().toLowerCase()
-      // Direct exact match for terminal shortcuts even if selection differs
       if (cleanQ === 'ping') {
         actions.find((a) => a.id === 'term-ping')?.perform()
         return
@@ -446,7 +454,6 @@ export function CommandPalette() {
     }
   }
 
-  // Scroll active item into view
   useEffect(() => {
     const activeEl = listRef.current?.querySelector('[data-selected="true"]')
     if (activeEl) {
@@ -456,39 +463,36 @@ export function CommandPalette() {
 
   if (!isOpen) return null
 
-  // Group translations
   const groupLabels: Record<CommandPaletteAction['group'], { es: string; en: string }> = {
     navigation: { es: 'Navegación', en: 'Navigation' },
     preferences: { es: 'Preferencias & Vistas', en: 'Preferences' },
     quickLinks: { es: 'Acciones Rápidas', en: 'Quick Links' },
-    terminal: { es: 'Comandos de Terminal & Easter Eggs', en: 'Terminal & Easter Eggs' },
+    terminal: { es: 'Comandos de Terminal', en: 'Terminal Commands' },
   }
 
-  // Group the filtered actions preserving original order
-  const groupedActions = filteredActions.reduce<Record<string, CommandPaletteAction[]>>((acc, action) => {
-    if (!acc[action.group]) acc[action.group] = []
-    acc[action.group].push(action)
-    return acc
-  }, {})
+  const groupedActions = filteredActions.reduce<Record<string, CommandPaletteAction[]>>(
+    (acc, action) => {
+      if (!acc[action.group]) acc[action.group] = []
+      acc[action.group].push(action)
+      return acc
+    },
+    {}
+  )
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={lang === 'es' ? 'Paleta de Comandos de Pablo Rodríguez' : 'Pablo Rodriguez Command Palette'}
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 animate-in fade-in duration-200"
+      aria-label={
+        lang === 'es' ? 'Paleta de Comandos de Pablo Rodríguez' : 'Pablo Rodriguez Command Palette'
+      }
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4"
     >
-      {/* Mineral Backdrop Blur */}
-      <div
-        onClick={closePalette}
-        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity"
-      />
+      <div onClick={closePalette} className="fixed inset-0 bg-canvas/85" />
 
-      {/* Palette Container */}
-      <div className="relative w-full max-w-xl bg-[#0d0f14] border border-white/10 rounded-2xl shadow-2xl shadow-black/90 overflow-hidden flex flex-col z-10 animate-in zoom-in-95 duration-150">
-        {/* Search Header */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08] bg-white/[0.02]">
-          <Search className="w-4 h-4 text-zinc-400 shrink-0" />
+      <div className="relative w-full max-w-xl bg-surface-1 border border-hairline-strong rounded-none shadow-[var(--shadow-overlay)] overflow-hidden flex flex-col z-10">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-hairline bg-canvas">
+          <SearchIcon size={16} className="text-ink-muted shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -503,7 +507,7 @@ export function CommandPalette() {
                 ? 'Escribí un comando o buscá (ej: sistemas, ping, sudo hire)...'
                 : 'Type a command or search (e.g., systems, ping, sudo hire)...'
             }
-            className="flex-1 bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none font-sans"
+            className="flex-1 bg-transparent text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none font-sans"
           />
           {query && (
             <button
@@ -512,54 +516,56 @@ export function CommandPalette() {
                 setQuery('')
                 setSelectedIndex(0)
               }}
-              className="p-1 rounded text-zinc-500 hover:text-zinc-300 transition-colors"
+              className="p-1.5 rounded-[2px] text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
               aria-label="Clear query"
             >
-              <X className="w-3.5 h-3.5" />
+              <CloseIcon size={14} />
             </button>
           )}
-          <kbd
+          <button
+            type="button"
             onClick={closePalette}
-            className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-400 bg-white/[0.06] border border-white/[0.08] cursor-pointer hover:bg-white/[0.1] hover:text-white transition-colors"
+            className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono text-ink-muted bg-surface-1 border border-hairline cursor-pointer hover:text-ink-primary hover:border-hairline-strong transition-colors"
           >
             ESC
-          </kbd>
+          </button>
         </div>
 
-        {/* Live Feedback / Terminal Output Banner */}
         {feedback && (
           <div
-            className={`px-4 py-2.5 text-xs font-mono flex items-center justify-between border-b ${
-              feedback.type === 'terminal'
-                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
-                : feedback.type === 'success'
-                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
-                  : 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300'
+            role="status"
+            aria-live="polite"
+            className={`px-4 py-2.5 text-xs font-mono flex items-center justify-between border-b border-hairline ${
+              feedback.type === 'error'
+                ? 'bg-status-danger-subtle text-status-danger'
+                : feedback.type === 'terminal' || feedback.type === 'success'
+                  ? 'bg-lens-product-subtle text-lens-product'
+                  : 'bg-lens-arch-subtle text-lens-arch'
             }`}
           >
             <div className="flex items-center gap-2">
-              <span className="font-bold">
-                {feedback.type === 'terminal' ? 'λ' : 'ℹ'}
+              <span className="font-semibold">
+                {feedback.type === 'terminal' ? '>' : feedback.type === 'error' ? '!' : 'i'}
               </span>
               <span>{feedback.message}</span>
             </div>
             <button
               type="button"
               onClick={() => setFeedback(null)}
-              className="text-zinc-400 hover:text-white"
+              className="p-1 text-ink-secondary hover:text-ink-primary cursor-pointer"
+              aria-label={lang === 'es' ? 'Cerrar mensaje' : 'Dismiss message'}
             >
-              <X className="w-3 h-3" />
+              <CloseIcon size={12} />
             </button>
           </div>
         )}
 
-        {/* Action List */}
         <div
           ref={listRef}
-          className="max-h-[60vh] sm:max-h-[380px] overflow-y-auto divide-y divide-white/[0.03] p-2 space-y-1"
+          className="max-h-[60vh] sm:max-h-[380px] overflow-y-auto divide-y divide-hairline p-2"
         >
           {filteredActions.length === 0 ? (
-            <div className="py-10 text-center font-mono text-xs text-zinc-500">
+            <div className="py-10 text-center font-mono text-xs text-ink-muted">
               {lang === 'es'
                 ? `No se encontraron comandos para "${query}"`
                 : `No commands found for "${query}"`}
@@ -568,8 +574,8 @@ export function CommandPalette() {
             Object.entries(groupedActions).map(([groupKey, groupItems]) => {
               const group = groupKey as CommandPaletteAction['group']
               return (
-                <div key={group} className="pt-2 first:pt-0">
-                  <div className="px-3 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-500 select-none">
+                <div key={group} className="py-2 first:pt-0 last:pb-0">
+                  <div className="px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-wider text-ink-muted select-none">
                     {groupLabels[group][lang]}
                   </div>
                   <div className="mt-1 space-y-0.5">
@@ -578,30 +584,31 @@ export function CommandPalette() {
                       const isSelected = overallIndex === selectedIndex
 
                       return (
-                        <div
+                        <button
                           key={action.id}
+                          type="button"
                           data-selected={isSelected}
                           onClick={() => {
                             setSelectedIndex(overallIndex)
                             action.perform()
                           }}
                           onMouseEnter={() => setSelectedIndex(overallIndex)}
-                          className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-3 cursor-pointer transition-all duration-150 select-none ${
+                          className={`w-full min-h-[44px] px-3 py-2 rounded-[2px] text-left flex items-center justify-between gap-3 cursor-pointer transition-colors select-none border ${
                             isSelected
-                              ? 'bg-white/[0.08] text-white shadow-sm border border-white/10'
-                              : 'text-zinc-300 hover:bg-white/[0.04] border border-transparent'
+                              ? 'bg-surface-2 text-ink-primary border-hairline-strong border-l-2 border-l-accent'
+                              : 'text-ink-secondary hover:bg-surface-2 border-transparent'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="shrink-0 p-1 rounded-lg bg-black/40 border border-white/5">
+                            <span className="shrink-0 p-1.5 rounded-[2px] bg-canvas border border-hairline">
                               {action.icon}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-medium text-white flex items-center gap-2 truncate">
-                                <span>{action.title}</span>
+                              <div className="text-xs font-medium text-ink-primary truncate">
+                                {action.title}
                               </div>
                               {action.subtitle && (
-                                <p className="text-[11px] text-zinc-400 truncate">
+                                <p className="text-[11px] text-ink-muted truncate">
                                   {action.subtitle}
                                 </p>
                               )}
@@ -610,15 +617,15 @@ export function CommandPalette() {
 
                           <div className="flex items-center gap-2 shrink-0">
                             {action.badge && (
-                              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.05] text-zinc-400 border border-white/5">
+                              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-canvas text-ink-muted border border-hairline">
                                 {action.badge}
                               </span>
                             )}
                             {isSelected && (
-                              <CornerDownLeft className="w-3.5 h-3.5 text-zinc-400" />
+                              <ReturnIcon size={13} className="text-accent" />
                             )}
                           </div>
-                        </div>
+                        </button>
                       )
                     })}
                   </div>
@@ -628,31 +635,36 @@ export function CommandPalette() {
           )}
         </div>
 
-        {/* Mineral Status Footer */}
-        <div className="px-4 py-2.5 bg-white/[0.02] border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-zinc-500 select-none">
+        <div className="px-4 py-2.5 bg-canvas border-t border-hairline flex items-center justify-between text-[11px] font-mono text-ink-muted select-none">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-zinc-400">↑↓</kbd>
+              <kbd className="px-1 py-0.5 rounded-[2px] bg-surface-1 border border-hairline text-ink-secondary">
+                ↑↓
+              </kbd>
               <span className="hidden sm:inline">{lang === 'es' ? 'Navegar' : 'Navigate'}</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-zinc-400">↵</kbd>
+              <kbd className="px-1 py-0.5 rounded-[2px] bg-surface-1 border border-hairline text-ink-secondary">
+                ↵
+              </kbd>
               <span className="hidden sm:inline">{lang === 'es' ? 'Ejecutar' : 'Run'}</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-zinc-400">esc</kbd>
+              <kbd className="px-1 py-0.5 rounded-[2px] bg-surface-1 border border-hairline text-ink-secondary">
+                esc
+              </kbd>
               <span className="hidden sm:inline">{lang === 'es' ? 'Cerrar' : 'Close'}</span>
             </span>
           </div>
 
           <div className="flex items-center gap-2 text-[10px]">
-            <span className="text-zinc-600">LENS:</span>
-            <span className={lens === 'product' ? 'text-emerald-400' : 'text-indigo-400'}>
+            <span className="text-ink-muted">LENS:</span>
+            <span className={lens === 'product' ? 'text-lens-product' : 'text-lens-arch'}>
               {lens.toUpperCase()}
             </span>
-            <span className="text-zinc-600">·</span>
-            <span className="text-zinc-600">LANG:</span>
-            <span className="text-zinc-300">{lang.toUpperCase()}</span>
+            <span className="text-hairline-strong">·</span>
+            <span className="text-ink-muted">LANG:</span>
+            <span className="text-ink-primary">{lang.toUpperCase()}</span>
           </div>
         </div>
       </div>

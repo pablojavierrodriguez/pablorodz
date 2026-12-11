@@ -1,27 +1,34 @@
 'use client'
 
-import { useEffect, useState, type KeyboardEvent } from 'react'
-import { X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
 import { useLens, type Lens } from '@/lib/lens-context'
 import { t } from '@/lib/translations'
 import { systems, type SystemProject } from '@/lib/content'
 import { useLiveStats, type ProjectLiveStats } from '@/lib/use-live-stats'
 import { SystemTopologyViewer } from '@/components/system-topology-viewer'
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CloseIcon,
+  GitHubIcon,
+  MailIcon,
+  StarIcon,
+} from '@/components/icons'
 
 const statusColors: Record<string, string> = {
-  production: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
-  'active-oss': 'text-indigo-400 bg-indigo-400/10 border-indigo-400/20',
-  incubating: 'text-teal-400 bg-teal-400/10 border-teal-400/20',
-  'private-teaser': 'text-amber-400 bg-amber-400/10 border-amber-400/20',
+  production: 'text-lens-product bg-lens-product-subtle border-hairline-strong',
+  'active-oss': 'text-lens-arch bg-lens-arch-subtle border-hairline-strong',
+  incubating: 'text-ink-secondary bg-surface-2 border-hairline',
+  'private-teaser': 'text-status-warn bg-status-warn-subtle border-hairline-strong',
 }
 
 const visibilityLabel: Record<string, { es: string; en: string }> = {
   'open-source': { es: 'Open Source', en: 'Open Source' },
   private: { es: 'Privado', en: 'Private' },
-  'private-upcoming-oss': { es: 'Privado → Próximo OSS', en: 'Private → Upcoming OSS' },
+  'private-upcoming-oss': { es: 'Privado -> Próximo OSS', en: 'Private -> Upcoming OSS' },
 }
-
 
 function SystemRow({
   system,
@@ -37,90 +44,88 @@ function SystemRow({
   liveStats?: ProjectLiveStats
 }) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <button
+      type="button"
+      onClick={onSelect}
       aria-expanded={isSelected}
       aria-controls={isSelected ? 'system-spec' : undefined}
-      onClick={onSelect}
-      onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onSelect()
-        }
-      }}
-      className={`w-full text-left py-3.5 px-4 rounded-xl border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 ${
+      className={`w-full min-h-[44px] text-left py-4 px-4 rounded-none transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group cursor-pointer border-l-2 ${
         isSelected
-          ? 'bg-white/[0.05] border-white/20 shadow-lg shadow-white/[0.02]'
-          : 'bg-transparent border-transparent hover:bg-white/[0.02] hover:border-white/[0.06]'
+          ? 'bg-surface-1 border-l-accent'
+          : 'bg-transparent border-l-transparent hover:bg-surface-1'
       }`}
     >
-      <div className="flex items-start gap-3 flex-1">
-        <span className="font-mono text-xs text-zinc-500 mt-0.5 w-8 shrink-0">{system.index}</span>
-        <div className="flex-1">
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="font-semibold text-sm text-white group-hover:text-zinc-100 transition-colors">
-              {system.name}
-            </span>
-            <span
-              className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
-                statusColors[system.status]
-              }`}
-            >
-              {visibilityLabel[system.visibility][lang]}
-            </span>
-
-            {/* DYNAMIC LIVE BADGE (If fetched) OR FALLBACK LIFECYCLE */}
-            {liveStats?.isLive ? (
-              <span
-                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20"
-                title={lang === 'es' ? 'Versión sincronizada en vivo' : 'Live synchronized release'}
-              >
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
-                </span>
-                <span>v{liveStats.version}</span>
-                <span className="text-[9px] text-emerald-400/80 font-semibold">[live]</span>
-              </span>
-            ) : (
-              system.lifecycle[lang] && (
-                <span className="text-[10px] font-mono text-zinc-400 hidden sm:inline">
-                  &bull; {system.lifecycle[lang]}
-                </span>
-              )
-            )}
-
-            {/* GITHUB STARS BADGE */}
-            {liveStats?.stars !== null && liveStats?.stars !== undefined && (
-              <span
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20"
-                title={lang === 'es' ? `${liveStats.stars} estrellas en GitHub` : `${liveStats.stars} stars on GitHub`}
-              >
-                <span className="text-amber-400 text-[11px] leading-none">★</span>
-                <span>{liveStats.stars} {liveStats.stars === 1 ? 'star' : 'stars'}</span>
-              </span>
-            )}
-          </div>
-
-            {/* Stable tagline: fixed height across views, zero layout shifting */}
-            <p className="text-xs text-zinc-400 leading-relaxed pt-0.5 min-h-[2.5rem] line-clamp-2">
-              {system.tagline[lang]}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 font-mono text-[11px] text-zinc-500 shrink-0">
-          <span className="text-xs text-zinc-400 group-hover:text-white transition-colors flex items-center justify-end gap-1 min-w-0 sm:min-w-[6.5rem]">
-            {isSelected ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Ver detalle' : 'View details')}
-            <span className={`inline-block transition-transform duration-200 ${isSelected ? 'translate-x-1 text-white' : 'group-hover:translate-x-1'}`}>
-              →
-            </span>
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-wrap items-center gap-2 mb-1">
+          <span className="font-mono font-semibold text-sm text-ink-primary group-hover:text-accent transition-colors">
+            {system.name}
           </span>
+          <span
+            className={`text-[10px] font-mono px-2 py-0.5 rounded-[2px] border ${
+              statusColors[system.status]
+            }`}
+          >
+            {visibilityLabel[system.visibility][lang]}
+          </span>
+
+          {liveStats?.isLive ? (
+            <span
+              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-mono bg-lens-product-subtle text-lens-product border border-hairline tabular-nums"
+              title={lang === 'es' ? 'Versión sincronizada en vivo' : 'Live synchronized release'}
+            >
+              <span className="inline-block w-1.5 h-1.5 rounded-none bg-lens-product" />
+              <span>v{liveStats.version}</span>
+            </span>
+          ) : (
+            system.lifecycle[lang] && (
+              <span className="text-[11px] font-mono text-ink-muted hidden sm:inline">
+                · {system.lifecycle[lang]}
+              </span>
+            )
+          )}
+
+          {liveStats?.stars !== null && liveStats?.stars !== undefined && (
+            <span
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[10px] font-mono bg-surface-2 text-ink-secondary border border-hairline tabular-nums"
+              title={
+                lang === 'es'
+                  ? `${liveStats.stars} estrellas en GitHub`
+                  : `${liveStats.stars} stars on GitHub`
+              }
+            >
+              <StarIcon size={11} className="text-accent" />
+              <span>{liveStats.stars}</span>
+            </span>
+          )}
         </div>
+
+        <p className="text-xs text-ink-secondary leading-relaxed line-clamp-2">
+          {system.tagline[lang]}
+        </p>
       </div>
-    )
-  }
+
+      <div className="flex items-center justify-end gap-1.5 font-mono text-xs shrink-0">
+        <span
+          className={`transition-colors ${
+            isSelected ? 'text-accent font-medium' : 'text-ink-muted group-hover:text-ink-primary'
+          }`}
+        >
+          {isSelected
+            ? lang === 'es'
+              ? 'Cerrar'
+              : 'Close'
+            : lang === 'es'
+              ? 'Ver detalle'
+              : 'View details'}
+        </span>
+        <ArrowRightIcon
+          size={13}
+          className={isSelected ? 'text-accent' : 'text-ink-muted group-hover:text-ink-primary'}
+        />
+      </div>
+    </button>
+  )
+}
 
 interface ProductSpec {
   audience: { es: string; en: string }
@@ -131,72 +136,36 @@ interface ProductSpec {
 
 const PRODUCT_SPECS: Record<string, ProductSpec> = {
   gripm: {
-    audience: {
-      es: 'Devs & Agentes de IA',
-      en: 'Devs & AI Agents',
-    },
-    value: {
-      es: 'Control Soberano en Git',
-      en: 'Sovereign Git Control',
-    },
-    delivery: {
-      es: 'Localhost · CLI & Web',
-      en: 'Localhost · CLI & Web',
-    },
+    audience: { es: 'Devs & Agentes de IA', en: 'Devs & AI Agents' },
+    value: { es: 'Control Soberano en Git', en: 'Sovereign Git Control' },
+    delivery: { es: 'Localhost · CLI & Web', en: 'Localhost · CLI & Web' },
     highlight: {
       es: 'Soberanía total de datos e integración nativa con agentes mediante MCP.',
       en: 'Complete data sovereignty and native agent integration via MCP.',
     },
   },
   'gripm-playbook': {
-    audience: {
-      es: 'Tech Leads & Devs',
-      en: 'Tech Leads & Devs',
-    },
-    value: {
-      es: 'Entrega Determinística',
-      en: 'Deterministic Delivery',
-    },
-    delivery: {
-      es: 'Markdown + Gherkin AC',
-      en: 'Markdown + Gherkin AC',
-    },
+    audience: { es: 'Tech Leads & Devs', en: 'Tech Leads & Devs' },
+    value: { es: 'Entrega Determinística', en: 'Deterministic Delivery' },
+    delivery: { es: 'Markdown + Gherkin AC', en: 'Markdown + Gherkin AC' },
     highlight: {
       es: 'Gobernanza con compuertas de QA estáticas y contratos tipados entre roles.',
       en: 'Governance with static QA gates and typed contracts between roles.',
     },
   },
   c3admin: {
-    audience: {
-      es: 'Empresas B2B & Ops',
-      en: 'B2B Companies & Ops',
-    },
-    value: {
-      es: 'Aislamiento & Auditoría',
-      en: 'Isolation & Audit Trail',
-    },
-    delivery: {
-      es: 'Web SaaS Multi-Tenant',
-      en: 'Multi-Tenant Web SaaS',
-    },
+    audience: { es: 'Empresas B2B & Ops', en: 'B2B Companies & Ops' },
+    value: { es: 'Aislamiento & Auditoría', en: 'Isolation & Audit Trail' },
+    delivery: { es: 'Web SaaS Multi-Tenant', en: 'Multi-Tenant Web SaaS' },
     highlight: {
       es: 'Control administrativo integral sin fricción y cumplimiento estricto.',
       en: 'Frictionless administrative control with strict compliance.',
     },
   },
   dom: {
-    audience: {
-      es: 'Soberanía & Privacidad',
-      en: 'Sovereignty & Privacy',
-    },
-    value: {
-      es: 'Zero-Knowledge Crypto',
-      en: 'Zero-Knowledge Crypto',
-    },
-    delivery: {
-      es: 'Offline-first Web App',
-      en: 'Offline-first Web App',
-    },
+    audience: { es: 'Soberanía & Privacidad', en: 'Sovereignty & Privacy' },
+    value: { es: 'Zero-Knowledge Crypto', en: 'Zero-Knowledge Crypto' },
+    delivery: { es: 'Offline-first Web App', en: 'Offline-first Web App' },
     highlight: {
       es: 'Contabilidad de partida doble con encriptación AES-GCM en el dispositivo.',
       en: 'Double-entry bookkeeping with AES-GCM encryption on your device.',
@@ -222,60 +191,56 @@ function SpecSheet({
   return (
     <div
       id="system-spec"
-      className="scroll-mt-24 p-6 rounded-2xl bg-black/40 border border-white/10 shadow-2xl relative overflow-hidden transition-all duration-300"
+      className="scroll-mt-24 p-5 sm:p-6 rounded-none bg-surface-1 border border-hairline"
     >
-      
-      {/* SpecSheet Header: Title + Active Perspective Badge */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-hairline">
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest block">
-              {t(lang, 'systems.spec_sheet')} &bull; {system.index}
+          <h3 className="font-mono font-semibold text-lg text-ink-primary flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span>{system.name}</span>
+            <span className="text-xs font-normal text-ink-muted font-sans">
+              {system.domain[lang]}
             </span>
-            <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${statusColors[system.status]}`}>
+          </h3>
+
+          <div className="flex flex-wrap items-center gap-2 mt-2">
+            <span
+              className={`text-[10px] font-mono px-2 py-0.5 rounded-[2px] border ${
+                statusColors[system.status]
+              }`}
+            >
               {system.lifecycle[lang]}
             </span>
 
-            {/* SpecSheet Live Badge */}
             {liveStats?.isLive && (
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
-                </span>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-mono bg-lens-product-subtle text-lens-product border border-hairline tabular-nums">
+                <span className="w-1.5 h-1.5 rounded-none bg-lens-product" />
                 <span>v{liveStats.version}</span>
-                <span className="text-[9px] text-emerald-400/80 font-semibold">[live]</span>
               </span>
             )}
 
-            {/* SpecSheet Stars Badge */}
             {liveStats?.stars !== null && liveStats?.stars !== undefined && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                <span className="text-amber-400 text-[11px] leading-none">★</span>
-                <span>{liveStats.stars} {liveStats.stars === 1 ? 'star' : 'stars'}</span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[10px] font-mono bg-canvas text-ink-secondary border border-hairline tabular-nums">
+                <StarIcon size={11} className="text-accent" />
+                <span>
+                  {liveStats.stars} {liveStats.stars === 1 ? 'star' : 'stars'}
+                </span>
               </span>
             )}
           </div>
-          <h3 className="font-bold text-lg text-white font-mono flex items-center gap-2">
-            {system.name}
-            <span className="text-xs font-normal text-zinc-400 font-sans">({system.domain[lang]})</span>
-          </h3>
         </div>
 
-        {/* Lens status + close */}
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-mono">
+        <div className="flex items-center gap-2 self-start shrink-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] border border-hairline bg-canvas text-xs font-mono">
             <span
-              className={`w-2 h-2 rounded-full ${
-                lens === 'product'
-                  ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
-                  : 'bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]'
+              className={`w-1.5 h-1.5 rounded-none ${
+                lens === 'product' ? 'bg-lens-product' : 'bg-lens-arch'
               }`}
             />
-            <span className="text-zinc-400">
+            <span className="text-ink-muted">
               {lang === 'es' ? 'Perspectiva:' : 'Perspective:'}
             </span>
-            <span className="font-semibold text-white">
+            <span className="font-medium text-ink-primary">
               {lens === 'product' ? t(lang, 'systems.lens_product') : t(lang, 'systems.lens_arch')}
             </span>
           </div>
@@ -283,57 +248,119 @@ function SpecSheet({
             type="button"
             onClick={onClose}
             aria-label={lang === 'es' ? 'Cerrar ficha técnica' : 'Close spec sheet'}
-            className="p-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-zinc-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] rounded-[2px] border border-hairline bg-canvas hover:bg-surface-2 hover:border-hairline-strong text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon size={14} />
           </button>
         </div>
       </div>
 
-      {/* Spec Narrative: Balanced height for zero layout displacement */}
-      <div className="py-3.5 min-h-[4.25rem] flex items-center">
-        <p className="text-sm text-zinc-200 leading-relaxed font-normal transition-opacity duration-200">
+      {/* Real Screenshot Plate (only when real public screenshot exists) */}
+      {system.previewImage && (
+        <figure className="mt-5 rounded-none border border-hairline bg-canvas">
+          <div className="relative w-full aspect-[16/10] overflow-hidden bg-canvas">
+            <Image
+              src={system.previewImage.src}
+              alt={system.previewImage.alt[lang]}
+              fill
+              sizes="(max-width: 1024px) 100vw, 1080px"
+              className="object-cover object-top"
+            />
+          </div>
+          <figcaption className="px-3.5 py-2 border-t border-hairline font-mono text-[11px] text-ink-muted">
+            {system.previewImage.caption[lang]}
+          </figcaption>
+        </figure>
+      )}
+
+      {/* Narrative */}
+      <div className="py-4">
+        <p className="text-sm text-ink-primary leading-relaxed font-normal">
           {lens === 'product' ? system.productView[lang] : system.archView[lang]}
         </p>
       </div>
 
-      {/* DUAL-LENS DYNAMIC BODY (Symmetrical Heights & Clean Rendering) */}
-      <div className="transition-opacity duration-200 ease-in-out">
+      {/* Dual-Lens Body */}
+      <div>
         {lens === 'product' ? (
-          /* PRODUCT LENS CONTENT */
-          <div className="rounded-xl border border-white/[0.08] bg-[#07090d]/80 p-3.5 space-y-3">
+          <div className="rounded-none border border-hairline bg-canvas p-4 space-y-3">
             {prodSpec && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-3 py-2 bg-black/30 rounded-lg border border-white/[0.04] text-[10px] font-mono min-h-[2.5rem] items-center">
-                <div className="text-zinc-400">
-                  <span className="text-zinc-600">{lang === 'es' ? 'AUDIENCIA: ' : 'AUDIENCE: '}</span>
-                  <span className="text-zinc-200 font-medium">{prodSpec.audience[lang]}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 px-3 py-2.5 bg-surface-1 border border-hairline text-[11px] font-mono">
+                <div>
+                  <span className="text-ink-muted block text-[10px]">
+                    {lang === 'es' ? 'AUDIENCIA' : 'AUDIENCE'}
+                  </span>
+                  <span className="text-ink-primary font-medium">{prodSpec.audience[lang]}</span>
                 </div>
-                <div className="text-zinc-400">
-                  <span className="text-zinc-600">{lang === 'es' ? 'VALOR: ' : 'VALUE: '}</span>
-                  <span className="text-emerald-400 font-medium">{prodSpec.value[lang]}</span>
+                <div>
+                  <span className="text-ink-muted block text-[10px]">
+                    {lang === 'es' ? 'VALOR' : 'VALUE'}
+                  </span>
+                  <span className="text-lens-product font-medium">{prodSpec.value[lang]}</span>
                 </div>
-                <div className="text-zinc-400">
-                  <span className="text-zinc-600">{lang === 'es' ? 'ENTREGA: ' : 'DELIVERY: '}</span>
-                  <span className="text-sky-300 font-medium">{prodSpec.delivery[lang]}</span>
+                <div>
+                  <span className="text-ink-muted block text-[10px]">
+                    {lang === 'es' ? 'ENTREGA' : 'DELIVERY'}
+                  </span>
+                  <span className="text-lens-arch font-medium">{prodSpec.delivery[lang]}</span>
                 </div>
               </div>
             )}
 
-            {/* Product Key Capability Pill */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] text-zinc-300">
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-amber-400 font-bold">✦</span>
-                <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-wider font-semibold">
-                  {lang === 'es' ? 'Diferencial clave:' : 'Key Advantage:'}
-                </span>
-              </div>
-              <span className="text-zinc-200 text-xs sm:text-[11px] leading-relaxed flex-1">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 px-3 py-2.5 rounded-none bg-surface-1 border border-hairline text-xs">
+              <span className="font-mono text-[10px] text-accent uppercase tracking-wider font-medium shrink-0">
+                {lang === 'es' ? 'Diferencial clave:' : 'Key Advantage:'}
+              </span>
+              <span className="text-ink-primary leading-relaxed flex-1">
                 {prodSpec ? prodSpec.highlight[lang] : system.tagline[lang]}
               </span>
             </div>
+
+            {system.links.demo ? (
+              <a
+                href={system.links.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-[2px] border border-accent-border bg-accent-subtle hover:bg-surface-2 text-ink-primary text-xs font-mono font-medium transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>
+                  {lang === 'es'
+                    ? 'Explorar Experiencia en Vivo (Demo)'
+                    : 'Launch Live Product Demo'}
+                </span>
+                <ArrowUpRightIcon size={14} className="text-accent" />
+              </a>
+            ) : system.links.github ? (
+              <a
+                href={system.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-[2px] border border-hairline-strong bg-surface-1 hover:bg-surface-2 text-ink-primary text-xs font-mono font-medium transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <GitHubIcon size={14} className="text-ink-secondary" />
+                <span>
+                  {lang === 'es'
+                    ? 'Inspeccionar Repositorio & Documentación'
+                    : 'Inspect Repository & Documentation'}
+                </span>
+                <ArrowUpRightIcon size={14} className="text-ink-muted" />
+              </a>
+            ) : (
+              <a
+                href="#contact"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-[2px] border border-hairline-strong bg-surface-1 hover:bg-surface-2 text-ink-primary text-xs font-mono font-medium transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <MailIcon size={14} className="text-status-warn" />
+                <span>
+                  {lang === 'es'
+                    ? 'Consultar por Implementación y Alcance'
+                    : 'Inquire for Implementation & Scope'}
+                </span>
+                <ArrowRightIcon size={14} className="text-ink-muted" />
+              </a>
+            )}
           </div>
         ) : (
-          /* ARCHITECTURE LENS CONTENT */
           <SystemTopologyViewer
             systemId={system.id}
             rawTopology={system.topology}
@@ -343,16 +370,16 @@ function SpecSheet({
         )}
       </div>
 
-      {/* SHARED FULL TECHNOLOGY STACK (Available in both views for perfect balance) */}
-      <div className="pt-4 mt-3 border-t border-white/[0.06]">
-        <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block mb-2">
+      {/* Technology Stack */}
+      <div className="pt-4 mt-4 border-t border-hairline">
+        <span className="text-[10px] font-mono text-ink-muted uppercase tracking-wider block mb-2.5">
           {lang === 'es' ? 'Stack Tecnológico' : 'Full Technology Stack'}
         </span>
         <div className="flex flex-wrap gap-1.5">
           {system.stack.map((s) => (
             <span
               key={s}
-              className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-mono text-xs hover:border-white/20 transition-colors"
+              className="px-2.5 py-1 rounded-[2px] bg-canvas border border-hairline text-ink-secondary font-mono text-xs"
             >
               {s}
             </span>
@@ -360,16 +387,17 @@ function SpecSheet({
         </div>
       </div>
 
-      {/* Actions row: Demo, GitHub, NPM Package, or Request Spec */}
-      <div className="pt-5 mt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+      {/* Actions Row */}
+      <div className="pt-5 mt-5 border-t border-hairline flex flex-wrap items-center gap-3">
         {system.links.demo && (
           <a
             href={system.links.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition-all duration-200 cursor-pointer shadow-md"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[2px] bg-inverse text-ink-inverse text-xs font-mono font-medium hover:bg-accent transition-colors cursor-pointer"
           >
-            {t(lang, 'systems.launch_demo')}
+            <span>{t(lang, 'systems.launch_demo').replace(' →', '')}</span>
+            <ArrowUpRightIcon size={13} />
           </a>
         )}
 
@@ -378,13 +406,14 @@ function SpecSheet({
             href={system.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl border border-white/10 hover:border-white/30 text-zinc-300 hover:text-white text-xs font-medium transition-all duration-200 cursor-pointer flex items-center gap-2"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-[2px] border border-hairline-strong bg-canvas hover:bg-surface-2 text-ink-primary text-xs font-mono font-medium transition-colors cursor-pointer"
           >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <GitHubIcon size={14} />
             <span>GitHub</span>
             {liveStats?.stars !== null && liveStats?.stars !== undefined && (
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.08] text-amber-300 font-semibold flex items-center gap-1">
-                ★ {liveStats.stars}
+              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-surface-1 border border-hairline text-accent tabular-nums flex items-center gap-1">
+                <StarIcon size={10} />
+                {liveStats.stars}
               </span>
             )}
           </a>
@@ -395,13 +424,15 @@ function SpecSheet({
             href={system.links.npm}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl border border-red-500/30 bg-red-500/5 hover:bg-red-500/10 text-red-300 text-xs font-mono font-medium transition-all duration-200 cursor-pointer flex items-center gap-1.5"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[2px] border border-hairline-strong bg-canvas hover:bg-surface-2 text-ink-secondary hover:text-ink-primary text-xs font-mono font-medium transition-colors cursor-pointer"
           >
             <span>npm</span>
-            <span className="text-zinc-500">&bull;</span>
-            <span>{system.name === 'gripm' ? '@gripm/board' : '@gripm/playbook'}</span>
+            <span className="text-ink-muted">·</span>
+            <span className="text-ink-primary">
+              {system.name === 'gripm' ? '@gripm/board' : '@gripm/playbook'}
+            </span>
             {liveStats?.version && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-200 border border-red-500/30">
+              <span className="text-[10px] px-1.5 py-0.5 rounded-[2px] bg-surface-1 text-accent border border-hairline tabular-nums">
                 v{liveStats.version}
               </span>
             )}
@@ -411,13 +442,13 @@ function SpecSheet({
         {system.visibility === 'private' && (
           <a
             href="#contact"
-            className="px-4 py-2 rounded-xl border border-amber-500/30 bg-amber-400/5 text-amber-300 text-xs font-medium hover:bg-amber-400/10 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[2px] border border-hairline-strong bg-status-warn-subtle text-status-warn text-xs font-mono font-medium hover:bg-surface-2 transition-colors cursor-pointer"
           >
-            {t(lang, 'systems.request_teaser')}
+            <span>{t(lang, 'systems.request_teaser').replace(' →', '')}</span>
+            <ArrowRightIcon size={13} />
           </a>
         )}
       </div>
-
     </div>
   )
 }
@@ -437,26 +468,27 @@ export function SystemsSection() {
   }, [selected])
 
   return (
-    <section id="systems" className="pt-14 pb-24 scroll-mt-20">
+    <section id="systems" className="pt-16 pb-24 scroll-mt-20 bg-canvas">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        
-        {/* Section header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest block">01</span>
-            {hasAnyLiveSync && (
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {lang === 'es' ? 'DATOS EN VIVO' : 'LIVE SYNC ACTIVE'}
-              </span>
-            )}
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink-primary tracking-tight">
+              {t(lang, 'systems.title')}
+            </h2>
+            <p className="text-sm text-ink-secondary mt-2 max-w-xl whitespace-pre-line leading-relaxed">
+              {t(lang, 'systems.subtitle')}
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t(lang, 'systems.title')}</h2>
-          <p className="text-sm text-zinc-400 mt-1 max-w-xl whitespace-pre-line">{t(lang, 'systems.subtitle')}</p>
+
+          {hasAnyLiveSync && (
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] text-ink-muted shrink-0">
+              <span className="w-1.5 h-1.5 rounded-none bg-lens-product" />
+              <span>{lang === 'es' ? 'Sincronización en vivo' : 'Live sync active'}</span>
+            </div>
+          )}
         </div>
 
-        {/* System list */}
-        <div className="divide-y divide-white/[0.04] border-y border-white/[0.04] mb-8">
+        <div className="divide-y divide-hairline border-y border-hairline mb-8">
           {systems.map((s) => (
             <SystemRow
               key={s.id}
@@ -469,7 +501,6 @@ export function SystemsSection() {
           ))}
         </div>
 
-        {/* Spec Sheet Inspector (expanded on demand) */}
         {selectedSystem && (
           <SpecSheet
             system={selectedSystem}

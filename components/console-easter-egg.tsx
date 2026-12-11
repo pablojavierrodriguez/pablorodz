@@ -57,20 +57,18 @@ export function ConsoleEasterEgg() {
         OpenTo: 'High-impact challenges',
       })
 
-      // 4. Interactive Console CLI hint
       console.log(
-        '%c⚡ Interactive CLI mounted on window.pablorodz. Try running pablorodz.help()',
+        '%c[CLI] Interactive CLI mounted on window.pablorodz. Try running pablorodz.help()',
         'color: #a1a1aa; font-family: monospace; font-size: 11px; padding: 2px 0;'
       )
 
-      // 5. Mount CLI helper on window.pablorodz
       window.pablorodz = {
         version: '2026.1-turbo',
         runtime: 'Next.js 16 Turbo Edge · React 19',
         contact: () => {
           const email = 'pabjrodriguez@gmail.com'
           console.log(
-            `%c✉️ Dispatching mailto:${email}...`,
+            `%c[MAIL] Dispatching mailto:${email}...`,
             'color: #38bdf8; font-weight: bold; font-family: monospace;'
           )
           window.location.href = `mailto:${email}`
@@ -78,7 +76,7 @@ export function ConsoleEasterEgg() {
         },
         stats: () => {
           console.log(
-            '%c📊 Operational & System Metrics:',
+            '%c[METRICS] Operational & System Metrics:',
             'color: #34d399; font-weight: bold; font-family: monospace;'
           )
           console.table({
@@ -91,11 +89,11 @@ export function ConsoleEasterEgg() {
         },
         help: () => {
           console.log(
-            '%c🛠️ window.pablorodz Command Reference:\n' +
-              '  • pablorodz.contact()  → Open email dispatch to pabjrodriguez@gmail.com\n' +
-              '  • pablorodz.stats()    → Inspect key architecture, scale and impact metrics\n' +
-              '  • pablorodz.help()     → Show this help reference\n' +
-              '  • Cmd+K or Ctrl+K      → Open graphical Command Palette in the browser',
+            '%c[HELP] window.pablorodz Command Reference:\n' +
+              '  - pablorodz.contact()  -> Open email dispatch to pabjrodriguez@gmail.com\n' +
+              '  - pablorodz.stats()    -> Inspect key architecture, scale and impact metrics\n' +
+              '  - pablorodz.help()     -> Show this help reference\n' +
+              '  - Cmd+K or Ctrl+K      -> Open graphical Command Palette in the browser',
             'color: #818cf8; font-family: monospace; font-size: 11px; line-height: 1.6;'
           )
           return 'Command reference displayed.'

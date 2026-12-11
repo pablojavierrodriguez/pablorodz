@@ -31,7 +31,7 @@ export const profile = {
     remote: true,
   },
   email: 'pabjrodriguez@gmail.com',
-  avatar: 'https://avatars.githubusercontent.com/u/36267403?v=4',
+  avatar: '/images/pablo-portrait.jpg',
   links: {
     github: 'https://github.com/pablojavierrodriguez',
     linkedin: 'https://linkedin.com/in/pablojavierrodriguez',
@@ -70,6 +70,11 @@ export interface SystemProject {
     demo?: string
     npm?: string
   }
+  previewImage?: {
+    src: string
+    alt: { es: string; en: string }
+    caption: { es: string; en: string }
+  }
   productView: { es: string; en: string }
   archView: { es: string; en: string }
 }
@@ -101,6 +106,17 @@ export const systems: SystemProject[] = [
       github: 'https://github.com/pablojavierrodriguez/gripm',
       demo: 'https://gripm.vercel.app',
       npm: 'https://www.npmjs.com/package/@gripm/board',
+    },
+    previewImage: {
+      src: '/images/projects/gripm-board.png',
+      alt: {
+        es: 'Captura real del tablero Kanban local-first de gripm en producción',
+        en: 'Live screenshot of the gripm local-first Kanban workspace in production',
+      },
+      caption: {
+        es: 'gripm.vercel.app · Interfaz web local-first sincronizada con backlog Markdown en Git',
+        en: 'gripm.vercel.app · Local-first web workspace synced with Git Markdown backlog',
+      },
     },
     productView: {
       es: 'Tu roadmap no debería vivir en servidores ajenos. Gripm mantiene el trabajo de producto e ingeniería junto al código: local-first, versionable con Git, y listo para agentes de IA. Adoptable en menos de 1 minuto vía npx.',

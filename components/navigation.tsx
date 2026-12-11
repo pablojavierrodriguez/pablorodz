@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import { MenuIcon, CloseIcon } from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
 import { t } from '@/lib/translations'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -56,23 +56,19 @@ export function Navigation() {
 
     const target = document.querySelector(href) as HTMLElement | null
     if (target) {
-      // Find the inner heading or title for pixel-perfect positioning right below header
       const heading = target.querySelector('h2') || target
-      const topOffset = heading.getBoundingClientRect().top + window.scrollY - 104
+      const topOffset = heading.getBoundingClientRect().top + window.scrollY - 96
       window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' })
     }
   }
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b backdrop-blur-xl ${
-        scrolled
-          ? 'border-white/[0.08] bg-[#0d0f14]/90 shadow-lg shadow-black/25'
-          : 'border-white/[0.04] bg-[#0d0f14]/75'
+      className={`fixed top-0 left-0 right-0 z-50 bg-canvas border-b transition-colors duration-150 ${
+        scrolled ? 'border-hairline-strong' : 'border-hairline'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Left: Brand Identity */}
         <div className="flex items-center shrink-0">
           <Link
             href="/"
@@ -84,17 +80,14 @@ export function Navigation() {
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }
             }}
-            className="flex items-center gap-1.5 group cursor-pointer py-1"
+            className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
             aria-label="Home"
           >
-            <span className="font-mono text-sm font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
-              /{profile.handle}
-            </span>
+            /{profile.handle}
           </Link>
         </div>
 
-        {/* Center: Editorial Nav Links (Clean, minimal, centered) */}
-        <nav className="hidden md:flex items-center gap-1 p-0.5 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
           {links.map((l) => {
             const isActive = activeSection === l.id
             return (
@@ -102,10 +95,10 @@ export function Navigation() {
                 key={l.href}
                 href={l.href}
                 onClick={(e) => handleLinkClick(e, l.href, l.id)}
-                className={`relative px-3.5 py-1.5 text-xs font-medium rounded-md transition-all duration-200 cursor-pointer text-center min-w-[5.25rem] ${
+                className={`px-3.5 py-1.5 text-xs font-mono rounded-[2px] border transition-colors cursor-pointer text-center min-w-[5.5rem] ${
                   isActive
-                    ? 'text-white bg-white/[0.08] shadow-sm font-semibold'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.03]'
+                    ? 'text-ink-primary bg-surface-1 border-hairline-strong font-medium'
+                    : 'text-ink-secondary border-transparent hover:text-ink-primary hover:bg-surface-1'
                 }`}
               >
                 {l.label}
@@ -114,26 +107,25 @@ export function Navigation() {
           })}
         </nav>
 
-        {/* Right: Language Switcher + Direct Contact CTA */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <LanguageSwitcher />
 
           <a
             href="#contact"
             onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
-            className={`hidden sm:inline-block px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer shadow-sm whitespace-nowrap ${
+            className={`hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-[2px] text-xs font-mono font-medium transition-colors cursor-pointer whitespace-nowrap border ${
               activeSection === 'contact'
-                ? 'bg-emerald-400 text-zinc-950 hover:bg-emerald-300'
-                : 'bg-white text-zinc-900 hover:bg-zinc-200 hover:shadow'
+                ? 'bg-accent text-ink-inverse border-accent hover:bg-accent-hover'
+                : 'bg-inverse text-ink-inverse border-inverse hover:bg-accent hover:border-accent'
             }`}
           >
             {t(lang, 'nav.contact')}
           </a>
 
-          {/* Mobile Menu Toggle Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
             aria-label={
               lang === 'es'
                 ? mobileMenuOpen
@@ -143,17 +135,16 @@ export function Navigation() {
                   ? 'Close menu'
                   : 'Open menu'
             }
-            className="md:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-[2px] border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/[0.08] bg-[#0d0f14]/95 backdrop-blur-2xl px-5 py-4 space-y-3 animate-in fade-in slide-in-from-top-1 duration-150">
-          <div className="flex flex-col gap-1">
+        <div className="md:hidden border-t border-hairline bg-surface-1 px-5 py-4">
+          <div className="flex flex-col divide-y divide-hairline border-y border-hairline">
             {links.map((l) => {
               const isActive = activeSection === l.id
               return (
@@ -161,10 +152,10 @@ export function Navigation() {
                   key={l.href}
                   href={l.href}
                   onClick={(e) => handleLinkClick(e, l.href, l.id)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3 flex items-center text-sm font-mono transition-colors cursor-pointer ${
                     isActive
-                      ? 'text-white bg-white/[0.08] font-semibold'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
+                      ? 'text-ink-primary bg-surface-2 font-medium border-l-2 border-l-accent'
+                      : 'text-ink-secondary hover:text-ink-primary hover:bg-surface-2'
                   }`}
                 >
                   {l.label}
@@ -174,10 +165,10 @@ export function Navigation() {
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+              className={`min-h-[44px] px-3 flex items-center text-sm font-mono transition-colors cursor-pointer ${
                 activeSection === 'contact'
-                  ? 'text-emerald-400 bg-emerald-500/10 font-semibold'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
+                  ? 'text-accent bg-accent-subtle font-medium border-l-2 border-l-accent'
+                  : 'text-ink-secondary hover:text-ink-primary hover:bg-surface-2'
               }`}
             >
               {t(lang, 'nav.contact')}

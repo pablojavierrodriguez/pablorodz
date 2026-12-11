@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import './globals.css'
 import { LanguageProvider } from '@/lib/language-context'
@@ -8,15 +8,25 @@ import { getSiteUrl, profile, thesis } from '@/lib/content'
 import type { Language } from '@/lib/translations'
 import { Analytics } from '@vercel/analytics/next'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const fraunces = Fraunces({
+  variable: '--font-display',
   subsets: ['latin'],
+  axes: ['opsz'],
+  style: ['normal', 'italic'],
   display: 'swap',
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: '--font-sans',
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+})
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: '--font-mono',
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
 })
 
@@ -110,7 +120,7 @@ const jsonLd = {
       jobTitle: profile.role.en,
       description: thesis.en,
       url: siteUrl,
-      image: profile.avatar,
+      image: `${siteUrl}${profile.avatar}`,
       email: `mailto:${profile.email}`,
       sameAs: [
         profile.links.github,
@@ -198,9 +208,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={initialLang}
-      className={`${geistSans.variable} ${geistMono.variable} font-sans h-full antialiased`}
+      className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0d0f14] text-zinc-100 font-sans selection:bg-indigo-500/30 selection:text-white overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-canvas text-ink-primary font-sans selection:bg-accent-subtle selection:text-ink-primary overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
