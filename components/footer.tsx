@@ -40,7 +40,7 @@ export function Footer() {
               LinkedIn
             </a>
           </div>
-          <p>© 2026 · Remote (UTC-3)</p>
+          <p>© 2026</p>
         </div>
       </div>
     </footer>

@@ -3,13 +3,12 @@
 import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
 import { useLiveStats } from '@/lib/use-live-stats'
-import { profile, systems } from '@/lib/content'
+import { profile } from '@/lib/content'
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/icons'
 
 export function Hero() {
   const { lang } = useLanguage()
   const { getStats } = useLiveStats()
-  const gripm = systems[0]
   const gripmVersion = (getStats('gripm')?.version ?? '1.12.0').replace(/^v/, '')
 
   const scrollToSection = (e: React.MouseEvent<HTMLElement>, selector: string) => {
@@ -94,32 +93,6 @@ export function Hero() {
               >
                 {lang === 'es' ? 'Contacto' : 'Contact'}
               </a>
-
-              {/* Direct gripm GitHub / npm links above the fold */}
-              <div className="flex items-center gap-3 pl-1 sm:pl-2 font-mono text-xs text-ink-muted">
-                {gripm.links.github && (
-                  <a
-                    href={gripm.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-secondary hover:text-accent transition-colors"
-                  >
-                    <span>gripm GitHub</span>
-                    <ArrowUpRightIcon size={12} />
-                  </a>
-                )}
-                {gripm.links.npm && (
-                  <a
-                    href={gripm.links.npm}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-secondary hover:text-accent transition-colors"
-                  >
-                    <span>npm</span>
-                    <ArrowUpRightIcon size={12} />
-                  </a>
-                )}
-              </div>
             </div>
           </div>
 
@@ -136,7 +109,7 @@ export function Hero() {
               />
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-ink-primary truncate">
-                  {profile.name}
+                  {lang === 'es' ? 'Resumen e Índice' : 'Overview & Index'}
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] text-ink-muted truncate">
                   {lang === 'es'
@@ -196,7 +169,12 @@ export function Hero() {
                   <ArrowUpRightIcon size={11} />
                 </a>
               </div>
-              <span>{profile.location.timezone}</span>
+              <a
+                href={`mailto:${profile.email}`}
+                className="text-ink-secondary hover:text-accent transition-colors"
+              >
+                {profile.email}
+              </a>
             </div>
           </div>
         </div>
