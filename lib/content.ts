@@ -31,7 +31,7 @@ export const profile = {
     remote: true,
   },
   email: 'pabjrodriguez@gmail.com',
-  avatar: 'https://avatars.githubusercontent.com/u/36267403?v=4',
+  avatar: '/images/pablo-portrait.jpg',
   links: {
     github: 'https://github.com/pablojavierrodriguez',
     linkedin: 'https://linkedin.com/in/pablojavierrodriguez',
@@ -70,6 +70,11 @@ export interface SystemProject {
     demo?: string
     npm?: string
   }
+  previewImage?: {
+    src: string
+    alt: { es: string; en: string }
+    caption: { es: string; en: string }
+  }
   productView: { es: string; en: string }
   archView: { es: string; en: string }
 }
@@ -89,7 +94,7 @@ export const systems: SystemProject[] = [
     },
     status: 'production',
     visibility: 'open-source',
-    lifecycle: { es: 'Producción · v1.7.0', en: 'Production · v1.7.0' },
+    lifecycle: { es: 'Producción · v1.12.0', en: 'Production · v1.12.0' },
     description: {
       es: 'Workspace local-first para gestionar backlogs de ingeniería y producto, iteraciones y releases directamente en Git. Da a los agentes de IA (Cursor, Claude Code, Antigravity) especificaciones estructuradas y criterios de aceptación verificables sin mover el roadmap a servicios cloud de terceros.',
       en: 'A local-first workspace for managing engineering and product backlogs, iterations, and releases alongside your code in Git. Gives AI agents (Cursor, Claude Code, Antigravity) structured specifications and verifiable acceptance criteria without moving your roadmap to third-party cloud services.',
@@ -101,6 +106,17 @@ export const systems: SystemProject[] = [
       github: 'https://github.com/pablojavierrodriguez/gripm',
       demo: 'https://gripm.vercel.app',
       npm: 'https://www.npmjs.com/package/@gripm/board',
+    },
+    previewImage: {
+      src: '/images/projects/gripm-board.png',
+      alt: {
+        es: 'Captura real del tablero Kanban local-first de gripm en producción',
+        en: 'Live screenshot of the gripm local-first Kanban workspace in production',
+      },
+      caption: {
+        es: 'gripm.vercel.app · Interfaz web local-first sincronizada con backlog Markdown en Git',
+        en: 'gripm.vercel.app · Local-first web workspace synced with Git Markdown backlog',
+      },
     },
     productView: {
       es: 'Tu roadmap no debería vivir en servidores ajenos. Gripm mantiene el trabajo de producto e ingeniería junto al código: local-first, versionable con Git, y listo para agentes de IA. Adoptable en menos de 1 minuto vía npx.',
@@ -125,7 +141,7 @@ export const systems: SystemProject[] = [
     },
     status: 'active-oss',
     visibility: 'open-source',
-    lifecycle: { es: 'Activo · v2.5.0 · OSS', en: 'Active · v2.5.0 · OSS' },
+    lifecycle: { es: 'Activo · v3.0.0 · OSS', en: 'Active · v3.0.0 · OSS' },
     description: {
       es: 'Marco de trabajo con roles adaptativos (PM Orchestrator, Principal Engineer, Rigorous QA Auditor, World-class UX Designer) y contratos de handoff verificables para orquestación de subagentes en ciclos de desarrollo acelerados por IA.',
       en: 'An agile framework with adaptive roles (PM Orchestrator, Principal Engineer, Rigorous QA Auditor, World-class UX Designer) and verifiable handoff contracts for orchestrating sub-agents in AI-accelerated development cycles.',
@@ -236,8 +252,8 @@ export const experience: ExperienceEntry[] = [
     },
     outcomes: [
       {
-        es: '130k+ incidentes/mes sobre el dominio',
-        en: '130k+ monthly incidents across the domain',
+        es: 'Contratos de integración y boundaries OSS alineados a TM Forum ODA',
+        en: 'OSS integration contracts and platform boundaries aligned to TM Forum ODA',
       },
     ],
   },
@@ -253,6 +269,7 @@ export const experience: ExperienceEntry[] = [
     outcomes: [
       { es: '+30% automatización ITSM → MTTR −25%', en: '+30% ITSM automation → −25% MTTR' },
       { es: '−20% FTE en assurance (2024)', en: '−20% assurance FTE (2024)' },
+      { es: '130k+ incidentes/mes sobre plataforma core', en: '130k+ monthly incidents on core platform' },
     ],
   },
   {

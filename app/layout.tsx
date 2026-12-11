@@ -1,53 +1,51 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import './globals.css'
 import { LanguageProvider } from '@/lib/language-context'
-import { LensProvider } from '@/lib/lens-context'
-import { getSiteUrl, profile, thesis } from '@/lib/content'
+import { getSiteUrl, profile } from '@/lib/content'
 import type { Language } from '@/lib/translations'
 import { Analytics } from '@vercel/analytics/next'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: '--font-ibm-sans',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: '--font-ibm-mono',
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
 })
 
 const siteUrl = getSiteUrl()
+const metaDescription =
+  'Solutions Architect & Product Builder. API-first workflows, System of Record boundaries, event-driven enterprise integrations, and open-source developer tooling (gripm).'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} · ${profile.role.en}`,
+    default: `${profile.name} · Solutions Architect & Product Builder`,
     template: `%s | ${profile.name}`,
   },
-  description: thesis.es,
+  description: metaDescription,
   keywords: [
     'Pablo Javier Rodríguez',
     'pablorodz',
     'Solutions Architect',
-    'Arquitecto de Soluciones',
-    'Digital Products Builder',
-    'Telecom OSS',
-    'Autonomous Agents',
+    'Integration Architect',
+    'Product Builder',
+    'API-First Workflows',
+    'Event-Driven Integrations',
+    'System of Record',
     'Model Context Protocol',
     'MCP',
     'Local-First Software',
-    'ITSM Automation',
-    'BMC Helix ITSM',
-    'Next.js',
     'TypeScript',
     'gripm',
-    'Software Architecture',
-    'Systems Design',
-    'Argentina Tech',
   ],
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
@@ -55,23 +53,23 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
     languages: {
-      'es-AR': '/',
-      'en-US': '/?lang=en',
+      'en-US': '/',
+      'es-AR': '/?lang=es',
     },
   },
   openGraph: {
     type: 'website',
-    locale: 'es_AR',
-    alternateLocale: ['en_US'],
+    locale: 'en_US',
+    alternateLocale: ['es_AR'],
     url: siteUrl,
-    siteName: `${profile.name} · Solutions Architect & Digital Products Builder`,
-    title: `${profile.name} · ${profile.role.en}`,
-    description: thesis.en,
+    siteName: `${profile.name} · Solutions Architect & Product Builder`,
+    title: `${profile.name} · Solutions Architect & Product Builder`,
+    description: metaDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${profile.name} · ${profile.role.en}`,
-    description: thesis.en,
+    title: `${profile.name} · Solutions Architect & Product Builder`,
+    description: metaDescription,
     creator: '@pablitorodz',
     site: '@pablitorodz',
   },
@@ -95,22 +93,22 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
       url: siteUrl,
-      name: `${profile.name} · Solutions Architect & Digital Products Builder`,
-      description: thesis.es,
+      name: `${profile.name} · Solutions Architect & Product Builder`,
+      description: metaDescription,
       publisher: {
         '@id': `${siteUrl}/#person`,
       },
-      inLanguage: ['es-AR', 'en-US'],
+      inLanguage: ['en-US', 'es-AR'],
     },
     {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: profile.name,
       alternateName: ['Pablo Rodríguez', profile.handle],
-      jobTitle: profile.role.en,
-      description: thesis.en,
+      jobTitle: 'Solutions Architect & Product Builder',
+      description: metaDescription,
       url: siteUrl,
-      image: profile.avatar,
+      image: `${siteUrl}${profile.avatar}`,
       email: `mailto:${profile.email}`,
       sameAs: [
         profile.links.github,
@@ -130,17 +128,15 @@ const jsonLd = {
         },
       ],
       knowsAbout: [
-        'Solution Architecture',
-        'Autonomous AI Agents',
+        'Solutions Architecture',
+        'Enterprise Integrations',
+        'Event-Driven Architecture',
+        'API-First Workflows',
+        'System of Record Boundaries',
         'Model Context Protocol (MCP)',
         'Local-First Software',
-        'OSS / BSS Operations',
-        'BMC Helix ITSM',
-        'Next.js',
         'TypeScript',
-        'Multi-Agent Orchestration',
-        'Continuous Improvement',
-        'Double-Entry Accounting Engines',
+        'Next.js',
       ],
       address: {
         '@type': 'PostalAddress',
@@ -189,7 +185,7 @@ async function resolveInitialLang(): Promise<Language> {
   } catch {
     // Fallback during static generation
   }
-  return 'es'
+  return 'en'
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -198,16 +194,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={initialLang}
-      className={`${geistSans.variable} ${geistMono.variable} font-sans h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0d0f14] text-zinc-100 font-sans selection:bg-indigo-500/30 selection:text-white overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-canvas text-ink-primary font-sans selection:bg-accent-subtle selection:text-ink-primary overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <LanguageProvider initialLang={initialLang}>
-          <LensProvider>{children}</LensProvider>
-        </LanguageProvider>
+        <LanguageProvider initialLang={initialLang}>{children}</LanguageProvider>
         <Analytics />
       </body>
     </html>

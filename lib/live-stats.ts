@@ -33,13 +33,13 @@ export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
     id: 'gripm',
     githubRepo: 'pablojavierrodriguez/gripm',
     npmPackage: '@gripm/board',
-    fallbackVersion: '1.7.0',
+    fallbackVersion: '1.12.0',
   },
   'gripm-playbook': {
     id: 'gripm-playbook',
     githubRepo: 'pablojavierrodriguez/gripm-playbook',
     npmPackage: '@gripm/playbook',
-    fallbackVersion: '2.5.0',
+    fallbackVersion: '3.0.0',
   },
 }
 
