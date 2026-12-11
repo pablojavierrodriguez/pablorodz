@@ -191,7 +191,7 @@ async function resolveInitialLang(): Promise<Language> {
   } catch {
     // Fallback during static generation
   }
-  return 'es'
+  return 'en'
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

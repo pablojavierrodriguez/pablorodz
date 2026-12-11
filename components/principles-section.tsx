@@ -12,7 +12,10 @@ export function PrinciplesSection() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="mb-10">
-          <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink-primary tracking-tight">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
+            {lang === 'es' ? '04 / Criterio & Principios' : '04 / Operating Principles'}
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
             {t(lang, 'principles.title')}
           </h2>
           <p className="text-sm text-ink-secondary mt-2 max-w-2xl leading-relaxed">

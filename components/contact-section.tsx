@@ -87,7 +87,10 @@ export function ContactSection() {
     <section id="contact" className="pt-16 pb-24 border-t border-hairline scroll-mt-20 bg-canvas">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="mb-10">
-          <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink-primary tracking-tight">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
+            {lang === 'es' ? '05 / Contacto Directo' : '05 / Direct Contact'}
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
             {t(lang, 'contact.title')}
           </h2>
           <p className="text-sm text-ink-secondary mt-2 max-w-xl leading-relaxed">

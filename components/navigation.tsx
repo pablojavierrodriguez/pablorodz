@@ -15,7 +15,8 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const links = [
-    { href: '#systems', id: 'systems', label: t(lang, 'nav.systems') },
+    { href: '#cases', id: 'cases', label: lang === 'es' ? 'Casos ADR' : 'Case Studies' },
+    { href: '#engineering', id: 'engineering', label: lang === 'es' ? 'Ingeniería' : 'Open Source' },
     { href: '#experience', id: 'experience', label: t(lang, 'nav.chronicle') },
     { href: '#principles', id: 'principles', label: t(lang, 'nav.principles') },
   ]
@@ -24,7 +25,7 @@ export function Navigation() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15)
 
-      const sectionIds = ['systems', 'experience', 'principles', 'contact']
+      const sectionIds = ['cases', 'engineering', 'experience', 'principles', 'contact']
       const scrollPosition = window.scrollY + 120
 
       for (const id of sectionIds) {

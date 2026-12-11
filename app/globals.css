@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: oklch(0.165 0.004 85);
-  --bg-surface-1: oklch(0.200 0.005 80);
-  --bg-surface-2: oklch(0.238 0.006 80);
-  --bg-inverse: oklch(0.920 0.010 85);
-  --bg-blueprint: oklch(0.152 0.012 248);
+  --bg-canvas: oklch(0.976 0.005 85);
+  --bg-surface-1: oklch(0.948 0.007 85);
+  --bg-surface-2: oklch(0.922 0.008 85);
+  --bg-inverse: oklch(0.165 0.006 70);
+  --bg-blueprint: oklch(0.945 0.012 248);
 
-  --fg-primary: oklch(0.920 0.010 85);
-  --fg-secondary: oklch(0.720 0.012 80);
-  --fg-muted: oklch(0.630 0.010 80);
-  --fg-inverse: oklch(0.165 0.004 85);
+  --fg-primary: oklch(0.165 0.006 70);
+  --fg-secondary: oklch(0.365 0.008 70);
+  --fg-muted: oklch(0.505 0.008 70);
+  --fg-inverse: oklch(0.976 0.005 85);
 
-  --border-hairline: oklch(0.920 0.010 85 / 12%);
-  --border-hairline-strong: oklch(0.920 0.010 85 / 26%);
-  --border-blueprint: oklch(0.670 0.065 250 / 24%);
+  --border-hairline: oklch(0.165 0.006 70 / 12%);
+  --border-hairline-strong: oklch(0.165 0.006 70 / 26%);
+  --border-blueprint: oklch(0.450 0.130 255 / 26%);
 
-  --accent: oklch(0.690 0.140 52);
-  --accent-hover: oklch(0.745 0.140 52);
-  --accent-subtle: oklch(0.690 0.140 52 / 12%);
-  --accent-border: oklch(0.690 0.140 52 / 38%);
+  --accent: oklch(0.450 0.145 255);
+  --accent-hover: oklch(0.385 0.145 255);
+  --accent-subtle: oklch(0.450 0.145 255 / 9%);
+  --accent-border: oklch(0.450 0.145 255 / 32%);
 
-  --lens-product: oklch(0.690 0.080 150);
-  --lens-product-subtle: oklch(0.690 0.080 150 / 12%);
-  --lens-arch: oklch(0.670 0.065 250);
-  --lens-arch-subtle: oklch(0.670 0.065 250 / 12%);
+  --lens-product: oklch(0.430 0.115 152);
+  --lens-product-subtle: oklch(0.430 0.115 152 / 10%);
+  --lens-arch: oklch(0.450 0.145 255);
+  --lens-arch-subtle: oklch(0.450 0.145 255 / 10%);
 
-  --status-warn: oklch(0.710 0.105 75);
-  --status-warn-subtle: oklch(0.710 0.105 75 / 12%);
-  --status-danger: oklch(0.610 0.135 24);
-  --status-danger-subtle: oklch(0.610 0.135 24 / 14%);
+  --status-warn: oklch(0.550 0.135 65);
+  --status-warn-subtle: oklch(0.550 0.135 65 / 10%);
+  --status-danger: oklch(0.510 0.165 24);
+  --status-danger-subtle: oklch(0.510 0.165 24 / 10%);
 
   --ring-focus: var(--accent);
-  --shadow-overlay: 0 20px 56px oklch(0 0 0 / 70%);
+  --shadow-overlay: 0 20px 56px oklch(0.165 0.006 70 / 16%);
 }
 
 @theme inline {

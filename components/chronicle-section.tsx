@@ -14,7 +14,10 @@ export function ChronicleSection() {
         {/* Header */}
         <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink-primary tracking-tight">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
+              {lang === 'es' ? '03 / Trayectoria Operativa' : '03 / Operating Trajectory'}
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
               {t(lang, 'chronicle.title')}
             </h2>
             <p className="text-sm text-ink-secondary mt-2 max-w-lg leading-relaxed">
