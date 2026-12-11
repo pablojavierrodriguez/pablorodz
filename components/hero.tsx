@@ -38,12 +38,12 @@ export function Hero() {
   const dossierMetrics = [
     {
       value: '3,500+',
-      label: lang === 'es' ? 'Usuarios OSS' : 'OSS Users',
+      label: lang === 'es' ? 'Usuarios OSS migrados' : 'OSS Users Migrated',
       tone: 'text-ink-primary',
     },
     {
-      value: '130k+',
-      label: lang === 'es' ? 'Inc. / mes' : 'Inc. / mo',
+      value: '+30%',
+      label: lang === 'es' ? 'Automatización ITSM' : 'ITSM Automation',
       tone: 'text-ink-primary',
     },
     {
@@ -86,17 +86,15 @@ export function Hero() {
   return (
     <section className="pt-24 sm:pt-28 pb-14 sm:pb-20 border-b border-hairline bg-canvas">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* LEFT COLUMN: Editorial Identity + Compact Technical Signature & Dossier */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT COLUMN: Editorial Identity */}
           <div className="lg:col-span-5 flex flex-col items-start text-left">
-            <h1 className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.06] text-ink-primary">
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-primary">
               {profile.name}
             </h1>
 
-            <p className="w-full mt-4 pb-5 border-b border-hairline text-xs sm:text-[13px] font-mono text-ink-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>{t(lang, 'hero.role')}</span>
-              <span className="text-hairline-strong">/</span>
-              <span className="text-ink-muted">{profile.location.country}</span>
+            <p className="w-full mt-4 pb-5 border-b border-hairline text-xs sm:text-[13px] font-mono text-ink-secondary">
+              {t(lang, 'hero.role')}
             </p>
 
             <p className="mt-6 text-base text-ink-secondary leading-[1.65] font-normal">
@@ -122,105 +120,8 @@ export function Hero() {
               </a>
             </div>
 
-            {/* Compact Technical Signature + Collapsible Dossier */}
-            <div className="mt-8 w-full rounded-none border border-hairline bg-surface-1">
-              <button
-                ref={dossierTriggerRef}
-                type="button"
-                onClick={() => setDossierOpen((prev) => !prev)}
-                aria-expanded={dossierOpen}
-                aria-controls="hero-trajectory-dossier"
-                className="min-h-[68px] w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-surface-2 transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <Image
-                    src={profile.avatar}
-                    alt={profile.name}
-                    width={52}
-                    height={52}
-                    className="w-[52px] h-[52px] object-cover object-center grayscale contrast-105 rounded-[2px] border border-hairline-strong shrink-0"
-                    priority
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-ink-primary truncate">
-                      {lang === 'es'
-                        ? 'Arquitecto de Soluciones · Personal'
-                        : 'Solutions Architect · Personal'}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-ink-muted tabular-nums truncate">
-                      {lang === 'es'
-                        ? '3,500+ usuarios · 130k+ inc/mes · -25% MTTR'
-                        : '3,500+ users · 130k+ inc/mo · -25% MTTR'}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-accent shrink-0">
-                  <span>
-                    {dossierOpen ? (lang === 'es' ? 'Cerrar' : 'Close') : 'Dossier'}
-                  </span>
-                  {dossierOpen ? <ChevronUpIcon size={13} /> : <ChevronDownIcon size={13} />}
-                </span>
-              </button>
-
-              {dossierOpen && (
-                <div id="hero-trajectory-dossier" className="border-t border-hairline">
-                  {/* 3-Figure Ledger */}
-                  <div className="grid grid-cols-3 divide-x divide-hairline border-b border-hairline bg-canvas">
-                    {dossierMetrics.map((metric) => (
-                      <div key={metric.label} className="px-3 py-2.5">
-                        <div className={`font-mono text-sm font-semibold tabular-nums ${metric.tone}`}>
-                          {metric.value}
-                        </div>
-                        <div className="mt-0.5 font-mono text-[10px] text-ink-muted truncate">
-                          {metric.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* 3 Navigable Rows */}
-                  <div className="divide-y divide-hairline">
-                    {dossierRows.map((row) => (
-                      <button
-                        key={row.title}
-                        type="button"
-                        onClick={(e) => {
-                          setDossierOpen(false)
-                          scrollToSection(e, row.target)
-                        }}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 text-left hover:bg-surface-2 transition-colors cursor-pointer flex items-start justify-between gap-3 group"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${
-                                row.highlight ? 'text-accent' : 'text-ink-muted'
-                              }`}
-                            >
-                              {row.tag}
-                            </span>
-                            <span className="text-xs font-medium text-ink-primary group-hover:text-accent transition-colors truncate">
-                              {row.title}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 font-mono text-[11px] text-ink-muted truncate">
-                            {row.detail}
-                          </p>
-                        </div>
-                        <ArrowRightIcon
-                          size={13}
-                          className="text-ink-muted group-hover:text-ink-primary shrink-0 mt-1"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
             {/* Metadata Links */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-ink-muted">
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-ink-muted">
               <a
                 href={profile.links.github}
                 target="_blank"
@@ -247,6 +148,104 @@ export function Hero() {
           <div className="lg:col-span-7 w-full">
             <HeroSplitLens />
           </div>
+        </div>
+
+        {/* Full-Width Aligned Trajectory Dossier */}
+        <div className="mt-8 w-full rounded-none border border-hairline bg-surface-1">
+          <button
+            ref={dossierTriggerRef}
+            type="button"
+            onClick={() => setDossierOpen((prev) => !prev)}
+            aria-expanded={dossierOpen}
+            aria-controls="hero-trajectory-dossier"
+            className="min-h-[64px] w-full px-4 py-2.5 flex items-center justify-between gap-4 text-left hover:bg-surface-2 transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <Image
+                src={profile.avatar}
+                alt={profile.name}
+                width={44}
+                height={44}
+                className="w-[44px] h-[44px] object-cover object-center grayscale contrast-105 rounded-[2px] border border-hairline-strong shrink-0"
+                priority
+              />
+              <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-3">
+                <p className="text-xs font-medium text-ink-primary truncate">
+                  {lang === 'es'
+                    ? 'Arquitecto de Soluciones · Personal'
+                    : 'Solutions Architect · Personal'}
+                </p>
+                <span className="hidden sm:inline text-hairline-strong">/</span>
+                <p className="font-mono text-[11px] text-ink-muted tabular-nums truncate">
+                  {lang === 'es'
+                    ? 'TM Forum ODA · 3,500+ usuarios OSS · -25% MTTR'
+                    : 'TM Forum ODA · 3,500+ OSS users · -25% MTTR'}
+                </p>
+              </div>
+            </div>
+
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-accent shrink-0">
+              <span>
+                {dossierOpen ? (lang === 'es' ? 'Cerrar' : 'Close') : 'Dossier'}
+              </span>
+              {dossierOpen ? <ChevronUpIcon size={13} /> : <ChevronDownIcon size={13} />}
+            </span>
+          </button>
+
+          {dossierOpen && (
+            <div id="hero-trajectory-dossier" className="border-t border-hairline">
+              {/* 3-Figure Ledger */}
+              <div className="grid grid-cols-3 divide-x divide-hairline border-b border-hairline bg-canvas">
+                {dossierMetrics.map((metric) => (
+                  <div key={metric.label} className="px-4 py-3">
+                    <div className={`font-mono text-sm font-semibold tabular-nums ${metric.tone}`}>
+                      {metric.value}
+                    </div>
+                    <div className="mt-0.5 font-mono text-[10px] text-ink-muted truncate">
+                      {metric.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* 3 Navigable Rows */}
+              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline">
+                {dossierRows.map((row) => (
+                  <button
+                    key={row.title}
+                    type="button"
+                    onClick={(e) => {
+                      setDossierOpen(false)
+                      scrollToSection(e, row.target)
+                    }}
+                    className="w-full min-h-[44px] px-4 py-3 text-left hover:bg-surface-2 transition-colors cursor-pointer flex items-start justify-between gap-3 group"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${
+                            row.highlight ? 'text-accent' : 'text-ink-muted'
+                          }`}
+                        >
+                          {row.tag}
+                        </span>
+                        <span className="text-xs font-medium text-ink-primary group-hover:text-accent transition-colors truncate">
+                          {row.title}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-mono text-[11px] text-ink-muted truncate">
+                        {row.detail}
+                      </p>
+                    </div>
+                    <ArrowRightIcon
+                      size={13}
+                      className="text-ink-muted group-hover:text-ink-primary shrink-0 mt-1"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

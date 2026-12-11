@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
 import { useLens, type Lens } from '@/lib/lens-context'
+import { useLiveStats } from '@/lib/use-live-stats'
 import { systems } from '@/lib/content'
 import { ArrowUpRightIcon, SplitHandleIcon } from '@/components/icons'
 
@@ -14,6 +15,8 @@ function clampSplit(value: number): number {
 export function HeroSplitLens() {
   const { lang } = useLanguage()
   const { lens, setLens } = useLens()
+  const { getStats } = useLiveStats()
+  const gripmVersion = (getStats('gripm')?.version ?? '1.12.0').replace(/^v/, '')
 
   const [split, setSplit] = useState<number>(50)
   const [trackedLens, setTrackedLens] = useState<Lens>(lens)
@@ -138,7 +141,7 @@ export function HeroSplitLens() {
         <div className="font-mono text-[11px] text-ink-secondary flex items-center gap-1.5">
           <span className="text-ink-primary font-medium">gripm</span>
           <span className="text-hairline-strong">/</span>
-          <span className="text-ink-muted">v1.7.0</span>
+          <span className="text-ink-muted">v{gripmVersion}</span>
         </div>
 
         <div className="flex items-center gap-2">

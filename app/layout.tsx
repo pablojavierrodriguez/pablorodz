@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import './globals.css'
 import { LanguageProvider } from '@/lib/language-context'
@@ -8,23 +8,15 @@ import { getSiteUrl, profile, thesis } from '@/lib/content'
 import type { Language } from '@/lib/translations'
 import { Analytics } from '@vercel/analytics/next'
 
-const fraunces = Fraunces({
-  variable: '--font-display',
-  subsets: ['latin'],
-  axes: ['opsz'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-})
-
 const ibmPlexSans = IBM_Plex_Sans({
-  variable: '--font-sans',
+  variable: '--font-ibm-sans',
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
-  variable: '--font-mono',
+  variable: '--font-ibm-mono',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
@@ -208,7 +200,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={initialLang}
-      className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink-primary font-sans selection:bg-accent-subtle selection:text-ink-primary overflow-x-hidden">
         <script
