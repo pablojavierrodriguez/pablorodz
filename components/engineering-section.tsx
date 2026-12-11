@@ -18,60 +18,55 @@ export function EngineeringSection() {
   const gripmVersion = (gripmStats?.version ?? '1.12.0').replace(/^v/, '')
   const playbookVersion = (playbookStats?.version ?? '3.0.0').replace(/^v/, '')
 
-  const flowSteps = [
+  const architectureLayers = [
     {
       node: 'AI Agents / IDEs',
       detail: 'Cursor · Claude Code · Antigravity · Windsurf · OpenCode',
     },
     {
-      node: 'gripm MCP Server',
-      detail: 'JSON-RPC over stdio · Deterministic tool contracts',
+      node: 'MCP Server (stdio)',
+      detail: 'JSON-RPC tool contracts for structured backlog operations',
     },
     {
-      node: 'Git Markdown SoR',
-      detail: 'Versioned specs & acceptance criteria alongside code',
+      node: 'Git Markdown Backlog',
+      detail: 'Versioned specs and acceptance criteria alongside source code',
     },
     {
       node: 'Local Web Cockpit',
-      detail: 'React 18 + Vite · FS watcher · Zero cloud lock-in',
+      detail: 'React 18 + Vite synced via filesystem watcher, no cloud DB',
     },
   ]
 
   return (
     <section id="engineering" className="py-16 sm:py-20 border-b border-hairline scroll-mt-16 bg-surface-1/40">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
-              {lang === 'es' ? '02 / Ingeniería Abierta en Producción' : '02 / Public Engineering Proof'}
+              {lang === 'es' ? '02 / Open Source' : '02 / Open Source'}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
-              {lang === 'es'
-                ? 'No solo dibujo diagramas: shippeo software moderno'
-                : "I don't just draw boxes: I ship production software"}
+              {lang === 'es' ? 'Proyecto destacado: gripm' : 'Featured project: gripm'}
             </h2>
           </div>
           <p className="text-xs font-mono text-ink-muted max-w-sm leading-relaxed">
             {lang === 'es'
-              ? 'Un solo activo público activo para demostrar rigor de arquitectura, TypeScript y gobernanza de agentes.'
-              : 'One focused public flagship demonstrating architectural rigor, TypeScript execution, and AI workflow governance.'}
+              ? 'Herramienta propia en TypeScript para gestionar backlogs en Git con agentes de IA.'
+              : 'Independent TypeScript tooling for Git-backed backlogs and AI coding agents.'}
           </p>
         </div>
 
-        {/* Main Flagship Card: gripm */}
+        {/* Main Card: gripm */}
         <div className="border border-hairline-strong bg-canvas">
           {/* Spec Bar */}
           <div className="px-5 sm:px-6 py-3.5 border-b border-hairline bg-surface-1 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-sm font-semibold text-ink-primary">gripm</span>
               <span className="font-mono text-[11px] px-2 py-0.5 border border-hairline-strong bg-canvas text-ink-secondary tabular-nums">
                 @gripm/board v{gripmVersion}
               </span>
               <span className="font-mono text-[11px] px-2 py-0.5 border border-hairline-strong bg-canvas text-ink-secondary tabular-nums">
                 @gripm/playbook v{playbookVersion}
-              </span>
-              <span className="font-mono text-[11px] text-lens-product">
-                {lang === 'es' ? '● Open Source · npm' : '● Open Source · npm'}
               </span>
             </div>
 
@@ -83,7 +78,7 @@ export function EngineeringSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-accent hover:text-accent-hover transition-colors font-medium"
                 >
-                  <span>{lang === 'es' ? 'Demo en vivo' : 'Live Demo'}</span>
+                  <span>{lang === 'es' ? 'Demo' : 'Live Demo'}</span>
                   <ArrowUpRightIcon size={13} />
                 </a>
               )}
@@ -114,7 +109,7 @@ export function EngineeringSection() {
 
           {/* 2-Column Content */}
           <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
-            {/* Left: Real Production Screenshot */}
+            {/* Left: Screenshot */}
             <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4 bg-surface-1/30">
               <div className="border border-hairline-strong overflow-hidden bg-[#0c0e14]">
                 <Image
@@ -127,11 +122,11 @@ export function EngineeringSection() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
                 <span>npx @gripm/board</span>
-                <span>{lang === 'es' ? 'Local-first · Sin base cloud' : 'Local-first · Zero cloud DB'}</span>
+                <span>{lang === 'es' ? 'Local-first · Sin base cloud' : 'Local-first · No cloud DB'}</span>
               </div>
             </div>
 
-            {/* Right: Architecture & Why It Matters */}
+            {/* Right: Overview & Architecture */}
             <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-6">
               <div>
                 <p className="text-sm sm:text-[15px] text-ink-primary font-medium leading-relaxed">
@@ -141,9 +136,8 @@ export function EngineeringSection() {
                   {gripm.description[lang]}
                 </p>
 
-                {/* Clean Vertical Boundary Flow */}
-                <div className="mt-6 border border-hairline-strong divide-y divide-hairline bg-surface-1/50">
-                  {flowSteps.map((step, idx) => (
+                <div className="mt-5 border border-hairline-strong divide-y divide-hairline bg-surface-1/40">
+                  {architectureLayers.map((step, idx) => (
                     <div key={step.node} className="px-3.5 py-2.5 flex items-baseline gap-3">
                       <span className="font-mono text-[10px] text-accent shrink-0">
                         0{idx + 1}
@@ -174,7 +168,7 @@ export function EngineeringSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:text-accent-hover shrink-0"
                     >
-                      <span>Repo</span>
+                      <span>GitHub</span>
                       <ArrowUpRightIcon size={12} />
                     </a>
                   )}
@@ -193,13 +187,6 @@ export function EngineeringSection() {
             </div>
           </div>
         </div>
-
-        {/* Disciplined Scope Note */}
-        <p className="mt-4 font-mono text-[11px] text-ink-muted">
-          {lang === 'es'
-            ? 'Otros desarrollos propios (c3admin SaaS multi-tenant, DOM finanzas local-first) están en pausa estratégica para concentrar la ejecución pública en gripm.'
-            : 'Other private builds (c3admin multi-tenant SaaS, DOM local-first finance) are intentionally paused to keep public engineering focus on gripm.'}
-        </p>
       </div>
     </section>
   )

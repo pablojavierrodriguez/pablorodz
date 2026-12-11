@@ -23,26 +23,26 @@ export function Hero() {
   const indexRows = [
     {
       num: '01',
-      label: lang === 'es' ? 'Casos de Arquitectura (ADRs)' : 'Enterprise Architecture (ADRs)',
+      label: lang === 'es' ? 'Casos de Estudio' : 'Case Studies',
       detail:
         lang === 'es'
-          ? 'Límites SoR EAM ↔ ERP · WFM/WOM & BMC Helix (TMF)'
-          : 'EAM ↔ ERP SoR boundaries · WFM/WOM & BMC Helix (TMF)',
+          ? 'Integración EAM ↔ ERP · Work Management e ITSM'
+          : 'EAM ↔ ERP integration · Work Management & ITSM',
       target: '#cases',
     },
     {
       num: '02',
-      label: lang === 'es' ? 'Ingeniería Abierta' : 'Public Engineering Proof',
-      detail: `gripm (@gripm/board v${gripmVersion}) · MCP · Local-first`,
+      label: lang === 'es' ? 'Open Source' : 'Open Source',
+      detail: `gripm (@gripm/board v${gripmVersion}) · MCP & local-first`,
       target: '#engineering',
     },
     {
       num: '03',
-      label: lang === 'es' ? 'Escala Operativa Real' : 'Production Track Record',
+      label: lang === 'es' ? 'Experiencia' : 'Experience',
       detail:
         lang === 'es'
-          ? '18 años en Telco · 3,500+ usuarios OSS · −25% MTTR'
-          : '18 yrs Telecom · 3,500+ OSS users · −25% MTTR',
+          ? 'Operaciones telecom, Product Ownership y Arquitectura'
+          : 'Telecom operations, Product Ownership & Architecture',
       target: '#experience',
     },
   ]
@@ -51,13 +51,13 @@ export function Hero() {
     <section className="pt-24 sm:pt-28 pb-14 sm:pb-20 border-b border-hairline bg-canvas">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* LEFT COLUMN: Sharp Positioning */}
+          {/* LEFT COLUMN: Grounded, human positioning */}
           <div className="lg:col-span-7 flex flex-col justify-between text-left">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-4">
                 {lang === 'es'
-                  ? 'Dossier de Arquitectura & Operaciones · Remoto UTC-3'
-                  : 'Architecture & Operations Dossier · Remote UTC-3 (US Overlap)'}
+                  ? 'Arquitecto de Soluciones · Remoto (UTC-3)'
+                  : 'Solutions Architect · Remote (UTC-3)'}
               </p>
 
               <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink-primary">
@@ -66,38 +66,38 @@ export function Hero() {
 
               <p className="mt-3 pb-5 border-b border-hairline text-sm sm:text-[15px] font-mono text-ink-secondary">
                 {lang === 'es'
-                  ? 'Arquitecto de Soluciones e Integraciones · OSS, EAM & ITSM'
-                  : 'Solutions & Integration Architect · OSS, EAM & ITSM'}
+                  ? 'Arquitectura de Soluciones OSS · Producto Técnico · Software Propio'
+                  : 'OSS Solutions Architecture · Technical Product · Independent Software'}
               </p>
 
               <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.65] max-w-2xl">
                 {lang === 'es'
-                  ? '18 años operando infraestructura telecom a gran escala, definiendo límites estrictos de Sistema de Registro e integraciones bajo estándares TM Forum — y construyendo software moderno directamente en producción.'
-                  : '18 years operating large-scale telecom platforms, defining strict System-of-Record boundaries and TM Forum integrations—and shipping modern software directly to production.'}
+                  ? 'Arquitecto de Soluciones en operaciones telecom (OSS), con un recorrido que pasó por soporte técnico, mejora de procesos y product ownership. En paralelo, diseño y construyo herramientas para desarrolladores y productos web — como gripm, un espacio de trabajo local-first para equipos y agentes de IA.'
+                  : 'Solutions Architect in telecom operations (OSS), with a background spanning technical support, process improvement, and product ownership. Outside my corporate role, I design and build developer tools and web software—most recently gripm, a local-first workspace for developers and AI agents.'}
               </p>
             </div>
 
-            {/* CTAs aligned cleanly with bottom of right column */}
+            {/* CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#cases"
                 onClick={(e) => scrollToSection(e, '#cases')}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-inverse text-ink-inverse text-xs sm:text-sm font-mono font-medium hover:bg-accent transition-colors cursor-pointer"
               >
-                <span>{lang === 'es' ? 'Ver casos de arquitectura' : 'Read architecture cases'}</span>
+                <span>{lang === 'es' ? 'Ver casos de estudio' : 'View case studies'}</span>
                 <ArrowRightIcon size={14} />
               </a>
               <a
-                href="#engineering"
-                onClick={(e) => scrollToSection(e, '#engineering')}
+                href="#contact"
+                onClick={(e) => scrollToSection(e, '#contact')}
                 className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 border border-hairline-strong bg-surface-1 text-ink-primary text-xs sm:text-sm font-mono font-medium hover:bg-surface-2 hover:border-accent-border transition-colors cursor-pointer"
               >
-                {lang === 'es' ? 'Inspeccionar gripm' : 'Inspect gripm'}
+                {lang === 'es' ? 'Contacto' : 'Contact'}
               </a>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Fixed, Level Dossier Index Card */}
+          {/* RIGHT COLUMN: Clean Summary Index Card */}
           <div className="lg:col-span-5 flex flex-col border border-hairline-strong bg-surface-1">
             {/* Identity Header */}
             <div className="px-4 py-3.5 border-b border-hairline bg-canvas flex items-center gap-3.5">
@@ -117,13 +117,13 @@ export function Hero() {
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] text-ink-muted truncate">
                   {lang === 'es'
-                    ? 'Operó · Arquitectó · Construyó'
-                    : 'Operated it · Architected it · Built it'}
+                    ? 'Telecom Argentina · Dominio OSS'
+                    : 'Telecom Argentina · OSS Domain'}
                 </p>
               </div>
             </div>
 
-            {/* 3 Scannable Proof Rows */}
+            {/* 3 Navigation Rows */}
             <div className="divide-y divide-hairline flex-1 flex flex-col justify-center">
               {indexRows.map((row) => (
                 <button
