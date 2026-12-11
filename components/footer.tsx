@@ -18,29 +18,10 @@ export function Footer() {
               : 'Solutions Architect & Product Builder'}
           </p>
         </div>
-        <div className="flex flex-col items-center sm:items-end gap-1">
-          <div className="flex items-center gap-3">
-            <SiteSpecsTrigger />
-            <span>·</span>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink-primary transition-colors cursor-pointer"
-            >
-              GitHub
-            </a>
-            <span>·</span>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink-primary transition-colors cursor-pointer"
-            >
-              LinkedIn
-            </a>
-          </div>
-          <p>© 2026</p>
+        <div className="flex items-center gap-3">
+          <SiteSpecsTrigger />
+          <span>·</span>
+          <span>© 2026</span>
         </div>
       </div>
     </footer>
