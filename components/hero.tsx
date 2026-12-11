@@ -49,7 +49,7 @@ export function Hero() {
   ]
 
   return (
-    <section className="relative pt-24 sm:pt-28 pb-16 sm:pb-20 border-b border-hairline bg-canvas bg-[radial-gradient(ellipse_65%_45%_at_50%_0%,rgba(110,158,255,0.08),transparent_72%)]">
+    <section className="relative pt-24 sm:pt-28 pb-16 sm:pb-20 border-b border-hairline bg-canvas bg-[radial-gradient(ellipse_65%_45%_at_50%_0%,var(--hero-glow),transparent_72%)]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* LEFT COLUMN */}
@@ -82,7 +82,7 @@ export function Hero() {
               <a
                 href="#work"
                 onClick={(e) => scrollToSection(e, '#work')}
-                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-md bg-inverse text-ink-inverse text-xs sm:text-sm font-mono font-medium hover:bg-white transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-md bg-inverse text-ink-inverse text-xs sm:text-sm font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
               >
                 <span>{lang === 'es' ? 'Ver casos y código' : 'View selected work'}</span>
                 <ArrowRightIcon size={14} />

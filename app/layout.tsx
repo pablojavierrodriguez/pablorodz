@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import './globals.css'
 import { LanguageProvider } from '@/lib/language-context'
+import { ThemeProvider } from '@/lib/theme-context'
 import { getSiteUrl, profile } from '@/lib/content'
 import type { Language } from '@/lib/translations'
 import { Analytics } from '@vercel/analytics/next'
@@ -194,14 +195,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={initialLang}
+      suppressHydrationWarning
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink-primary font-sans selection:bg-accent-subtle selection:text-ink-primary overflow-x-hidden">
         <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('pablorodz_theme')==='light'){document.documentElement.dataset.theme='light'}}catch(e){}`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <LanguageProvider initialLang={initialLang}>{children}</LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider initialLang={initialLang}>{children}</LanguageProvider>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

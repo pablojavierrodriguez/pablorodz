@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --bg-canvas: #09090b;
   --bg-surface-1: #111114;
   --bg-surface-2: #18181d;
@@ -21,6 +22,38 @@
 
   --positive: #34d399;
   --positive-subtle: rgba(52, 211, 153, 0.1);
+
+  --hero-glow: rgba(110, 158, 255, 0.08);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  --ring-focus: var(--accent);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #fafafa;
+  --bg-surface-1: #f4f4f5;
+  --bg-surface-2: #e9e9ec;
+  --bg-inverse: #111114;
+
+  --fg-primary: #111114;
+  --fg-secondary: #52525b;
+  --fg-muted: #71717a;
+  --fg-inverse: #fafafa;
+
+  --border-hairline: rgba(17, 17, 20, 0.09);
+  --border-hairline-strong: rgba(17, 17, 20, 0.18);
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-subtle: rgba(37, 99, 235, 0.08);
+  --accent-border: rgba(37, 99, 235, 0.28);
+
+  --positive: #059669;
+  --positive-subtle: rgba(5, 150, 105, 0.08);
+
+  --hero-glow: rgba(37, 99, 235, 0.06);
+  --shadow-overlay: 0 24px 64px rgba(17, 17, 20, 0.14);
 
   --ring-focus: var(--accent);
 }

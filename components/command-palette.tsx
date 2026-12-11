@@ -1,0 +1,428 @@
+'use client'
+
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
+import { useLanguage } from '@/lib/language-context'
+import { useTheme } from '@/lib/theme-context'
+import { profile, systems } from '@/lib/content'
+import { openSiteSpecs } from '@/components/site-specs-modal'
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+  CloseIcon,
+  CopyIcon,
+  SearchIcon,
+} from '@/components/icons'
+
+interface PaletteAction {
+  id: string
+  title: string
+  subtitle?: string
+  group: 'navigation' | 'actions' | 'links'
+  keywords: string[]
+  badge?: string
+  external?: boolean
+  perform: () => void | Promise<void>
+}
+
+export function openCommandPalette() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pablorodz:open-palette'))
+  }
+}
+
+export function CommandPaletteTrigger() {
+  const { lang } = useLanguage()
+
+  return (
+    <button
+      type="button"
+      onClick={openCommandPalette}
+      aria-label={lang === 'es' ? 'Abrir paleta de comandos (Ctrl+K)' : 'Open command palette (Cmd+K)'}
+      title={lang === 'es' ? 'Paleta de comandos (Ctrl+K)' : 'Command palette (Cmd+K)'}
+      className="inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer font-mono text-[11px]"
+    >
+      <SearchIcon size={13} className="text-ink-muted shrink-0" />
+      <span className="hidden lg:inline text-ink-muted">
+        {lang === 'es' ? 'Buscar' : 'Search'}
+      </span>
+      <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-canvas border border-hairline text-[10px] text-ink-muted">
+        ⌘K
+      </kbd>
+    </button>
+  )
+}
+
+export function CommandPalette() {
+  const { lang, setLang } = useLanguage()
+  const { theme, toggleTheme } = useTheme()
+  const [isOpen, setIsOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const inputRef = useRef<HTMLInputElement>(null)
+  const gripm = systems[0]
+
+  const closePalette = useCallback(() => {
+    setIsOpen(false)
+    setQuery('')
+    setSelectedIndex(0)
+  }, [])
+
+  const scrollTo = useCallback(
+    (selector: string) => {
+      closePalette()
+      const el = document.querySelector(selector) as HTMLElement | null
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 72
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+      }
+    },
+    [closePalette]
+  )
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      const isInput =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        Boolean(target?.isContentEditable)
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setIsOpen((prev) => !prev)
+        return
+      }
+
+      if (e.key === '/' && !isInput && !isOpen) {
+        e.preventDefault()
+        setIsOpen(true)
+        return
+      }
+
+      if (e.key === 'Escape' && isOpen) {
+        e.preventDefault()
+        closePalette()
+      }
+    }
+
+    const onCustomOpen = () => setIsOpen(true)
+
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('pablorodz:open-palette', onCustomOpen)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('pablorodz:open-palette', onCustomOpen)
+    }
+  }, [isOpen, closePalette])
+
+  useEffect(() => {
+    if (isOpen) {
+      requestAnimationFrame(() => inputRef.current?.focus())
+    }
+  }, [isOpen])
+
+  const actions = useMemo<PaletteAction[]>(() => {
+    const list: PaletteAction[] = [
+      {
+        id: 'nav-work',
+        title: lang === 'es' ? 'Ir a Trabajo Seleccionado' : 'Go to Selected Work',
+        subtitle: lang === 'es' ? 'Casos de arquitectura y gripm' : 'Architecture case studies & gripm',
+        group: 'navigation',
+        keywords: ['work', 'cases', 'adr', 'eam', 'erp', 'trabajo', 'casos'],
+        perform: () => scrollTo('#work'),
+      },
+      {
+        id: 'nav-gripm',
+        title: 'Go to gripm',
+        subtitle: '@gripm/board · MCP & local-first workspace',
+        group: 'navigation',
+        keywords: ['gripm', 'mcp', 'open source', 'npm', 'board'],
+        perform: () => scrollTo('#gripm'),
+      },
+      {
+        id: 'nav-approach',
+        title: lang === 'es' ? 'Ir a Modelo Operativo' : 'Go to Operating Model',
+        subtitle: lang === 'es' ? 'Cómo trabajo y principios' : 'How I work & operating principles',
+        group: 'navigation',
+        keywords: ['approach', 'principles', 'operating', 'enfoque', 'principios'],
+        perform: () => scrollTo('#approach'),
+      },
+      {
+        id: 'nav-experience',
+        title: lang === 'es' ? 'Ir a Experiencia' : 'Go to Experience',
+        subtitle: lang === 'es' ? 'Trayectoria y credenciales' : 'Timeline & credentials',
+        group: 'navigation',
+        keywords: ['experience', 'cv', 'resume', 'timeline', 'experiencia'],
+        perform: () => scrollTo('#experience'),
+      },
+      {
+        id: 'nav-contact',
+        title: lang === 'es' ? 'Ir a Contacto' : 'Go to Contact',
+        subtitle: profile.email,
+        group: 'navigation',
+        keywords: ['contact', 'email', 'hire', 'contacto'],
+        perform: () => scrollTo('#contact'),
+      },
+      {
+        id: 'act-theme',
+        title:
+          theme === 'dark'
+            ? lang === 'es'
+              ? 'Cambiar a tema claro (Light)'
+              : 'Switch to Light theme'
+            : lang === 'es'
+              ? 'Cambiar a tema oscuro (Dark)'
+              : 'Switch to Dark theme',
+        group: 'actions',
+        badge: theme === 'dark' ? 'DARK → LIGHT' : 'LIGHT → DARK',
+        keywords: ['theme', 'dark', 'light', 'mode', 'tema', 'claro', 'oscuro'],
+        perform: () => {
+          toggleTheme()
+          closePalette()
+        },
+      },
+      {
+        id: 'act-lang',
+        title: lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a Español',
+        group: 'actions',
+        badge: lang === 'es' ? 'ES → EN' : 'EN → ES',
+        keywords: ['language', 'english', 'spanish', 'idioma', 'es', 'en'],
+        perform: () => {
+          setLang(lang === 'es' ? 'en' : 'es')
+          closePalette()
+        },
+      },
+      {
+        id: 'act-specs',
+        title: lang === 'es' ? 'Abrir Site Specs' : 'Open Site Specs',
+        subtitle: 'Next.js 16.5 · TypeScript · IBM Plex · Live stats',
+        group: 'actions',
+        keywords: ['specs', 'stack', 'tech', 'ficha', 'meta'],
+        perform: () => {
+          closePalette()
+          openSiteSpecs()
+        },
+      },
+      {
+        id: 'act-copy-email',
+        title: copiedEmail
+          ? lang === 'es'
+            ? 'Email copiado al portapapeles'
+            : 'Email copied to clipboard'
+          : lang === 'es'
+            ? 'Copiar email'
+            : 'Copy email address',
+        subtitle: profile.email,
+        group: 'actions',
+        keywords: ['copy', 'email', 'mail', 'copiar'],
+        perform: async () => {
+          try {
+            await navigator.clipboard.writeText(profile.email)
+            setCopiedEmail(true)
+            setTimeout(() => {
+              setCopiedEmail(false)
+              closePalette()
+            }, 900)
+          } catch {
+            closePalette()
+          }
+        },
+      },
+      {
+        id: 'link-gripm-gh',
+        title: 'gripm · GitHub',
+        subtitle: 'github.com/pablojavierrodriguez/gripm',
+        group: 'links',
+        external: true,
+        keywords: ['github', 'gripm', 'repo', 'code'],
+        perform: () => {
+          if (gripm.links.github) window.open(gripm.links.github, '_blank', 'noopener,noreferrer')
+          closePalette()
+        },
+      },
+      {
+        id: 'link-gripm-npm',
+        title: '@gripm/board · npm',
+        subtitle: 'npmjs.com/package/@gripm/board',
+        group: 'links',
+        external: true,
+        keywords: ['npm', 'gripm', 'package'],
+        perform: () => {
+          if (gripm.links.npm) window.open(gripm.links.npm, '_blank', 'noopener,noreferrer')
+          closePalette()
+        },
+      },
+      {
+        id: 'link-linkedin',
+        title: 'LinkedIn',
+        subtitle: 'linkedin.com/in/pablojavierrodriguez',
+        group: 'links',
+        external: true,
+        keywords: ['linkedin', 'profile', 'social'],
+        perform: () => {
+          window.open(profile.links.linkedin, '_blank', 'noopener,noreferrer')
+          closePalette()
+        },
+      },
+    ]
+    return list
+  }, [lang, theme, copiedEmail, gripm.links.github, gripm.links.npm, scrollTo, toggleTheme, setLang, closePalette])
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return actions
+    return actions.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        (a.subtitle && a.subtitle.toLowerCase().includes(q)) ||
+        a.keywords.some((k) => k.includes(q))
+    )
+  }, [actions, query])
+
+  const activeIndex = Math.min(selectedIndex, Math.max(0, filtered.length - 1))
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setSelectedIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0))
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setSelectedIndex((prev) =>
+        filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0
+      )
+    } else if (e.key === 'Enter' && filtered[activeIndex]) {
+      e.preventDefault()
+      filtered[activeIndex].perform()
+    }
+  }
+
+  if (!isOpen) return null
+
+  const groupLabels: Record<PaletteAction['group'], string> = {
+    navigation: lang === 'es' ? 'Navegación' : 'Navigation',
+    actions: lang === 'es' ? 'Preferencias y Acciones' : 'Preferences & Actions',
+    links: lang === 'es' ? 'Enlaces Rápidos' : 'Quick Links',
+  }
+
+  const groups: PaletteAction['group'][] = ['navigation', 'actions', 'links']
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/60 backdrop-blur-sm"
+      onClick={closePalette}
+      role="dialog"
+      aria-modal="true"
+      aria-label={lang === 'es' ? 'Paleta de comandos' : 'Command palette'}
+    >
+      <div
+        className="w-full max-w-lg rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Search Input */}
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-hairline bg-canvas/60">
+          <SearchIcon size={15} className="text-ink-muted shrink-0" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setSelectedIndex(0)
+            }}
+            onKeyDown={handleInputKeyDown}
+            placeholder={
+              lang === 'es'
+                ? 'Escribí un comando o sección...'
+                : 'Type a command or jump to a section...'
+            }
+            className="w-full bg-transparent text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={closePalette}
+            aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+            className="p-1 rounded text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+          >
+            <CloseIcon size={14} />
+          </button>
+        </div>
+
+        {/* Results */}
+        <div className="max-h-[55vh] overflow-y-auto p-2">
+          {filtered.length === 0 ? (
+            <p className="py-8 text-center font-mono text-xs text-ink-muted">
+              {lang === 'es' ? 'Sin resultados.' : 'No matching commands.'}
+            </p>
+          ) : (
+            groups.map((group) => {
+              const items = filtered.filter((item) => item.group === group)
+              if (items.length === 0) return null
+              return (
+                <div key={group} className="mb-2 last:mb-0">
+                  <p className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                    {groupLabels[group]}
+                  </p>
+                  {items.map((item) => {
+                    const idx = filtered.indexOf(item)
+                    const isSelected = idx === activeIndex
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onMouseEnter={() => setSelectedIndex(idx)}
+                        onClick={() => item.perform()}
+                        className={`w-full px-2.5 py-2 rounded-md text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-accent-subtle text-ink-primary'
+                            : 'text-ink-secondary hover:bg-surface-2'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-ink-primary truncate">
+                            {item.title}
+                          </p>
+                          {item.subtitle && (
+                            <p className="font-mono text-[11px] text-ink-muted truncate mt-0.5">
+                              {item.subtitle}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {item.badge && (
+                            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline bg-canvas text-ink-muted">
+                              {item.badge}
+                            </span>
+                          )}
+                          {item.id === 'act-copy-email' ? (
+                            copiedEmail ? (
+                              <CheckIcon size={13} className="text-positive" />
+                            ) : (
+                              <CopyIcon size={13} className="text-ink-muted" />
+                            )
+                          ) : item.external ? (
+                            <ArrowUpRightIcon size={13} className="text-ink-muted" />
+                          ) : (
+                            <ArrowRightIcon size={13} className="text-ink-muted" />
+                          )}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              )
+            })
+          )}
+        </div>
+
+        {/* Footer hints */}
+        <div className="px-4 py-2 border-t border-hairline bg-canvas/60 flex items-center justify-between font-mono text-[10px] text-ink-muted">
+          <span>↑↓ {lang === 'es' ? 'navegar' : 'navigate'} · ↵ {lang === 'es' ? 'ejecutar' : 'run'}</span>
+          <span>ESC {lang === 'es' ? 'cerrar' : 'close'}</span>
+        </div>
+      </div>
+    </div>
+  )
+}

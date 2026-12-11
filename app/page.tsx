@@ -6,6 +6,8 @@ import { ChronicleSection } from '@/components/chronicle-section'
 import { ContactSection } from '@/components/contact-section'
 import { Footer } from '@/components/footer'
 import { ScrollToTop } from '@/components/scroll-to-top'
+import { CommandPalette } from '@/components/command-palette'
+import { SiteSpecsModal } from '@/components/site-specs-modal'
 
 export default function Home() {
   return (
@@ -20,6 +22,8 @@ export default function Home() {
       </main>
       <Footer />
       <ScrollToTop />
+      <CommandPalette />
+      <SiteSpecsModal />
     </>
   )
 }

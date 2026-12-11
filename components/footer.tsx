@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/lib/language-context'
 import { profile } from '@/lib/content'
+import { SiteSpecsTrigger } from '@/components/site-specs-modal'
 
 export function Footer() {
   const { lang } = useLanguage()
@@ -19,6 +20,8 @@ export function Footer() {
         </div>
         <div className="flex flex-col items-center sm:items-end gap-1">
           <div className="flex items-center gap-3">
+            <SiteSpecsTrigger />
+            <span>·</span>
             <a
               href={profile.links.github}
               target="_blank"

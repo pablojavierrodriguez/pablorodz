@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { MenuIcon, CloseIcon } from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
 import { LanguageSwitcher } from '@/components/language-switcher'
+import { ThemeToggle } from '@/components/theme-toggle'
+import { CommandPaletteTrigger } from '@/components/command-palette'
 import { profile } from '@/lib/content'
 
 export function Navigation() {
@@ -102,13 +104,15 @@ export function Navigation() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <CommandPaletteTrigger />
+          <ThemeToggle />
           <LanguageSwitcher />
 
           <a
             href="#contact"
             onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
-            className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-md text-xs font-mono font-medium bg-inverse text-ink-inverse hover:bg-white transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center h-8 px-3.5 rounded-md text-xs font-mono font-medium bg-inverse text-ink-inverse hover:opacity-90 transition-opacity cursor-pointer"
           >
             {lang === 'es' ? 'Contacto' : 'Contact'}
           </a>
