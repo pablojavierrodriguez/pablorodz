@@ -3,8 +3,8 @@
 import { useState, useEffect, useSyncExternalStore } from 'react'
 import { useLanguage } from '@/lib/language-context'
 import { useTheme } from '@/lib/theme-context'
-import { useLiveStats } from '@/lib/use-live-stats'
 import { profile } from '@/lib/content'
+import pkg from '@/package.json'
 import { ArrowUpRightIcon, CloseIcon } from '@/components/icons'
 
 const emptySubscribe = () => () => {}
@@ -44,12 +44,9 @@ export function SiteSpecsTrigger() {
 export function SiteSpecsModal() {
   const { lang } = useLanguage()
   const { theme } = useTheme()
-  const { getStats, isLive } = useLiveStats()
   const [isOpen, setIsOpen] = useState(false)
   const [time, setTime] = useState<string>('--:--:--')
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
-
-  const gripmVersion = (getStats('gripm')?.version ?? '1.12.0').replace(/^v/, '')
 
   useEffect(() => {
     const onOpen = () => setIsOpen(true)
@@ -81,8 +78,8 @@ export function SiteSpecsModal() {
     { label: 'Design System', value: 'Tailwind CSS v4 · IBM Plex' },
     { label: lang === 'es' ? 'Tema activo' : 'Active Theme', value: theme === 'light' ? 'Light' : 'Dark' },
     {
-      label: 'gripm (npm)',
-      value: `v${gripmVersion}${isLive ? ' · live' : ''}`,
+      label: lang === 'es' ? 'Versión' : 'Version',
+      value: `v${pkg.version}`,
       accent: true,
     },
     {
