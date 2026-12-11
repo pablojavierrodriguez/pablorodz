@@ -23,7 +23,7 @@ export function ScrollToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label={lang === 'es' ? 'Volver al inicio' : 'Return to top'}
-      className="fixed bottom-6 right-6 z-40 px-3 py-2 rounded-md bg-surface-1/90 backdrop-blur-md border border-hairline-strong text-ink-secondary hover:text-ink-primary hover:bg-surface-2 transition-colors flex items-center gap-1.5 cursor-pointer font-mono text-[11px]"
+      className="fixed bottom-6 right-6 z-40 h-[34px] px-3 rounded-md bg-surface-1/90 backdrop-blur-md border border-hairline-strong text-ink-secondary hover:text-ink-primary hover:bg-surface-2 transition-colors flex items-center gap-1.5 cursor-pointer font-mono text-[11px]"
     >
       <span>↑</span>
       <span className="hidden sm:inline">{lang === 'es' ? 'Inicio' : 'Top'}</span>

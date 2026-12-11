@@ -3,7 +3,15 @@
 import { useState } from 'react'
 import { useLanguage } from '@/lib/language-context'
 import { profile } from '@/lib/content'
-import { ArrowUpRightIcon, CheckIcon, CopyIcon, MailIcon } from '@/components/icons'
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  ClockIcon,
+  CopyIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from '@/components/icons'
 
 export function ContactSection() {
   const { lang } = useLanguage()
@@ -90,10 +98,13 @@ export function ContactSection() {
               <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
                 {lang === 'es' ? 'Zona horaria' : 'Timezone'}
               </p>
-              <p className="font-mono text-xs text-ink-secondary">
-                {lang === 'es'
-                  ? 'UTC-3 · Solapamiento horario completo con EE. UU. y Américas'
-                  : 'UTC-3 · Full US & Americas business-hours overlap'}
+              <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary">
+                <ClockIcon size={14} className="text-ink-muted shrink-0" />
+                <span>
+                  {lang === 'es'
+                    ? 'UTC-3 · Solapamiento horario completo con EE. UU. y Américas'
+                    : 'UTC-3 · Full US & Americas business-hours overlap'}
+                </span>
               </p>
             </div>
 
@@ -107,8 +118,9 @@ export function ContactSection() {
                 <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
                   LinkedIn
                 </p>
-                <p className="font-mono text-xs text-ink-primary group-hover:text-accent transition-colors truncate">
-                  linkedin.com/in/pablojavierrodriguez
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary group-hover:text-accent transition-colors max-w-full">
+                  <LinkedInIcon size={14} className="text-ink-muted group-hover:text-accent transition-colors shrink-0" />
+                  <span className="truncate">linkedin.com/in/pablojavierrodriguez</span>
                 </p>
               </div>
               <ArrowUpRightIcon
@@ -127,8 +139,9 @@ export function ContactSection() {
                 <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
                   GitHub
                 </p>
-                <p className="font-mono text-xs text-ink-primary group-hover:text-accent transition-colors truncate">
-                  github.com/pablojavierrodriguez
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary group-hover:text-accent transition-colors max-w-full">
+                  <GitHubIcon size={14} className="text-ink-muted group-hover:text-accent transition-colors shrink-0" />
+                  <span className="truncate">github.com/pablojavierrodriguez</span>
                 </p>
               </div>
               <ArrowUpRightIcon
@@ -139,9 +152,14 @@ export function ContactSection() {
           </div>
 
           {/* Right: Where I fit best */}
-          <div className="lg:col-span-7 rounded-lg border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden">
+          <div className="lg:col-span-7 rounded-lg border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden flex flex-col">
+            <div className="px-5 py-3 bg-canvas/60">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                {lang === 'es' ? 'Roles y temas de interés' : 'Roles & Focus Areas'}
+              </p>
+            </div>
             {focusAreas.map((item) => (
-              <div key={item.title} className="p-5">
+              <div key={item.title} className="flex-1 flex flex-col justify-center p-5">
                 <h3 className="text-sm font-semibold text-ink-primary">{item.title}</h3>
                 <p className="mt-1 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                   {item.desc}

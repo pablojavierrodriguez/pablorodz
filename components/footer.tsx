@@ -8,7 +8,7 @@ export function Footer() {
   const { lang } = useLanguage()
 
   return (
-    <footer className="border-t border-hairline py-10 bg-canvas">
+    <footer className="border-t border-hairline py-6 bg-canvas">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
         <div>
           <p className="text-ink-secondary font-medium">{profile.name}</p>
