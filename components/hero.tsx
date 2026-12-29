@@ -61,7 +61,7 @@ export function Hero() {
                 alt={profile.name}
                 width={48}
                 height={48}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover scale-[1.05] translate-y-[4%]"
                 priority
               />
               <Image
