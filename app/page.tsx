@@ -8,6 +8,7 @@ import { ScrollToTop } from '@/components/scroll-to-top'
 import { CommandPalette } from '@/components/command-palette'
 import { SiteSpecsModal } from '@/components/site-specs-modal'
 import { ProductXRayModal } from '@/components/product-xray-modal'
+import { ConsoleEasterEgg } from '@/components/console-easter-egg'
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
       <CommandPalette />
       <SiteSpecsModal />
       <ProductXRayModal />
+      <ConsoleEasterEgg />
     </>
   )
 }
