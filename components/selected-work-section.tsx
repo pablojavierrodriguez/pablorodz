@@ -9,8 +9,8 @@ import { ArrowUpRightIcon, CheckIcon, CopyIcon } from '@/components/icons'
 
 interface SchematicNode {
   id: string
-  label: string
-  sub: string
+  label: { es: string; en: string }
+  sub: { es: string; en: string }
   owner: { es: string; en: string }
   resilience: { es: string; en: string }
 }
@@ -18,8 +18,8 @@ interface SchematicNode {
 const EAM_NODES: SchematicNode[] = [
   {
     id: 'mas',
-    label: 'IBM MAS',
-    sub: 'Campo · Activos',
+    label: { es: 'IBM MAS', en: 'IBM MAS' },
+    sub: { es: 'Campo · Activos', en: 'Field · Assets' },
     owner: {
       es: 'Dueño de los activos físicos, jerarquías y órdenes de mantenimiento diario.',
       en: 'Owns physical assets, hierarchies, and daily field maintenance.',
@@ -31,8 +31,8 @@ const EAM_NODES: SchematicNode[] = [
   },
   {
     id: 'layer',
-    label: 'Capa Async',
-    sub: 'Idempotente',
+    label: { es: 'Capa Async', en: 'Async Layer' },
+    sub: { es: 'Idempotente', en: 'Idempotent' },
     owner: {
       es: 'Contratos claros entre ambos mundos (ADD-001 / ADR-001) para migrar sin cortar la operación.',
       en: 'Clear contracts between both worlds (ADD-001 / ADR-001) so migration never stops ops.',
@@ -44,8 +44,8 @@ const EAM_NODES: SchematicNode[] = [
   },
   {
     id: 'sap',
-    label: 'SAP S/4HANA',
-    sub: 'Finanzas · ERP',
+    label: { es: 'SAP S/4HANA', en: 'SAP S/4HANA' },
+    sub: { es: 'Finanzas · ERP', en: 'Finance · ERP' },
     owner: {
       es: 'Dueño de presupuestos, compras, compromisos y asientos contables.',
       en: 'Owns budgets, procurement, commitments, and ledger postings.',
@@ -60,8 +60,8 @@ const EAM_NODES: SchematicNode[] = [
 const OSS_NODES: SchematicNode[] = [
   {
     id: 'itsm',
-    label: 'BMC Helix',
-    sub: 'Tickets · Core',
+    label: { es: 'BMC Helix', en: 'BMC Helix' },
+    sub: { es: 'Tickets · Core', en: 'Ticketing · Core' },
     owner: {
       es: 'Unifica alarmas y fallas en un mismo idioma para toda la operación, sin traspasos manuales.',
       en: 'Brings alarms and faults into one shared format across ops, cutting manual handoffs.',
@@ -73,8 +73,8 @@ const OSS_NODES: SchematicNode[] = [
   },
   {
     id: 'wom',
-    label: 'WOM',
-    sub: 'Qué resolver',
+    label: { es: 'WOM', en: 'WOM' },
+    sub: { es: 'Qué resolver', en: 'What & How' },
     owner: {
       es: 'Maneja el ciclo de vida de la orden de trabajo, dependencias técnicas y SLAs.',
       en: 'Owns the work order lifecycle, technical dependencies, and SLAs.',
@@ -86,8 +86,8 @@ const OSS_NODES: SchematicNode[] = [
   },
   {
     id: 'wfm',
-    label: 'WFM',
-    sub: 'Quién y cuándo',
+    label: { es: 'WFM', en: 'WFM' },
+    sub: { es: 'Quién y cuándo', en: 'Who & When' },
     owner: {
       es: 'Asigna cuadrillas, ruteo y ejecución en la calle con roadmap independiente.',
       en: 'Handles crew capacity, routing, and field execution on its own roadmap.',
@@ -102,8 +102,8 @@ const OSS_NODES: SchematicNode[] = [
 const GRIPM_LAYERS = [
   {
     id: 'agents',
-    title: 'Agentes / IDE',
-    sub: 'Cursor · Claude Code · Antigravity',
+    title: { es: 'Agentes / IDE', en: 'AI Agents / IDE' },
+    sub: { es: 'Cursor · Claude Code · Antigravity', en: 'Cursor · Claude Code · Antigravity' },
     detail: {
       es: 'Sin respirarle en la nuca al LLM ni inflar AGENTS.md con micro-reglas: el agente lee tareas y criterios directo por MCP.',
       en: 'No micromanaging the LLM or bloating AGENTS.md: the agent reads tasks and acceptance criteria directly over MCP.',
@@ -111,8 +111,8 @@ const GRIPM_LAYERS = [
   },
   {
     id: 'mcp',
-    title: 'MCP Server',
-    sub: 'JSON-RPC · stdio',
+    title: { es: 'MCP Server', en: 'MCP Server' },
+    sub: { es: 'JSON-RPC · stdio', en: 'JSON-RPC · stdio' },
     detail: {
       es: 'Bloquea el pase a ready si faltan criterios de aceptación o fallan los checks. El agente que implementa nunca certifica su propio QA.',
       en: 'Blocks transitions to ready if acceptance criteria are unchecked or checks fail. The coding agent never certifies its own QA.',
@@ -120,8 +120,8 @@ const GRIPM_LAYERS = [
   },
   {
     id: 'git',
-    title: 'Backlog en Git',
-    sub: 'Markdown · Sin cloud',
+    title: { es: 'Backlog en Git', en: 'Git Backlog' },
+    sub: { es: 'Markdown · Sin cloud', en: 'Markdown · Zero cloud' },
     detail: {
       es: 'Las tareas viajan en el mismo commit y PR que el código. Cero vendor lock-in, cero base externa, 100% offline.',
       en: 'Tasks travel in the same commit and PR as the code. Zero vendor lock-in, zero cloud DB, 100% offline.',
@@ -129,8 +129,8 @@ const GRIPM_LAYERS = [
   },
   {
     id: 'ui',
-    title: 'Web Cockpit',
-    sub: 'React 18 · Vite · Local',
+    title: { es: 'Web Cockpit', en: 'Web Cockpit' },
+    sub: { es: 'React 18 · Vite · Local', en: 'React 18 · Vite · Local' },
     detail: {
       es: 'Tablero visual rápido sincronizado con el disco local. Lo levantás en 60 segundos con npx @gripm/board.',
       en: 'Fast visual board synced with local files. Up and running in 60 seconds with npx @gripm/board.',
@@ -238,9 +238,15 @@ export function SelectedWorkSection() {
                   </span>
                 </div>
 
-                <div className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 font-mono text-[11px]">
+                <div
+                  role="tablist"
+                  aria-label={lang === 'es' ? 'Vistas de gripm' : 'gripm views'}
+                  className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 font-mono text-[11px]"
+                >
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={gripmTab === 'product'}
                     onClick={() => setGripmTab('product')}
                     className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       gripmTab === 'product'
@@ -252,6 +258,8 @@ export function SelectedWorkSection() {
                   </button>
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={gripmTab === 'arch'}
                     onClick={() => setGripmTab('arch')}
                     className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       gripmTab === 'arch'
@@ -263,6 +271,8 @@ export function SelectedWorkSection() {
                   </button>
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={gripmTab === 'playbook'}
                     onClick={() => setGripmTab('playbook')}
                     className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
                       gripmTab === 'playbook'
@@ -314,6 +324,7 @@ export function SelectedWorkSection() {
                         <button
                           key={layer.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setGripmLayerIdx(idx)}
                           className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                             active
@@ -322,10 +333,10 @@ export function SelectedWorkSection() {
                           }`}
                         >
                           <div className="font-mono text-xs font-medium text-ink-primary">
-                            0{idx + 1} · {layer.title}
+                            0{idx + 1} · {layer.title[lang]}
                           </div>
                           <div className="font-mono text-[11px] text-ink-muted mt-0.5 truncate">
-                            {layer.sub}
+                            {layer.sub[lang]}
                           </div>
                         </button>
                       )
@@ -333,7 +344,7 @@ export function SelectedWorkSection() {
                   </div>
                   <div className="p-3.5 rounded-lg border border-hairline bg-canvas">
                     <p className="font-mono text-[11px] text-ink-primary mb-1">
-                      {activeGripmLayer.title} · {activeGripmLayer.sub}
+                      {activeGripmLayer.title[lang]} · {activeGripmLayer.sub[lang]}
                     </p>
                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
                       {activeGripmLayer.detail[lang]}
@@ -368,6 +379,15 @@ export function SelectedWorkSection() {
               <button
                 type="button"
                 onClick={handleCopyCli}
+                aria-label={
+                  copiedCli
+                    ? lang === 'es'
+                      ? 'Comando copiado'
+                      : 'Command copied'
+                    : lang === 'es'
+                      ? `Copiar comando ${activeCli}`
+                      : `Copy command ${activeCli}`
+                }
                 className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer"
                 title={lang === 'es' ? 'Copiar comando' : 'Copy command'}
               >
@@ -378,6 +398,9 @@ export function SelectedWorkSection() {
                 ) : (
                   <CopyIcon size={12} className="text-ink-muted" />
                 )}
+                <span className="sr-only" aria-live="polite">
+                  {copiedCli ? (lang === 'es' ? 'Copiado' : 'Copied') : ''}
+                </span>
               </button>
 
               <div className="flex items-center gap-4 text-[11px]">
@@ -447,6 +470,8 @@ export function SelectedWorkSection() {
                       <button
                         key={node.id}
                         type="button"
+                        aria-pressed={active}
+                        title={`${node.label[lang]} - ${node.sub[lang]}`}
                         onClick={() => setEamNodeIdx(idx)}
                         className={`px-2 py-2 rounded-md border text-center transition-colors cursor-pointer ${
                           active
@@ -455,10 +480,10 @@ export function SelectedWorkSection() {
                         }`}
                       >
                         <div className="font-mono text-[11px] font-medium truncate">
-                          {node.label}
+                          {node.label[lang]}
                         </div>
                         <div className="font-mono text-[10px] text-ink-muted truncate mt-0.5">
-                          {node.sub}
+                          {node.sub[lang]}
                         </div>
                       </button>
                     )
@@ -501,6 +526,8 @@ export function SelectedWorkSection() {
                       <button
                         key={node.id}
                         type="button"
+                        aria-pressed={active}
+                        title={`${node.label[lang]} - ${node.sub[lang]}`}
                         onClick={() => setOssNodeIdx(idx)}
                         className={`px-2 py-2 rounded-md border text-center transition-colors cursor-pointer ${
                           active
@@ -509,10 +536,10 @@ export function SelectedWorkSection() {
                         }`}
                       >
                         <div className="font-mono text-[11px] font-medium truncate">
-                          {node.label}
+                          {node.label[lang]}
                         </div>
                         <div className="font-mono text-[10px] text-ink-muted truncate mt-0.5">
-                          {node.sub}
+                          {node.sub[lang]}
                         </div>
                       </button>
                     )

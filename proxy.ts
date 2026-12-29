@@ -5,7 +5,7 @@ export function proxy(request: NextRequest) {
   const urlLang = searchParams.get('lang')
   const cookieLang = request.cookies.get('lang')?.value
 
-  let resolvedLang: 'es' | 'en' = 'es'
+  let resolvedLang: 'es' | 'en' = 'en'
 
   if (urlLang === 'es' || urlLang === 'en') {
     resolvedLang = urlLang
@@ -17,8 +17,8 @@ export function proxy(request: NextRequest) {
       const lower = accept.toLowerCase()
       const enPos = lower.indexOf('en')
       const esPos = lower.indexOf('es')
-      if (enPos !== -1 && (esPos === -1 || enPos < esPos)) {
-        resolvedLang = 'en'
+      if (esPos !== -1 && (enPos === -1 || esPos < enPos)) {
+        resolvedLang = 'es'
       }
     }
   }

@@ -27,6 +27,15 @@ export function Navigation() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15)
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48
+      ) {
+        setActiveSection('contact')
+        return
+      }
+
       const sectionIds = ['work', 'experience', 'contact']
       const scrollPosition = window.scrollY + 140
 
@@ -47,9 +56,17 @@ export function Navigation() {
       }
     }
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('keydown', handleKeyDown)
     handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [])
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, id: string) => {
@@ -82,7 +99,7 @@ export function Navigation() {
             }
           }}
           className="inline-flex items-center gap-2.5 font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
-          aria-label="Home"
+          aria-label={lang === 'es' ? 'Inicio' : 'Home'}
         >
           <Image
             src={profile.avatar}
@@ -95,13 +112,14 @@ export function Navigation() {
           <span>/{profile.handle}</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+        <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Primary'} className="hidden md:flex items-center gap-1">
           {links.map((l) => {
             const isActive = activeSection === l.id
             return (
               <a
                 key={l.href}
                 href={l.href}
+                aria-current={isActive ? 'location' : undefined}
                 onClick={(e) => handleLinkClick(e, l.href, l.id)}
                 className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors cursor-pointer ${
                   isActive
@@ -133,7 +151,16 @@ export function Navigation() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-controls="mobile-nav"
+            aria-label={
+              mobileMenuOpen
+                ? lang === 'es'
+                  ? 'Cerrar menú'
+                  : 'Close menu'
+                : lang === 'es'
+                  ? 'Abrir menú'
+                  : 'Open menu'
+            }
             className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <CloseIcon size={15} /> : <MenuIcon size={15} />}
@@ -142,7 +169,7 @@ export function Navigation() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-hairline bg-canvas px-5 py-3 flex flex-col gap-1">
+        <div id="mobile-nav" className="md:hidden border-t border-hairline bg-canvas px-5 py-3 flex flex-col gap-1">
           {links.map((l) => (
             <a
               key={l.href}
@@ -156,6 +183,7 @@ export function Navigation() {
           <a
             href={cvHref}
             download
+            onClick={() => setMobileMenuOpen(false)}
             className="px-3 py-2.5 rounded-md font-mono text-xs text-accent hover:bg-surface-1 transition-colors inline-flex items-center gap-2"
           >
             <DownloadIcon size={13} />

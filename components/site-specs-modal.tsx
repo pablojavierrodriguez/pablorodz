@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useSyncExternalStore } from 'react'
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { useLanguage } from '@/lib/language-context'
 import { useTheme } from '@/lib/theme-context'
 import { profile } from '@/lib/content'
@@ -27,8 +27,6 @@ function getArgentinaTime(): string {
 }
 
 export function SiteSpecsTrigger() {
-  const { lang } = useLanguage()
-
   return (
     <button
       type="button"
@@ -36,7 +34,7 @@ export function SiteSpecsTrigger() {
       className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
     >
       <span className="w-1.5 h-1.5 rounded-full bg-positive" />
-      <span>{lang === 'es' ? 'Site Specs' : 'Site Specs'}</span>
+      <span>Site Specs</span>
     </button>
   )
 }
@@ -46,26 +44,53 @@ export function SiteSpecsModal() {
   const { theme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [time, setTime] = useState<string>('--:--:--')
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const prevFocusRef = useRef<HTMLElement | null>(null)
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
+  const handleClose = () => {
+    setIsOpen(false)
+    const prev = prevFocusRef.current
+    prevFocusRef.current = null
+    if (prev && typeof prev.focus === 'function') {
+      requestAnimationFrame(() => prev.focus())
+    }
+  }
+
   useEffect(() => {
-    const onOpen = () => setIsOpen(true)
+    const onOpen = () => {
+      prevFocusRef.current = document.activeElement as HTMLElement | null
+      setIsOpen(true)
+    }
+    const onPaletteOpen = () => setIsOpen(false)
     window.addEventListener('pablorodz:open-specs', onOpen)
-    return () => window.removeEventListener('pablorodz:open-specs', onOpen)
+    window.addEventListener('pablorodz:open-palette', onPaletteOpen)
+    return () => {
+      window.removeEventListener('pablorodz:open-specs', onOpen)
+      window.removeEventListener('pablorodz:open-palette', onPaletteOpen)
+    }
   }, [])
 
   useEffect(() => {
     if (!isOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    requestAnimationFrame(() => closeBtnRef.current?.focus())
+
     const update = () => setTime(getArgentinaTime())
     update()
     const id = setInterval(update, 1000)
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false)
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        handleClose()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
       clearInterval(id)
+      document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [isOpen])
@@ -91,7 +116,7 @@ export function SiteSpecsModal() {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      onClick={() => setIsOpen(false)}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'es' ? 'Ficha técnica del sitio' : 'Site technical specifications'}
@@ -107,8 +132,9 @@ export function SiteSpecsModal() {
             <span className="text-ink-muted">· Site Specs</span>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
-            onClick={() => setIsOpen(false)}
+            onClick={handleClose}
             aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
             className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
           >

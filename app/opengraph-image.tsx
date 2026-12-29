@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
-import { profile, thesis } from '@/lib/content'
+import { profile } from '@/lib/content'
 
-export const alt = `${profile.name} · ${profile.role.en}`
+export const alt = `${profile.name} · Solutions & Product Architect`
 export const size = {
   width: 1200,
   height: 630,
@@ -18,18 +18,17 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0d0f14',
+          backgroundColor: '#09090b',
           backgroundImage:
-            'radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%), radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.1) 0%, transparent 45%)',
+            'linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.045) 48%, transparent 72%)',
           padding: '56px 64px',
           boxSizing: 'border-box',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
           color: '#f4f4f5',
-          position: 'relative',
         }}
       >
-        {/* Top Header Bar */}
+        {/* Top Bar */}
         <div
           style={{
             display: 'flex',
@@ -38,60 +37,38 @@ export default async function Image() {
             width: '100%',
           }}
         >
-          {/* Status Badge */}
-          <div
+          <span
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.28)',
-              borderRadius: '9999px',
-              padding: '8px 18px',
-            }}
-          >
-            <div
-              style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: '#10b981',
-                marginRight: '10px',
-              }}
-            />
-            <span
-              style={{
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                color: '#34d399',
-                textTransform: 'uppercase',
-              }}
-            >
-              Sistemas · Producto · Arquitectura
-            </span>
-          </div>
-
-          {/* Monogram / Handle Badge */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '10px',
-              padding: '6px 16px',
-              color: '#f4f4f5',
-              fontSize: 16,
-              fontWeight: 700,
+              fontSize: 14,
+              fontWeight: 600,
+              letterSpacing: '0.12em',
+              color: '#a1a1aa',
+              textTransform: 'uppercase',
               fontFamily: 'monospace',
             }}
           >
-            <span style={{ color: '#10b981', marginRight: '2px' }}>/</span>
-            <span>{profile.handle}</span>
+            Product Thinking · Solution Architecture · Digital Transformation
+          </span>
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              backgroundColor: 'rgba(255, 255, 255, 0.04)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              borderRadius: '8px',
+              padding: '6px 14px',
+              color: '#f4f4f5',
+              fontSize: 16,
+              fontWeight: 600,
+              fontFamily: 'monospace',
+            }}
+          >
+            /{profile.handle}
           </div>
         </div>
 
-        {/* Center Main Hero */}
+        {/* Main Hero */}
         <div
           style={{
             display: 'flex',
@@ -100,50 +77,47 @@ export default async function Image() {
             marginBottom: '12px',
           }}
         >
-          {/* Main Title */}
           <div
             style={{
               display: 'flex',
               fontSize: 56,
-              fontWeight: 800,
-              lineHeight: 1.08,
+              fontWeight: 700,
+              lineHeight: 1.06,
               letterSpacing: '-0.03em',
               color: '#ffffff',
-              marginBottom: '12px',
+              marginBottom: '14px',
             }}
           >
             {profile.name}
           </div>
 
-          {/* Subtitle / Role */}
           <div
             style={{
               display: 'flex',
               fontSize: 24,
-              fontWeight: 600,
-              color: '#34d399',
+              fontWeight: 500,
+              color: '#e4e4e7',
               letterSpacing: '-0.01em',
               marginBottom: '18px',
             }}
           >
-            {profile.role.es}
+            Solutions &amp; Product Architect · Remote (UTC-3)
           </div>
 
-          {/* Core Thesis (synchronized with lib/content.ts) */}
           <div
             style={{
               display: 'flex',
-              fontSize: 18,
+              fontSize: 19,
               lineHeight: 1.55,
               color: '#a1a1aa',
-              maxWidth: '980px',
+              maxWidth: '960px',
             }}
           >
-            {thesis.es}
+            Solution architectures and production-ready digital products - bridging product judgment, UX, and scalable systems.
           </div>
         </div>
 
-        {/* Bottom Stats & Pillars Bar */}
+        {/* Bottom Monochrome Pillars */}
         <div
           style={{
             display: 'flex',
@@ -151,83 +125,79 @@ export default async function Image() {
             justifyContent: 'space-between',
           }}
         >
-          {/* Card 1 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(255, 255, 255, 0.025)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '12px',
+              width: '245px',
+              backgroundColor: '#111114',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '10px',
               padding: '14px 18px',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px' }}>
+            <span style={{ fontSize: 20, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px', fontFamily: 'monospace' }}>
+              +25% / -15%
+            </span>
+            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.35 }}>
+              ITSM automation &amp; delivery time
+            </span>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              width: '245px',
+              backgroundColor: '#111114',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '10px',
+              padding: '14px 18px',
+            }}
+          >
+            <span style={{ fontSize: 20, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px', fontFamily: 'monospace' }}>
               3,500+
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
-              Usuarios en Sistemas Críticos OSS
+            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.35 }}>
+              Users converged on core OSS
             </span>
           </div>
 
-          {/* Card 2 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(16, 185, 129, 0.05)',
-              border: '1px solid rgba(16, 185, 129, 0.2)',
-              borderRadius: '12px',
+              width: '245px',
+              backgroundColor: '#111114',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '10px',
               padding: '14px 18px',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#34d399', marginBottom: '4px' }}>
-              130k+ / mes
-            </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
-              Incidentes ITSM · -25% MTTR
-            </span>
-          </div>
-
-          {/* Card 3 */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(99, 102, 241, 0.05)',
-              border: '1px solid rgba(99, 102, 241, 0.2)',
-              borderRadius: '12px',
-              padding: '14px 18px',
-            }}
-          >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#818cf8', marginBottom: '4px' }}>
+            <span style={{ fontSize: 20, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px', fontFamily: 'monospace' }}>
               gripm &amp; MCP
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
-              Tooling Open Source &amp; Agentes IA
+            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.35 }}>
+              Open-source Git cockpit &amp; gates
             </span>
           </div>
 
-          {/* Card 4 */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: '235px',
-              backgroundColor: 'rgba(255, 255, 255, 0.025)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '12px',
+              width: '245px',
+              backgroundColor: '#111114',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '10px',
               padding: '14px 18px',
             }}
           >
-            <span style={{ fontSize: 22, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px' }}>
-              End-to-End
+            <span style={{ fontSize: 20, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px', fontFamily: 'monospace' }}>
+              B2B &amp; OSS
             </span>
-            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.3 }}>
-              Negocio, Producto &amp; Arquitectura
+            <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.35 }}>
+              Enterprise integration &amp; SaaS
             </span>
           </div>
         </div>

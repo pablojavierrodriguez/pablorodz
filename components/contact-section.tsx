@@ -30,14 +30,20 @@ export function ContactSection() {
 
   const focusAreas = [
     {
-      title: 'Solutions & Integration Architecture',
+      title:
+        lang === 'es'
+          ? 'Arquitectura de Soluciones e Integraciones'
+          : 'Solutions & Integration Architecture',
       desc:
         lang === 'es'
           ? 'Arquitectura de soluciones, límites de Sistema de Registro e integraciones complejas para startups, scaleups y entornos enterprise.'
           : 'Solution architecture, System of Record boundaries, and complex integrations for startups, scaleups, and enterprise teams.',
     },
     {
-      title: 'Technical Product Management / Ownership',
+      title:
+        lang === 'es'
+          ? 'Product Management / Ownership Técnico'
+          : 'Technical Product Management / Ownership',
       desc:
         lang === 'es'
           ? 'Discovery basado en datos, roadmaps técnicos y plataformas de operación donde el criterio de negocio, UX e ingeniería van juntos.'

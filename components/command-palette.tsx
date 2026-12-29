@@ -22,7 +22,6 @@ interface PaletteAction {
   keywords: string[]
   badge?: string
   external?: boolean
-  perform: () => void | Promise<void>
 }
 
 export function openCommandPalette() {
@@ -62,12 +61,33 @@ export function CommandPalette() {
   const [copiedEmail, setCopiedEmail] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   const closePalette = useCallback(() => {
     setIsOpen(false)
     setQuery('')
     setSelectedIndex(0)
   }, [])
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopiedEmail(true)
+    } catch {
+      closePalette()
+    }
+  }, [closePalette])
+
+  useEffect(() => {
+    if (!copiedEmail) return
+    const timer = setTimeout(() => {
+      setCopiedEmail(false)
+      setIsOpen(false)
+      setQuery('')
+      setSelectedIndex(0)
+    }, 900)
+    return () => clearTimeout(timer)
+  }, [copiedEmail])
 
   const scrollTo = useCallback(
     (selector: string) => {
@@ -107,39 +127,56 @@ export function CommandPalette() {
       }
     }
 
-    const onCustomOpen = () => setIsOpen(true)
+    const onCustomOpen = () => {
+      previousFocusRef.current = document.activeElement as HTMLElement | null
+      setIsOpen(true)
+    }
+    const onOtherModalOpen = () => setIsOpen(false)
 
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('pablorodz:open-palette', onCustomOpen)
+    window.addEventListener('pablorodz:open-specs', onOtherModalOpen)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('pablorodz:open-palette', onCustomOpen)
+      window.removeEventListener('pablorodz:open-specs', onOtherModalOpen)
     }
   }, [isOpen, closePalette])
 
   useEffect(() => {
     if (isOpen) {
+      if (!previousFocusRef.current) {
+        previousFocusRef.current = document.activeElement as HTMLElement | null
+      }
+      const prevOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
       requestAnimationFrame(() => inputRef.current?.focus())
+      return () => {
+        document.body.style.overflow = prevOverflow
+        const prev = previousFocusRef.current
+        previousFocusRef.current = null
+        if (prev && typeof prev.focus === 'function') {
+          requestAnimationFrame(() => prev.focus())
+        }
+      }
     }
   }, [isOpen])
 
   const actions = useMemo<PaletteAction[]>(() => {
-    const list: PaletteAction[] = [
+    return [
       {
         id: 'nav-work',
         title: lang === 'es' ? 'Ir a Trabajo Seleccionado' : 'Go to Selected Work',
         subtitle: lang === 'es' ? 'Casos de arquitectura y gripm' : 'Architecture case studies & gripm',
         group: 'navigation',
         keywords: ['work', 'cases', 'adr', 'eam', 'erp', 'trabajo', 'casos'],
-        perform: () => scrollTo('#work'),
       },
       {
         id: 'nav-gripm',
-        title: 'Go to gripm',
+        title: lang === 'es' ? 'Ir a gripm' : 'Go to gripm',
         subtitle: '@gripm/board · MCP & local-first workspace',
         group: 'navigation',
         keywords: ['gripm', 'mcp', 'open source', 'npm', 'board'],
-        perform: () => scrollTo('#gripm'),
       },
       {
         id: 'nav-experience',
@@ -147,7 +184,6 @@ export function CommandPalette() {
         subtitle: lang === 'es' ? 'Experiencia y credenciales' : 'Timeline & credentials',
         group: 'navigation',
         keywords: ['experience', 'trajectory', 'cv', 'resume', 'timeline', 'experiencia', 'recorrido'],
-        perform: () => scrollTo('#experience'),
       },
       {
         id: 'nav-contact',
@@ -155,7 +191,6 @@ export function CommandPalette() {
         subtitle: profile.email,
         group: 'navigation',
         keywords: ['contact', 'email', 'hire', 'contacto'],
-        perform: () => scrollTo('#contact'),
       },
       {
         id: 'act-theme',
@@ -170,10 +205,6 @@ export function CommandPalette() {
         group: 'actions',
         badge: theme === 'dark' ? 'DARK → LIGHT' : 'LIGHT → DARK',
         keywords: ['theme', 'dark', 'light', 'mode', 'tema', 'claro', 'oscuro'],
-        perform: () => {
-          toggleTheme()
-          closePalette()
-        },
       },
       {
         id: 'act-lang',
@@ -181,10 +212,6 @@ export function CommandPalette() {
         group: 'actions',
         badge: lang === 'es' ? 'ES → EN' : 'EN → ES',
         keywords: ['language', 'english', 'spanish', 'idioma', 'es', 'en'],
-        perform: () => {
-          setLang(lang === 'es' ? 'en' : 'es')
-          closePalette()
-        },
       },
       {
         id: 'act-cv-en',
@@ -193,13 +220,6 @@ export function CommandPalette() {
         group: 'actions',
         badge: 'PDF · EN',
         keywords: ['cv', 'resume', 'pdf', 'download', 'english', 'descargar'],
-        perform: () => {
-          const a = document.createElement('a')
-          a.href = profile.cv.en
-          a.download = 'Pablo-Javier-Rodriguez-CV-EN.pdf'
-          a.click()
-          closePalette()
-        },
       },
       {
         id: 'act-cv-es',
@@ -208,24 +228,13 @@ export function CommandPalette() {
         group: 'actions',
         badge: 'PDF · ES',
         keywords: ['cv', 'resume', 'pdf', 'download', 'spanish', 'espanol', 'descargar'],
-        perform: () => {
-          const a = document.createElement('a')
-          a.href = profile.cv.es
-          a.download = 'Pablo-Javier-Rodriguez-CV-ES.pdf'
-          a.click()
-          closePalette()
-        },
       },
       {
         id: 'act-specs',
         title: lang === 'es' ? 'Abrir Site Specs' : 'Open Site Specs',
-        subtitle: 'Next.js 16.5 · TypeScript · IBM Plex · Live stats',
+        subtitle: 'Next.js 16.5 · TypeScript · IBM Plex',
         group: 'actions',
         keywords: ['specs', 'stack', 'tech', 'ficha', 'meta'],
-        perform: () => {
-          closePalette()
-          openSiteSpecs()
-        },
       },
       {
         id: 'act-copy-email',
@@ -239,18 +248,6 @@ export function CommandPalette() {
         subtitle: profile.email,
         group: 'actions',
         keywords: ['copy', 'email', 'mail', 'copiar'],
-        perform: async () => {
-          try {
-            await navigator.clipboard.writeText(profile.email)
-            setCopiedEmail(true)
-            setTimeout(() => {
-              setCopiedEmail(false)
-              closePalette()
-            }, 900)
-          } catch {
-            closePalette()
-          }
-        },
       },
       {
         id: 'link-github',
@@ -259,10 +256,6 @@ export function CommandPalette() {
         group: 'links',
         external: true,
         keywords: ['github', 'profile', 'repos', 'code'],
-        perform: () => {
-          window.open(profile.links.github, '_blank', 'noopener,noreferrer')
-          closePalette()
-        },
       },
       {
         id: 'link-linkedin',
@@ -271,14 +264,68 @@ export function CommandPalette() {
         group: 'links',
         external: true,
         keywords: ['linkedin', 'profile', 'social'],
-        perform: () => {
-          window.open(profile.links.linkedin, '_blank', 'noopener,noreferrer')
-          closePalette()
-        },
       },
     ]
-    return list
-  }, [lang, theme, copiedEmail, scrollTo, toggleTheme, setLang, closePalette])
+  }, [lang, theme, copiedEmail])
+
+  const executeAction = useCallback(
+    (id: string) => {
+      switch (id) {
+        case 'nav-work':
+          scrollTo('#work')
+          break
+        case 'nav-gripm':
+          scrollTo('#gripm')
+          break
+        case 'nav-experience':
+          scrollTo('#experience')
+          break
+        case 'nav-contact':
+          scrollTo('#contact')
+          break
+        case 'act-theme':
+          toggleTheme()
+          closePalette()
+          break
+        case 'act-lang':
+          setLang(lang === 'es' ? 'en' : 'es')
+          closePalette()
+          break
+        case 'act-cv-en': {
+          const a = document.createElement('a')
+          a.href = profile.cv.en
+          a.download = 'Pablo-Javier-Rodriguez-CV-EN.pdf'
+          a.click()
+          closePalette()
+          break
+        }
+        case 'act-cv-es': {
+          const a = document.createElement('a')
+          a.href = profile.cv.es
+          a.download = 'Pablo-Javier-Rodriguez-CV-ES.pdf'
+          a.click()
+          closePalette()
+          break
+        }
+        case 'act-specs':
+          closePalette()
+          openSiteSpecs()
+          break
+        case 'act-copy-email':
+          void handleCopyEmail()
+          break
+        case 'link-github':
+          window.open(profile.links.github, '_blank', 'noopener,noreferrer')
+          closePalette()
+          break
+        case 'link-linkedin':
+          window.open(profile.links.linkedin, '_blank', 'noopener,noreferrer')
+          closePalette()
+          break
+      }
+    },
+    [lang, scrollTo, toggleTheme, setLang, closePalette, handleCopyEmail]
+  )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -292,6 +339,13 @@ export function CommandPalette() {
   }, [actions, query])
 
   const activeIndex = Math.min(selectedIndex, Math.max(0, filtered.length - 1))
+  const activeOptionId = filtered[activeIndex] ? `cmd-opt-${filtered[activeIndex].id}` : undefined
+
+  useEffect(() => {
+    if (isOpen && activeOptionId) {
+      document.getElementById(activeOptionId)?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [activeOptionId, isOpen])
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
@@ -304,7 +358,7 @@ export function CommandPalette() {
       )
     } else if (e.key === 'Enter' && filtered[activeIndex]) {
       e.preventDefault()
-      filtered[activeIndex].perform()
+      executeAction(filtered[activeIndex].id)
     }
   }
 
@@ -336,6 +390,10 @@ export function CommandPalette() {
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded={true}
+            aria-controls="cmd-palette-list"
+            aria-activedescendant={filtered[activeIndex] ? `cmd-opt-${filtered[activeIndex].id}` : undefined}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value)
@@ -360,7 +418,7 @@ export function CommandPalette() {
         </div>
 
         {/* Results */}
-        <div className="max-h-[55vh] overflow-y-auto p-2">
+        <div id="cmd-palette-list" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="py-8 text-center font-mono text-xs text-ink-muted">
               {lang === 'es' ? 'Sin resultados.' : 'No matching commands.'}
@@ -380,9 +438,12 @@ export function CommandPalette() {
                     return (
                       <button
                         key={item.id}
+                        id={`cmd-opt-${item.id}`}
+                        role="option"
+                        aria-selected={isSelected}
                         type="button"
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        onClick={() => item.perform()}
+                        onClick={() => executeAction(item.id)}
                         className={`w-full px-2.5 py-2 rounded-md text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                           isSelected
                             ? 'bg-accent-subtle text-ink-primary'

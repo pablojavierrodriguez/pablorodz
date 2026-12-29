@@ -35,6 +35,7 @@ export function useLiveStats() {
           })
           .catch((err) => {
             console.warn('[useLiveStats] Live fetch failed, preserving fallbacks:', err)
+            activeFetchPromise = null
             return globalStatsCache || getAllFallbackStats()
           })
       }
