@@ -84,7 +84,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
                 >
                   {copiedEmail ? (
                     <CheckIcon size={12} className="text-positive" />

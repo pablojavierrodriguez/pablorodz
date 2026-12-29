@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
@@ -11,6 +11,7 @@ export function Hero() {
   const { lang } = useLanguage()
   const dict = getDictionary(lang).hero
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
   const cvHref = profile.cv[lang]
 
@@ -33,15 +34,36 @@ export function Hero() {
     }
   }
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || !sectionRef.current) return
+    const rect = sectionRef.current.getBoundingClientRect()
+    sectionRef.current.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+    sectionRef.current.style.setProperty('--my', `${e.clientY - rect.top}px`)
+    sectionRef.current.style.setProperty('--grid-hover', '1')
+  }
+
+  const handlePointerLeave = () => {
+    if (!sectionRef.current) return
+    sectionRef.current.style.setProperty('--grid-hover', '0')
+  }
+
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-hairline bg-canvas">
+    <section
+      ref={sectionRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-hairline bg-canvas"
+    >
+      {/* Subtle monochrome studio light */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 bg-[linear-gradient(125deg,transparent_20%,var(--hero-glow)_48%,transparent_72%)]"
       />
+
+      {/* Base subtle architectural grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 opacity-[0.06]"
+        className="pointer-events-none select-none absolute inset-0 opacity-[0.055]"
         style={{
           backgroundImage:
             'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
@@ -52,10 +74,25 @@ export function Hero() {
         }}
       />
 
+      {/* Pointer-illuminated drafting grid layer (mouse only, zero re-renders) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: 'calc(var(--grid-hover, 0) * 0.16)',
+          backgroundImage:
+            'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          maskImage: 'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), black 0%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), black 0%, transparent 100%)',
+        }}
+      />
+
       <div className="relative max-w-5xl mx-auto px-5 sm:px-8 w-full">
         <div className="max-w-3xl">
           <div className="flex items-center gap-3.5 mb-7">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-hairline-strong shrink-0 group cursor-pointer">
+            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-hairline-strong shrink-0 group">
               <Image
                 src={profile.avatar}
                 alt={profile.name}
@@ -104,7 +141,7 @@ export function Hero() {
             <a
               href={cvHref}
               download
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors"
+              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors cursor-pointer"
             >
               <DownloadIcon size={13} />
               <span>{dict.downloadCv}</span>
@@ -113,7 +150,7 @@ export function Hero() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-md border border-hairline bg-transparent text-ink-secondary text-xs font-mono hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-md border border-hairline bg-transparent text-ink-secondary text-xs font-mono hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
             >
               {copiedEmail ? (
                 <>

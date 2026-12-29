@@ -207,7 +207,7 @@ export function SelectedWorkSection() {
                 type="button"
                 onClick={handleCopyCli}
                 aria-label={copiedCli ? dict.gripm.commandCopied : `${dict.gripm.copyCommand} ${activeCli}`}
-                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
                 title={dict.gripm.copyCommand}
               >
                 <span className="text-ink-muted">$</span>

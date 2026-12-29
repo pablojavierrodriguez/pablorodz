@@ -106,6 +106,12 @@
   body {
     background-color: var(--bg-canvas);
     color: var(--fg-primary);
+    cursor: default;
+  }
+
+  p,
+  li {
+    cursor: default;
   }
 
   :focus-visible {
