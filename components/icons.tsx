@@ -377,3 +377,15 @@ export function SplitHandleIcon({ size = 16, className, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function ScanIcon({ size = 16, className, ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" className={className} {...baseProps} {...props}>
+      <path d="M2.5 5.5V2.5H5.5" />
+      <path d="M10.5 2.5H13.5V5.5" />
+      <path d="M13.5 10.5V13.5H10.5" />
+      <path d="M5.5 13.5H2.5V10.5" />
+      <rect x="5.5" y="5.5" width="5" height="5" />
+    </svg>
+  )
+}

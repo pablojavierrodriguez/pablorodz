@@ -1,0 +1,241 @@
+'use client'
+
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
+import { useLiveStats } from '@/lib/use-live-stats'
+import { CloseIcon, ScanIcon } from '@/components/icons'
+
+export type XRayProductId = 'gripm' | 'dom' | 'c3admin'
+
+const PRODUCT_IDS: XRayProductId[] = ['gripm', 'dom', 'c3admin']
+
+export function openProductXRay(productId: XRayProductId) {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent<XRayProductId>('pablorodz:open-xray', { detail: productId })
+    )
+  }
+}
+
+export function ProductXRayModal() {
+  const { lang } = useLanguage()
+  const dict = getDictionary(lang).xray
+  const { getStats } = useLiveStats()
+
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeId, setActiveId] = useState<XRayProductId>('gripm')
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const prevFocusRef = useRef<HTMLElement | null>(null)
+
+  const handleClose = useCallback(() => {
+    setIsOpen(false)
+    const prev = prevFocusRef.current
+    prevFocusRef.current = null
+    if (prev && typeof prev.focus === 'function') {
+      requestAnimationFrame(() => prev.focus())
+    }
+  }, [])
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const detail = (e as CustomEvent<XRayProductId>).detail
+      if (detail && PRODUCT_IDS.includes(detail)) {
+        setActiveId(detail)
+      }
+      prevFocusRef.current = document.activeElement as HTMLElement | null
+      setIsOpen(true)
+    }
+    const onOtherModal = () => setIsOpen(false)
+
+    window.addEventListener('pablorodz:open-xray', onOpen)
+    window.addEventListener('pablorodz:open-specs', onOtherModal)
+    window.addEventListener('pablorodz:open-palette', onOtherModal)
+    return () => {
+      window.removeEventListener('pablorodz:open-xray', onOpen)
+      window.removeEventListener('pablorodz:open-specs', onOtherModal)
+      window.removeEventListener('pablorodz:open-palette', onOtherModal)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    requestAnimationFrame(() => closeBtnRef.current?.focus())
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        handleClose()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen, handleClose])
+
+  if (!isOpen) return null
+
+  const product = dict.products[activeId]
+  const live = getStats(activeId)
+  const playbookLive = activeId === 'gripm' ? getStats('gripm-playbook') : undefined
+  const versionLabel =
+    activeId === 'gripm'
+      ? `v${(live?.version ?? '1.16.0').replace(/^v/, '')} · playbook v${(playbookLive?.version ?? '3.4.0').replace(/^v/, '')}`
+      : `v${(live?.version ?? (activeId === 'dom' ? '0.29.3' : '0.17.0')).replace(/^v/, '')}`
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+      onClick={handleClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${dict.dialogLabel} - ${product.name}`}
+    >
+      <div
+        className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top bar */}
+        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-hairline bg-surface-1/95 backdrop-blur-md">
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <ScanIcon size={14} className="text-ink-primary" />
+            <span className="text-ink-muted">{dict.kicker}</span>
+            <span className="text-hairline-strong">/</span>
+            <div
+              role="tablist"
+              aria-label={dict.dialogLabel}
+              className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 text-[11px]"
+            >
+              {PRODUCT_IDS.map((pid) => {
+                const isSelected = pid === activeId
+                return (
+                  <button
+                    key={pid}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveId(pid)}
+                    className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-surface-2 text-ink-primary font-medium'
+                        : 'text-ink-muted hover:text-ink-primary'
+                    }`}
+                  >
+                    {dict.products[pid].name}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={handleClose}
+            aria-label={dict.close}
+            className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
+          >
+            <CloseIcon size={15} />
+          </button>
+        </div>
+
+        <div className="p-5 sm:p-6 space-y-6">
+          {/* Product header */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 font-mono text-[11px]">
+              <span className="text-ink-muted">{product.pattern}</span>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-hairline bg-canvas text-ink-primary tabular-nums">
+                {live?.isLive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-positive" aria-hidden="true" />
+                )}
+                <span>{versionLabel}</span>
+              </span>
+            </div>
+            <h3 className="font-display text-lg sm:text-xl font-semibold text-ink-primary tracking-tight">
+              {product.name}
+            </h3>
+            <p className="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              {product.summary}
+            </p>
+          </div>
+
+          {/* Conceptual Solution Architecture Diagram */}
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-3">
+              {dict.diagramHeading}
+            </p>
+            <div className="space-y-2">
+              {product.layers.map((layer, idx) => (
+                <div key={layer.step}>
+                  <div className="rounded-lg border border-hairline bg-canvas p-3.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-2 font-mono text-xs">
+                        <span className="text-ink-muted tabular-nums">{layer.step}</span>
+                        <span className="font-medium text-ink-primary">{layer.title}</span>
+                      </div>
+                      <span className="font-mono text-[11px] text-ink-muted">{layer.sub}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {layer.nodes.map((node) => (
+                        <span
+                          key={node}
+                          className="px-2 py-1 rounded border border-hairline bg-surface-1 font-mono text-[11px] text-ink-secondary"
+                        >
+                          {node}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  {idx < product.layers.length - 1 && (
+                    <div
+                      className="flex justify-center py-0.5 text-ink-muted/60 font-mono text-[10px] select-none"
+                      aria-hidden="true"
+                    >
+                      ↓
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Real Engineering & Operational Metrics */}
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-3">
+              {dict.metricsHeading}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {product.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="rounded-lg border border-hairline bg-canvas p-3 flex flex-col justify-between gap-1"
+                >
+                  <span className="font-mono text-base sm:text-lg font-semibold text-ink-primary tabular-nums">
+                    {m.value}
+                  </span>
+                  <span className="font-mono text-[10px] text-ink-muted leading-snug">
+                    {m.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Core Architectural Decision */}
+          <div className="rounded-lg border border-hairline border-l-2 border-l-ink-primary/50 bg-canvas p-3.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1">
+              {dict.decisionHeading}
+            </p>
+            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              {product.decision}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

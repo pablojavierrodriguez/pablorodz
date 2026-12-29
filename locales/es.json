@@ -188,9 +188,137 @@
     "close": "Cerrar",
     "languageLabel": "Tipado",
     "activeThemeLabel": "Tema activo",
-    "versionLabel": "Versión",
+    "versionLabel": "Release",
     "localTimeLabel": "Hora local",
+    "releasesHeading": "Releases del Portfolio",
+    "liveLabel": "en vivo",
     "sourceLabel": "Fuente en GitHub"
+  },
+  "xray": {
+    "triggerTitle": "Ver arquitectura y métricas",
+    "triggerAria": "Inspeccionar arquitectura y métricas técnicas de",
+    "dialogLabel": "Rayos X de arquitectura del producto",
+    "kicker": "X-Ray · Arquitectura",
+    "close": "Cerrar",
+    "diagramHeading": "Arquitectura Conceptual de Solución",
+    "metricsHeading": "Señales Técnicas y Operativas",
+    "decisionHeading": "Decisión Arquitectónica Clave",
+    "products": {
+      "gripm": {
+        "name": "gripm",
+        "pattern": "Local-first · MCP + Git",
+        "summary": "Desacopla la gobernanza de producto de la ejecución de IA: las tareas viven en Markdown dentro de Git, los agentes se conectan por MCP stdio y exit codes mecánicos validan cada pase.",
+        "layers": [
+          {
+            "step": "01",
+            "title": "Clientes e Interfaces",
+            "sub": "Cockpit React 18 · Agentes IA · CLI",
+            "nodes": ["Tablero Web (:4100)", "Cursor / Claude / Antigravity", "npx @gripm/board"]
+          },
+          {
+            "step": "02",
+            "title": "Gateway Local y Transporte",
+            "sub": "Loopback 127.0.0.1 · cero cloud",
+            "nodes": ["Daemon Local", "Servidor MCP stdio", "SSE /api/events", "Guard realpathSync"]
+          },
+          {
+            "step": "03",
+            "title": "Dominio y Gates Mecánicos",
+            "sub": "Concurrencia optimista + CI determinista",
+            "nodes": ["BacklogService", "Mtime Guard", "SLOP / HARNESS / DRIFT", "UX-001..021"]
+          },
+          {
+            "step": "04",
+            "title": "Persistencia Versionada",
+            "sub": "100% offline · viaja con cada PR",
+            "nodes": ["backlog/tasks/*.md", "YAML Frontmatter", "Commits en Git"]
+          }
+        ],
+        "metrics": [
+          { "value": "0", "label": "Deps runtime (@gripm/playbook)" },
+          { "value": "33", "label": "Suites de tests automatizados" },
+          { "value": "4", "label": "Familias de reglas mecánicas" },
+          { "value": "100%", "label": "Offline en loopback local" }
+        ],
+        "decision": "Las reglas en prosa son sugerencias; los exit codes son ley. Mantener el backlog en Git y aislar al agente de QA del que escribe código elimina el sesgo de confirmación sin sumar una base en la nube."
+      },
+      "dom": {
+        "name": "DOM",
+        "pattern": "PWA Local-first · Sync Outbox",
+        "summary": "Motor de finanzas personales soberano pensado para la realidad multimoneda argentina (ARS/USD/EUR, cierres de tarjeta, cuotas), sin custodia y con escritura offline instantánea.",
+        "layers": [
+          {
+            "step": "01",
+            "title": "UI y Captura sin Fricción",
+            "sub": "PWA Mobile-first (375px) + Desktop",
+            "nodes": ["Parser 1 línea (\"café 2500 mp\")", "Import PDF / CSV", "Cortina Privacidad y Biometría"]
+          },
+          {
+            "step": "02",
+            "title": "Motor de Dominio Financiero",
+            "sub": "Invariantes contables estrictas",
+            "nodes": ["Ciclos de Resumen", "Simulador de Cuotas", "Multimoneda (ARS/USD/EUR)", "Proyección Mensual"]
+          },
+          {
+            "step": "03",
+            "title": "Persistencia Local-First",
+            "sub": "Cero dependencia de red en Modo Local",
+            "nodes": ["IndexedDB (dom-db)", "Cola Outbox Idempotente", "Backup JSON en 1 clic"]
+          },
+          {
+            "step": "04",
+            "title": "BYO-Cloud Opcional",
+            "sub": "Infraestructura propia del usuario",
+            "nodes": ["Supabase Postgres (39 migraciones)", "4 Edge Functions Deno", "Bot y Mini App Telegram"]
+          }
+        ],
+        "metrics": [
+          { "value": "294", "label": "Archivos de tests automatizados" },
+          { "value": "39", "label": "Migraciones SQL versionadas" },
+          { "value": "4", "label": "Edge Functions (Telegram)" },
+          { "value": "0ms", "label": "Latencia lectura/escritura local" }
+        ],
+        "decision": "IndexedDB es el Sistema de Registro principal y la sincronización en nube funciona como outbox idempotente. En Modo Local el despacho de red se suspende en silencio, garantizando cero custodia y portabilidad total en JSON."
+      },
+      "c3admin": {
+        "name": "c3admin",
+        "pattern": "SaaS Multi-tenant · RLS + RBAC 2.0",
+        "summary": "Plataforma operativa para organizaciones y comunidades construida desde un solo código base para Web PWA y Android nativo, con aislamiento de tenants reforzado en base de datos.",
+        "layers": [
+          {
+            "step": "01",
+            "title": "Cliente Multi-Plataforma",
+            "sub": "Un solo código base · Web + Móvil",
+            "nodes": ["React 18 + Vite 7", "PWA App Shell Offline", "Capacitor 8 Android APK", "Web Push"]
+          },
+          {
+            "step": "02",
+            "title": "Estado y RBAC Dinámico 2.0",
+            "sub": "Control de acceso por capacidades",
+            "nodes": ["TanStack Query v5", "Guard can('people:edit')", "Impersonación en vivo", "Buscador Cmd+K"]
+          },
+          {
+            "step": "03",
+            "title": "Servicios de Dominio Operativo",
+            "sub": "Flujos y continuidad operativa",
+            "nodes": ["Embudo CRM (5 etapas)", "Kanban por alcance", "Auditoría de Eventos", "Auto-Backups In-App"]
+          },
+          {
+            "step": "04",
+            "title": "Plano de Datos Multi-Tenant",
+            "sub": "Supabase Postgres + Deno Edge",
+            "nodes": ["PostgreSQL + RLS Estricto", "RPCs SECURITY DEFINER", "4 Edge Functions Deno", "Supabase Storage"]
+          }
+        ],
+        "metrics": [
+          { "value": "145", "label": "Migraciones SQL versionadas" },
+          { "value": "4", "label": "Edge Functions Deno" },
+          { "value": "32", "label": "Suites de tests + Lighthouse CI" },
+          { "value": "2", "label": "Destinos (PWA + Android)" }
+        ],
+        "decision": "Los permisos se evalúan como capacidades granulares en UI y se hacen cumplir de forma independiente con Row-Level Security (RLS) en PostgreSQL, blindando el aislamiento entre tenants aunque se manipule el cliente."
+      }
+    }
   },
   "palette": {
     "triggerAria": "Abrir paleta de comandos (Ctrl+K)",

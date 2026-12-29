@@ -4,6 +4,7 @@
  */
 
 import { systems } from './content'
+import pkg from '@/package.json'
 
 export interface ProjectLiveStats {
   id: string
@@ -12,6 +13,8 @@ export interface ProjectLiveStats {
   forks: number | null
   version: string
   releaseTag: string | null
+  releaseUrl: string | null
+  publishedAt: string | null
   npmVersion: string | null
   isLive: boolean
   lastUpdated: string | null
@@ -29,6 +32,11 @@ export interface LiveProjectSource {
 }
 
 export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
+  pablorodz: {
+    id: 'pablorodz',
+    githubRepo: 'pablojavierrodriguez/pablorodz',
+    fallbackVersion: pkg.version,
+  },
   gripm: {
     id: 'gripm',
     githubRepo: 'pablojavierrodriguez/gripm',
@@ -40,6 +48,16 @@ export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
     githubRepo: 'pablojavierrodriguez/gripm-playbook',
     npmPackage: '@gripm/playbook',
     fallbackVersion: '3.4.0',
+  },
+  dom: {
+    id: 'dom',
+    githubRepo: 'pablojavierrodriguez/dom-personalfinances',
+    fallbackVersion: '0.29.3',
+  },
+  c3admin: {
+    id: 'c3admin',
+    githubRepo: 'pablojavierrodriguez/c3admin',
+    fallbackVersion: '0.17.0',
   },
 }
 
@@ -77,23 +95,30 @@ export function getFallbackStats(id: string): ProjectLiveStats {
     forks: null,
     version: fallbackVersion,
     releaseTag: fallbackVersion ? `v${fallbackVersion.replace(/^v/, '')}` : null,
+    releaseUrl: source?.githubRepo ? `https://github.com/${source.githubRepo}/releases` : null,
+    publishedAt: null,
     npmVersion: source?.npmPackage ? fallbackVersion : null,
     isLive: false,
     lastUpdated: null,
     sourceUrls: {
-      github: sys?.links?.github,
+      github: sys?.links?.github ?? (source?.githubRepo ? `https://github.com/${source.githubRepo}` : undefined),
       npm: sys?.links?.npm,
     },
   }
 }
 
 /**
- * Returns default fallback stats for all registered systems.
+ * Returns default fallback stats for all registered systems and live sources.
  */
 export function getAllFallbackStats(): Record<string, ProjectLiveStats> {
   const result: Record<string, ProjectLiveStats> = {}
+  for (const id of Object.keys(LIVE_PROJECT_SOURCES)) {
+    result[id] = getFallbackStats(id)
+  }
   for (const sys of systems) {
-    result[sys.id] = getFallbackStats(sys.id)
+    if (!result[sys.id]) {
+      result[sys.id] = getFallbackStats(sys.id)
+    }
   }
   return result
 }
@@ -136,10 +161,16 @@ export async function fetchGitHubRepo(repo: string): Promise<{ stars: number; fo
   }
 }
 
+export interface GitHubReleaseInfo {
+  tagName: string
+  htmlUrl: string | null
+  publishedAt: string | null
+}
+
 /**
  * Fetch latest release tag from GitHub releases or tags.
  */
-export async function fetchLatestRelease(repo: string): Promise<string | null> {
+export async function fetchLatestRelease(repo: string): Promise<GitHubReleaseInfo | null> {
   try {
     const headers: Record<string, string> = {
       Accept: 'application/vnd.github+json',
@@ -164,7 +195,11 @@ export async function fetchLatestRelease(repo: string): Promise<string | null> {
     if (res.ok) {
       const data = await res.json()
       if (data?.tag_name) {
-        return String(data.tag_name)
+        return {
+          tagName: String(data.tag_name),
+          htmlUrl: typeof data.html_url === 'string' ? data.html_url : null,
+          publishedAt: typeof data.published_at === 'string' ? data.published_at : null,
+        }
       }
     }
 
@@ -183,7 +218,12 @@ export async function fetchLatestRelease(repo: string): Promise<string | null> {
     if (tagsRes.ok) {
       const tags = await tagsRes.json()
       if (Array.isArray(tags) && tags.length > 0 && tags[0]?.name) {
-        return String(tags[0].name)
+        const tagName = String(tags[0].name)
+        return {
+          tagName,
+          htmlUrl: `https://github.com/${repo}/releases/tag/${encodeURIComponent(tagName)}`,
+          publishedAt: null,
+        }
       }
     }
 
@@ -245,7 +285,7 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
   try {
     const promises: [
       Promise<{ stars: number; forks: number } | null>,
-      Promise<string | null>,
+      Promise<GitHubReleaseInfo | null>,
       Promise<string | null>,
     ] = [
       source.githubRepo ? fetchGitHubRepo(source.githubRepo) : Promise.resolve(null),
@@ -256,7 +296,8 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
     const [repoResult, releaseResult, npmResult] = await Promise.allSettled(promises)
 
     const repoData = repoResult.status === 'fulfilled' ? repoResult.value : null
-    const releaseTag = releaseResult.status === 'fulfilled' ? releaseResult.value : null
+    const releaseInfo = releaseResult.status === 'fulfilled' ? releaseResult.value : null
+    const releaseTag = releaseInfo?.tagName ?? null
     const npmVersion = npmResult.status === 'fulfilled' ? npmResult.value : null
 
     const hasLiveData = repoData !== null || releaseTag !== null || npmVersion !== null
@@ -275,6 +316,8 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
       forks: repoData?.forks ?? null,
       version: resolvedVersion,
       releaseTag: releaseTag ?? (resolvedVersion ? `v${resolvedVersion}` : null),
+      releaseUrl: releaseInfo?.htmlUrl ?? fallback.releaseUrl,
+      publishedAt: releaseInfo?.publishedAt ?? null,
       npmVersion: npmVersion ?? fallback.npmVersion,
       isLive: hasLiveData,
       lastUpdated: hasLiveData ? new Date().toISOString() : null,

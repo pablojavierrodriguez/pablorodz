@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { useTheme } from '@/lib/theme-context'
+import { useLiveStats } from '@/lib/use-live-stats'
 import { profile } from '@/lib/content'
 import pkg from '@/package.json'
 import { ArrowUpRightIcon, CloseIcon } from '@/components/icons'
@@ -44,6 +45,7 @@ export function SiteSpecsModal() {
   const { lang } = useLanguage()
   const dict = getDictionary(lang).specs
   const { theme } = useTheme()
+  const { getStats } = useLiveStats()
   const [isOpen, setIsOpen] = useState(false)
   const [time, setTime] = useState<string>('--:--:--')
   const closeBtnRef = useRef<HTMLButtonElement>(null)
@@ -64,12 +66,14 @@ export function SiteSpecsModal() {
       prevFocusRef.current = document.activeElement as HTMLElement | null
       setIsOpen(true)
     }
-    const onPaletteOpen = () => setIsOpen(false)
+    const onOtherModal = () => setIsOpen(false)
     window.addEventListener('pablorodz:open-specs', onOpen)
-    window.addEventListener('pablorodz:open-palette', onPaletteOpen)
+    window.addEventListener('pablorodz:open-palette', onOtherModal)
+    window.addEventListener('pablorodz:open-xray', onOtherModal)
     return () => {
       window.removeEventListener('pablorodz:open-specs', onOpen)
-      window.removeEventListener('pablorodz:open-palette', onPaletteOpen)
+      window.removeEventListener('pablorodz:open-palette', onOtherModal)
+      window.removeEventListener('pablorodz:open-xray', onOtherModal)
     }
   }, [])
 
@@ -99,6 +103,10 @@ export function SiteSpecsModal() {
 
   if (!isOpen) return null
 
+  const siteStats = getStats('pablorodz')
+  const siteVersion = (siteStats?.version ?? pkg.version).replace(/^v/, '')
+  const siteReleaseUrl = siteStats?.releaseUrl ?? `${profile.links.github}/pablorodz/releases`
+
   const rows = [
     { label: 'Framework', value: 'Next.js 16.5 · React 19.3' },
     { label: dict.languageLabel, value: 'TypeScript 5 (Strict)' },
@@ -106,7 +114,8 @@ export function SiteSpecsModal() {
     { label: dict.activeThemeLabel, value: theme === 'light' ? 'Light' : 'Dark' },
     {
       label: dict.versionLabel,
-      value: `v${pkg.version}`,
+      value: `v${siteVersion}`,
+      href: siteReleaseUrl,
       accent: true,
     },
     {
@@ -114,6 +123,20 @@ export function SiteSpecsModal() {
       value: `${mounted ? time : '--:--:--'} ART (UTC-3)`,
     },
   ]
+
+  const portfolioReleases = [
+    { id: 'gripm', label: '@gripm/board', fallback: '1.16.0' },
+    { id: 'gripm-playbook', label: '@gripm/playbook', fallback: '3.4.0' },
+    { id: 'dom', label: 'DOM', fallback: '0.29.3' },
+    { id: 'c3admin', label: 'c3admin', fallback: '0.17.0' },
+  ].map((item) => {
+    const stat = getStats(item.id)
+    return {
+      ...item,
+      version: (stat?.version ?? item.fallback).replace(/^v/, ''),
+      isLive: Boolean(stat?.isLive),
+    }
+  })
 
   return (
     <div
@@ -148,18 +171,56 @@ export function SiteSpecsModal() {
           {rows.map((row) => (
             <div key={row.label} className="flex items-center justify-between gap-4 py-2">
               <span className="text-ink-muted">{row.label}</span>
-              <span
-                className={
-                  row.accent
-                    ? 'text-positive font-medium tabular-nums'
-                    : 'text-ink-primary font-medium tabular-nums'
-                }
-                suppressHydrationWarning
-              >
-                {row.value}
-              </span>
+              {row.href ? (
+                <a
+                  href={row.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-positive font-medium tabular-nums hover:underline"
+                >
+                  <span>{row.value}</span>
+                  <ArrowUpRightIcon size={11} />
+                </a>
+              ) : (
+                <span
+                  className={
+                    row.accent
+                      ? 'text-positive font-medium tabular-nums'
+                      : 'text-ink-primary font-medium tabular-nums'
+                  }
+                  suppressHydrationWarning
+                >
+                  {row.value}
+                </span>
+              )}
             </div>
           ))}
+        </div>
+
+        <div className="py-3 border-t border-hairline">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">
+            {dict.releasesHeading}
+          </p>
+          <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+            {portfolioReleases.map((rel) => (
+              <div
+                key={rel.id}
+                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border border-hairline bg-canvas"
+              >
+                <span className="text-ink-secondary truncate">{rel.label}</span>
+                <span className="inline-flex items-center gap-1 text-ink-primary tabular-nums shrink-0">
+                  {rel.isLive && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-positive"
+                      title={dict.liveLabel}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>v{rel.version}</span>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="pt-3.5 border-t border-hairline flex items-center justify-between font-mono text-[11px] text-ink-muted">

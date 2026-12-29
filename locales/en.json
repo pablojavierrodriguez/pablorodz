@@ -188,9 +188,137 @@
     "close": "Close",
     "languageLabel": "Language",
     "activeThemeLabel": "Active Theme",
-    "versionLabel": "Version",
+    "versionLabel": "Release",
     "localTimeLabel": "Local Time",
+    "releasesHeading": "Product Releases",
+    "liveLabel": "live",
     "sourceLabel": "Source on GitHub"
+  },
+  "xray": {
+    "triggerTitle": "Inspect architecture & metrics",
+    "triggerAria": "Inspect architecture and engineering metrics for",
+    "dialogLabel": "Product architecture X-Ray",
+    "kicker": "X-Ray · Blueprint",
+    "close": "Close",
+    "diagramHeading": "Conceptual Solution Architecture",
+    "metricsHeading": "Engineering & Operational Signals",
+    "decisionHeading": "Core Architectural Decision",
+    "products": {
+      "gripm": {
+        "name": "gripm",
+        "pattern": "Local-first · MCP + Git",
+        "summary": "Decouples human product governance from AI execution: tasks live as Markdown in Git, agents connect over stdio MCP, and mechanical exit codes gate every transition.",
+        "layers": [
+          {
+            "step": "01",
+            "title": "Clients & Interfaces",
+            "sub": "React 18 Cockpit · AI Agents · CLI",
+            "nodes": ["Web Board (:4100)", "Cursor / Claude / Antigravity", "npx @gripm/board"]
+          },
+          {
+            "step": "02",
+            "title": "Local Gateway & Transport",
+            "sub": "127.0.0.1 loopback · zero cloud",
+            "nodes": ["Local Daemon", "stdio MCP Server", "SSE /api/events", "realpathSync Guard"]
+          },
+          {
+            "step": "03",
+            "title": "Domain & Mechanical Gates",
+            "sub": "Optimistic concurrency + deterministic CI",
+            "nodes": ["BacklogService", "Mtime Guard", "SLOP / HARNESS / DRIFT", "UX-001..021"]
+          },
+          {
+            "step": "04",
+            "title": "Versioned Storage",
+            "sub": "100% offline · travels with PRs",
+            "nodes": ["backlog/tasks/*.md", "YAML Frontmatter", "Git Commits"]
+          }
+        ],
+        "metrics": [
+          { "value": "0", "label": "Runtime deps (@gripm/playbook)" },
+          { "value": "33", "label": "Automated test suites" },
+          { "value": "4", "label": "Mechanical rule families" },
+          { "value": "100%", "label": "Offline & loopback-bound" }
+        ],
+        "decision": "Prose rules are suggestions; exit codes are law. Keeping the backlog in Git and isolating the QA agent from the coding agent removes confirmation bias without adding a cloud database."
+      },
+      "dom": {
+        "name": "DOM",
+        "pattern": "Local-first PWA · Outbox Sync",
+        "summary": "Sovereign personal finance engine designed for Argentine multi-currency reality (ARS/USD/EUR, statement cycles, installments) with zero custody and instant offline writes.",
+        "layers": [
+          {
+            "step": "01",
+            "title": "UI & Frictionless Capture",
+            "sub": "Mobile-first PWA (375px) + Desktop",
+            "nodes": ["1-Line Parser (\"cafe 2500 mp\")", "PDF / CSV Import", "Privacy Curtain & Biometrics"]
+          },
+          {
+            "step": "02",
+            "title": "Financial Domain Engine",
+            "sub": "Strict accounting invariants",
+            "nodes": ["Statement Cycles", "Installment Simulator", "Multi-Currency (ARS/USD/EUR)", "Projected Cashflow"]
+          },
+          {
+            "step": "03",
+            "title": "Local-First Persistence",
+            "sub": "Zero network dependency in Local Mode",
+            "nodes": ["IndexedDB (dom-db)", "Idempotent Outbox Queue", "1-Click JSON Backup"]
+          },
+          {
+            "step": "04",
+            "title": "Optional BYO-Cloud",
+            "sub": "User-owned infrastructure only",
+            "nodes": ["Supabase Postgres (39 migrations)", "4 Deno Edge Functions", "Telegram Bot & Mini App"]
+          }
+        ],
+        "metrics": [
+          { "value": "294", "label": "Automated test files" },
+          { "value": "39", "label": "SQL schema migrations" },
+          { "value": "4", "label": "Telegram Edge Functions" },
+          { "value": "0ms", "label": "Local read/write latency" }
+        ],
+        "decision": "IndexedDB is the primary System of Record and network sync is an idempotent outbox. In Local Mode the sync dispatcher suspends silently, guaranteeing zero custody and full JSON portability."
+      },
+      "c3admin": {
+        "name": "c3admin",
+        "pattern": "Multi-tenant SaaS · RLS + RBAC 2.0",
+        "summary": "Operational platform for organizations and communities built from a single codebase for Web PWA and native Android, with strict tenant isolation enforced at the database layer.",
+        "layers": [
+          {
+            "step": "01",
+            "title": "Multi-Platform Client",
+            "sub": "Single codebase · Web + Mobile",
+            "nodes": ["React 18 + Vite 7", "PWA Offline App Shell", "Capacitor 8 Android APK", "Web Push"]
+          },
+          {
+            "step": "02",
+            "title": "State & Dynamic RBAC 2.0",
+            "sub": "Capability-based access control",
+            "nodes": ["TanStack Query v5", "can('people:edit') Guard", "Live Impersonation", "Cmd+K Search"]
+          },
+          {
+            "step": "03",
+            "title": "Operational Domain Services",
+            "sub": "Workflows & continuity",
+            "nodes": ["5-Stage CRM Funnel", "Scoped Kanban", "Event Audit Log", "In-App Auto-Backups"]
+          },
+          {
+            "step": "04",
+            "title": "Multi-Tenant Data Plane",
+            "sub": "Supabase Postgres + Deno Edge",
+            "nodes": ["PostgreSQL + Strict RLS", "SECURITY DEFINER RPCs", "4 Deno Edge Functions", "Supabase Storage"]
+          }
+        ],
+        "metrics": [
+          { "value": "145", "label": "Versioned SQL migrations" },
+          { "value": "4", "label": "Deno Edge Functions" },
+          { "value": "32", "label": "Test suites + Lighthouse CI" },
+          { "value": "2", "label": "Targets (PWA + Android)" }
+        ],
+        "decision": "Permissions are evaluated as granular capabilities in UI and enforced independently via PostgreSQL Row-Level Security (RLS), so tenant boundaries hold even if a client request is tampered with."
+      }
+    }
   },
   "palette": {
     "triggerAria": "Open command palette (Cmd+K)",

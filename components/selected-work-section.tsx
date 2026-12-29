@@ -6,11 +6,14 @@ import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { useLiveStats } from '@/lib/use-live-stats'
 import { systems } from '@/lib/content'
-import { ArrowUpRightIcon, CheckIcon, CopyIcon } from '@/components/icons'
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, ScanIcon } from '@/components/icons'
+import { openProductXRay } from '@/components/product-xray-modal'
 
 export function SelectedWorkSection() {
   const { lang } = useLanguage()
-  const dict = getDictionary(lang).work
+  const fullDict = getDictionary(lang)
+  const dict = fullDict.work
+  const xrayDict = fullDict.xray
   const { getStats } = useLiveStats()
 
   const [gripmTab, setGripmTab] = useState<'product' | 'arch' | 'playbook'>('product')
@@ -24,6 +27,8 @@ export function SelectedWorkSection() {
   const playbook = systems[1]
   const gripmVersion = (getStats('gripm')?.version ?? '1.16.0').replace(/^v/, '')
   const playbookVersion = (getStats('gripm-playbook')?.version ?? '3.4.0').replace(/^v/, '')
+  const domVersion = (getStats('dom')?.version ?? '0.29.3').replace(/^v/, '')
+  const c3adminVersion = (getStats('c3admin')?.version ?? '0.17.0').replace(/^v/, '')
 
   const activeCli = gripmTab === 'playbook' ? 'npx -y @gripm/playbook verify' : 'npx @gripm/board'
 
@@ -79,49 +84,60 @@ export function SelectedWorkSection() {
                   </span>
                 </div>
 
-                <div
-                  role="tablist"
-                  aria-label={dict.viewsLabel}
-                  className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 font-mono text-[11px]"
-                >
+                <div className="flex items-center gap-2">
+                  <div
+                    role="tablist"
+                    aria-label={dict.viewsLabel}
+                    className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 font-mono text-[11px]"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={gripmTab === 'product'}
+                      onClick={() => setGripmTab('product')}
+                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                        gripmTab === 'product'
+                          ? 'bg-surface-2 text-ink-primary font-medium'
+                          : 'text-ink-muted hover:text-ink-primary'
+                      }`}
+                    >
+                      Board
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={gripmTab === 'arch'}
+                      onClick={() => setGripmTab('arch')}
+                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                        gripmTab === 'arch'
+                          ? 'bg-surface-2 text-ink-primary font-medium'
+                          : 'text-ink-muted hover:text-ink-primary'
+                      }`}
+                    >
+                      MCP
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={gripmTab === 'playbook'}
+                      onClick={() => setGripmTab('playbook')}
+                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                        gripmTab === 'playbook'
+                          ? 'bg-surface-2 text-ink-primary font-medium'
+                          : 'text-ink-muted hover:text-ink-primary'
+                      }`}
+                    >
+                      Playbook
+                    </button>
+                  </div>
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={gripmTab === 'product'}
-                    onClick={() => setGripmTab('product')}
-                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
-                      gripmTab === 'product'
-                        ? 'bg-surface-2 text-ink-primary font-medium'
-                        : 'text-ink-muted hover:text-ink-primary'
-                    }`}
+                    onClick={() => openProductXRay('gripm')}
+                    title={xrayDict.triggerTitle}
+                    aria-label={`${xrayDict.triggerAria} gripm`}
+                    className="p-1.5 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
                   >
-                    Board
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gripmTab === 'arch'}
-                    onClick={() => setGripmTab('arch')}
-                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
-                      gripmTab === 'arch'
-                        ? 'bg-surface-2 text-ink-primary font-medium'
-                        : 'text-ink-muted hover:text-ink-primary'
-                    }`}
-                  >
-                    MCP
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gripmTab === 'playbook'}
-                    onClick={() => setGripmTab('playbook')}
-                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
-                      gripmTab === 'playbook'
-                        ? 'bg-surface-2 text-ink-primary font-medium'
-                        : 'text-ink-muted hover:text-ink-primary'
-                    }`}
-                  >
-                    Playbook
+                    <ScanIcon size={13} />
                   </button>
                 </div>
               </div>
@@ -372,9 +388,24 @@ export function SelectedWorkSection() {
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
           <article className="rounded-xl border border-hairline bg-surface-1/60 p-5 flex flex-col justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted mb-1.5">
-                <span className="text-ink-primary font-medium">DOM</span>
-                <span>{dict.dom.badge}</span>
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted mb-1.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-ink-primary font-medium">DOM</span>
+                  <span>·</span>
+                  <span className="tabular-nums">v{domVersion}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span>{dict.dom.badge}</span>
+                  <button
+                    type="button"
+                    onClick={() => openProductXRay('dom')}
+                    title={xrayDict.triggerTitle}
+                    aria-label={`${xrayDict.triggerAria} DOM`}
+                    className="p-1 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
+                  >
+                    <ScanIcon size={12} />
+                  </button>
+                </div>
               </div>
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 {dict.dom.desc}
@@ -396,9 +427,24 @@ export function SelectedWorkSection() {
 
           <article className="rounded-xl border border-hairline bg-surface-1/60 p-5 flex flex-col justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted mb-1.5">
-                <span className="text-ink-primary font-medium">c3admin</span>
-                <span>{dict.c3admin.badge}</span>
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted mb-1.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-ink-primary font-medium">c3admin</span>
+                  <span>·</span>
+                  <span className="tabular-nums">v{c3adminVersion}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span>{dict.c3admin.badge}</span>
+                  <button
+                    type="button"
+                    onClick={() => openProductXRay('c3admin')}
+                    title={xrayDict.triggerTitle}
+                    aria-label={`${xrayDict.triggerAria} c3admin`}
+                    className="p-1 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
+                  >
+                    <ScanIcon size={12} />
+                  </button>
+                </div>
               </div>
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 {dict.c3admin.desc}

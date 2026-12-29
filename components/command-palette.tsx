@@ -137,10 +137,12 @@ export function CommandPalette() {
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('pablorodz:open-palette', onCustomOpen)
     window.addEventListener('pablorodz:open-specs', onOtherModalOpen)
+    window.addEventListener('pablorodz:open-xray', onOtherModalOpen)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('pablorodz:open-palette', onCustomOpen)
       window.removeEventListener('pablorodz:open-specs', onOtherModalOpen)
+      window.removeEventListener('pablorodz:open-xray', onOtherModalOpen)
     }
   }, [isOpen, closePalette])
 
