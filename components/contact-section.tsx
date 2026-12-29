@@ -46,11 +46,11 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 font-mono text-xs shrink-0">
             <a
               href={profile.cv.en}
               download
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
             >
               <DownloadIcon size={12} />
               <span>CV (EN · PDF)</span>
@@ -58,7 +58,7 @@ export function ContactSection() {
             <a
               href={profile.cv.es}
               download
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
             >
               <DownloadIcon size={12} />
               <span>CV (ES · PDF)</span>
@@ -84,7 +84,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-2.5 sm:py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
                 >
                   {copiedEmail ? (
                     <CheckIcon size={12} className="text-positive" />
@@ -121,7 +121,9 @@ export function ContactSection() {
                     size={14}
                     className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
                   />
-                  <span className="truncate">linkedin.com/in/pablojavierrodriguez</span>
+                  <span className="truncate">
+                    <span className="hidden sm:inline">linkedin.com</span>/in/pablojavierrodriguez
+                  </span>
                 </p>
               </div>
               <ArrowUpRightIcon
@@ -145,7 +147,9 @@ export function ContactSection() {
                     size={14}
                     className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
                   />
-                  <span className="truncate">github.com/pablojavierrodriguez</span>
+                  <span className="truncate">
+                    <span className="hidden sm:inline">github.com</span>/pablojavierrodriguez
+                  </span>
                 </p>
               </div>
               <ArrowUpRightIcon

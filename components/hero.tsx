@@ -52,7 +52,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-hairline bg-canvas"
+      className="relative overflow-hidden pt-24 sm:pt-36 pb-14 sm:pb-24 border-b border-hairline bg-canvas"
     >
       {/* Subtle monochrome studio light */}
       <div
@@ -129,11 +129,11 @@ export function Hero() {
             {dict.subcopy}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-2.5">
+          <div className="mt-8 sm:mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <a
               href="#work"
               onClick={scrollToWork}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-inverse text-ink-inverse text-xs font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-4 rounded-md bg-inverse text-ink-inverse text-xs font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
             >
               <span>{dict.viewWork}</span>
               <ArrowRightIcon size={13} />
@@ -142,7 +142,7 @@ export function Hero() {
             <a
               href={cvHref}
               download
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors cursor-pointer"
             >
               <DownloadIcon size={13} />
               <span>{dict.downloadCv}</span>
@@ -151,7 +151,7 @@ export function Hero() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-md border border-hairline bg-transparent text-ink-secondary text-xs font-mono hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-3.5 rounded-md border border-hairline bg-transparent text-ink-secondary text-xs font-mono hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
             >
               {copiedEmail ? (
                 <>

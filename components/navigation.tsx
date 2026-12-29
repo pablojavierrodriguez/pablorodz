@@ -146,35 +146,45 @@ export function Navigation() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
             aria-label={mobileMenuOpen ? dict.closeMenu : dict.openMenu}
-            className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <CloseIcon size={15} /> : <MenuIcon size={15} />}
+            {mobileMenuOpen ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
           </button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div id="mobile-nav" className="md:hidden border-t border-hairline bg-canvas px-5 py-3 flex flex-col gap-1">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={(e) => handleLinkClick(e, l.href, l.id)}
-              className="px-3 py-2.5 rounded-md font-mono text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-1 transition-colors"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href={cvHref}
-            download
+        <>
+          <div
+            aria-hidden="true"
             onClick={() => setMobileMenuOpen(false)}
-            className="px-3 py-2.5 rounded-md font-mono text-xs text-accent hover:bg-surface-1 transition-colors inline-flex items-center gap-2"
+            className="md:hidden fixed inset-0 top-14 bg-black/55 backdrop-blur-[2px] -z-10"
+          />
+          <div
+            id="mobile-nav"
+            className="md:hidden border-t border-hairline border-b border-b-hairline-strong bg-canvas px-5 py-3 flex flex-col gap-1 shadow-[var(--shadow-overlay)]"
           >
-            <DownloadIcon size={13} />
-            <span>{dict.downloadCv}</span>
-          </a>
-        </div>
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={(e) => handleLinkClick(e, l.href, l.id)}
+                className="min-h-[44px] px-3 rounded-md font-mono text-sm text-ink-secondary hover:text-ink-primary hover:bg-surface-1 transition-colors flex items-center"
+              >
+                {l.label}
+              </a>
+            ))}
+            <a
+              href={cvHref}
+              download
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] px-3 rounded-md font-mono text-sm text-accent hover:bg-surface-1 transition-colors inline-flex items-center gap-2 border-t border-hairline mt-1 pt-2"
+            >
+              <DownloadIcon size={14} />
+              <span>{dict.downloadCv}</span>
+            </a>
+          </div>
+        </>
       )}
     </header>
   )

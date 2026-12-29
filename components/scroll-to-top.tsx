@@ -25,7 +25,7 @@ export function ScrollToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label={dict.ariaLabel}
-      className="fixed bottom-6 right-6 z-40 h-[34px] px-3 rounded-md bg-surface-1/90 backdrop-blur-md border border-hairline-strong text-ink-secondary hover:text-ink-primary hover:bg-surface-2 transition-colors flex items-center gap-1.5 cursor-pointer font-mono text-[11px]"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-auto sm:h-[34px] sm:px-3 rounded-full sm:rounded-md bg-surface-1/90 backdrop-blur-md border border-hairline-strong text-ink-secondary hover:text-ink-primary hover:bg-surface-2 transition-colors flex items-center justify-center gap-1.5 cursor-pointer font-mono text-[11px] shadow-md sm:shadow-none"
     >
       <span>↑</span>
       <span className="hidden sm:inline">{dict.label}</span>

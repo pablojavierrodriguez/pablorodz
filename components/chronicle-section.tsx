@@ -29,7 +29,7 @@ export function ChronicleSection() {
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors self-start sm:self-end shrink-0"
+            className="inline-flex items-center gap-1 py-1.5 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors self-start sm:self-end shrink-0"
           >
             <span>LinkedIn</span>
             <ArrowUpRightIcon size={13} />
@@ -46,22 +46,23 @@ export function ChronicleSection() {
                   type="button"
                   onClick={() => setExpandedId((cur) => (cur === entry.id ? null : entry.id))}
                   aria-expanded={isOpen}
-                  className="w-full py-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 hover:bg-surface-1/50 transition-colors cursor-pointer px-2 -mx-2 rounded-md group"
+                  className="w-full py-4 text-left flex items-start sm:items-center justify-between gap-3 hover:bg-surface-1/50 transition-colors cursor-pointer px-2 -mx-2 rounded-md group"
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
-                    <span className="font-mono text-xs text-ink-muted tabular-nums w-36 shrink-0">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 gap-y-0.5 min-w-0">
+                    <span className="font-mono text-[11px] sm:text-xs text-ink-muted tabular-nums sm:w-36 shrink-0">
                       {entry.period[lang]}
                     </span>
-                    <span className="text-sm font-medium text-ink-primary group-hover:text-accent transition-colors">
+                    <span className="text-sm font-medium text-ink-primary group-hover:text-accent transition-colors leading-snug">
                       {entry.title[lang]}
                     </span>
                     <span className="font-mono text-xs text-ink-muted">
-                      · {entry.company}
+                      <span className="hidden sm:inline">· </span>
+                      {entry.company}
                     </span>
                   </div>
 
-                  <span className="text-ink-muted shrink-0 self-end sm:self-center">
-                    {isOpen ? <ChevronUpIcon size={14} /> : <ChevronDownIcon size={14} />}
+                  <span className="text-ink-muted shrink-0 mt-1 sm:mt-0">
+                    {isOpen ? <ChevronUpIcon size={15} /> : <ChevronDownIcon size={15} />}
                   </span>
                 </button>
 
@@ -106,7 +107,7 @@ export function ChronicleSection() {
             type="button"
             onClick={() => setShowCreds((prev) => !prev)}
             aria-expanded={showCreds}
-            className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 py-2 font-mono text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
             <span>
               {dict.credentialsPrefix} {education.certifications.length})

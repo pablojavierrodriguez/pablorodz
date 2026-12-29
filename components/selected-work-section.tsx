@@ -84,7 +84,7 @@ export function SelectedWorkSection() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                   <div
                     role="tablist"
                     aria-label={dict.viewsLabel}
@@ -95,7 +95,7 @@ export function SelectedWorkSection() {
                       role="tab"
                       aria-selected={gripmTab === 'product'}
                       onClick={() => setGripmTab('product')}
-                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded transition-colors cursor-pointer ${
                         gripmTab === 'product'
                           ? 'bg-surface-2 text-ink-primary font-medium'
                           : 'text-ink-muted hover:text-ink-primary'
@@ -108,7 +108,7 @@ export function SelectedWorkSection() {
                       role="tab"
                       aria-selected={gripmTab === 'arch'}
                       onClick={() => setGripmTab('arch')}
-                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded transition-colors cursor-pointer ${
                         gripmTab === 'arch'
                           ? 'bg-surface-2 text-ink-primary font-medium'
                           : 'text-ink-muted hover:text-ink-primary'
@@ -121,7 +121,7 @@ export function SelectedWorkSection() {
                       role="tab"
                       aria-selected={gripmTab === 'playbook'}
                       onClick={() => setGripmTab('playbook')}
-                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded transition-colors cursor-pointer ${
                         gripmTab === 'playbook'
                           ? 'bg-surface-2 text-ink-primary font-medium'
                           : 'text-ink-muted hover:text-ink-primary'
@@ -135,9 +135,10 @@ export function SelectedWorkSection() {
                     onClick={() => openProductXRay('gripm')}
                     title={xrayDict.triggerTitle}
                     aria-label={`${xrayDict.triggerAria} gripm`}
-                    className="p-1.5 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
                   >
                     <ScanIcon size={13} />
+                    <span>X-Ray</span>
                   </button>
                 </div>
               </div>
@@ -223,7 +224,7 @@ export function SelectedWorkSection() {
                 type="button"
                 onClick={handleCopyCli}
                 aria-label={copiedCli ? dict.gripm.commandCopied : `${dict.gripm.copyCommand} ${activeCli}`}
-                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
+                className="inline-flex items-center gap-2 px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
                 title={dict.gripm.copyCommand}
               >
                 <span className="text-ink-muted">$</span>
@@ -244,7 +245,7 @@ export function SelectedWorkSection() {
                     href={gripm.links.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-primary hover:opacity-80 transition-opacity"
+                    className="inline-flex items-center gap-1 py-1.5 text-ink-primary hover:opacity-80 transition-opacity"
                   >
                     <span>{dict.gripm.demo}</span>
                     <ArrowUpRightIcon size={12} />
@@ -255,7 +256,7 @@ export function SelectedWorkSection() {
                     href={gripmTab === 'playbook' ? playbook.links.github : gripm.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
+                    className="inline-flex items-center gap-1 py-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                   >
                     <span>GitHub</span>
                     <ArrowUpRightIcon size={12} />
@@ -266,7 +267,7 @@ export function SelectedWorkSection() {
                     href={gripmTab === 'playbook' ? playbook.links.npm : gripm.links.npm}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
+                    className="inline-flex items-center gap-1 py-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                   >
                     <span>npm</span>
                     <ArrowUpRightIcon size={12} />
@@ -304,16 +305,16 @@ export function SelectedWorkSection() {
                         aria-pressed={active}
                         title={`${node.label} - ${node.sub}`}
                         onClick={() => setEamNodeIdx(idx)}
-                        className={`px-2 py-2 rounded-md border text-center transition-colors cursor-pointer ${
+                        className={`px-1.5 py-2.5 sm:px-2 sm:py-2 rounded-md border text-center transition-colors cursor-pointer ${
                           active
                             ? 'border-accent-border bg-accent-subtle text-ink-primary'
                             : 'border-hairline bg-canvas text-ink-secondary hover:border-hairline-strong'
                         }`}
                       >
-                        <div className="font-mono text-[11px] font-medium truncate">
+                        <div className="font-mono text-[11px] font-medium leading-tight">
                           {node.label}
                         </div>
-                        <div className="font-mono text-[10px] text-ink-muted truncate mt-0.5">
+                        <div className="hidden sm:block font-mono text-[10px] text-ink-muted truncate mt-0.5">
                           {node.sub}
                         </div>
                       </button>
@@ -322,6 +323,9 @@ export function SelectedWorkSection() {
                 </div>
 
                 <div className="p-3 rounded-lg border border-hairline bg-canvas space-y-1.5 text-xs">
+                  <p className="sm:hidden font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                    {activeEam.label} · {activeEam.sub}
+                  </p>
                   <p className="text-ink-primary leading-snug">{activeEam.owner}</p>
                   <p className="font-mono text-[11px] text-ink-muted leading-snug">
                     {activeEam.resilience}
@@ -356,16 +360,16 @@ export function SelectedWorkSection() {
                         aria-pressed={active}
                         title={`${node.label} - ${node.sub}`}
                         onClick={() => setOssNodeIdx(idx)}
-                        className={`px-2 py-2 rounded-md border text-center transition-colors cursor-pointer ${
+                        className={`px-1.5 py-2.5 sm:px-2 sm:py-2 rounded-md border text-center transition-colors cursor-pointer ${
                           active
                             ? 'border-accent-border bg-accent-subtle text-ink-primary'
                             : 'border-hairline bg-canvas text-ink-secondary hover:border-hairline-strong'
                         }`}
                       >
-                        <div className="font-mono text-[11px] font-medium truncate">
+                        <div className="font-mono text-[11px] font-medium leading-tight">
                           {node.label}
                         </div>
-                        <div className="font-mono text-[10px] text-ink-muted truncate mt-0.5">
+                        <div className="hidden sm:block font-mono text-[10px] text-ink-muted truncate mt-0.5">
                           {node.sub}
                         </div>
                       </button>
@@ -374,6 +378,9 @@ export function SelectedWorkSection() {
                 </div>
 
                 <div className="p-3 rounded-lg border border-hairline bg-canvas space-y-1.5 text-xs">
+                  <p className="sm:hidden font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                    {activeOss.label} · {activeOss.sub}
+                  </p>
                   <p className="text-ink-primary leading-snug">{activeOss.owner}</p>
                   <p className="font-mono text-[11px] text-positive leading-snug">
                     {activeOss.resilience}
@@ -388,36 +395,35 @@ export function SelectedWorkSection() {
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
           <article className="rounded-xl border border-hairline bg-surface-1/60 p-5 flex flex-col justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted mb-1.5">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted mb-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-ink-primary font-medium">DOM</span>
+                  <span className="text-ink-primary font-medium text-xs">DOM</span>
                   <span>·</span>
                   <span className="tabular-nums">v{domVersion}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span>{dict.dom.badge}</span>
-                  <button
-                    type="button"
-                    onClick={() => openProductXRay('dom')}
-                    title={xrayDict.triggerTitle}
-                    aria-label={`${xrayDict.triggerAria} DOM`}
-                    className="p-1 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
-                  >
-                    <ScanIcon size={12} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openProductXRay('dom')}
+                  title={xrayDict.triggerTitle}
+                  aria-label={`${xrayDict.triggerAria} DOM`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
+                >
+                  <ScanIcon size={12} />
+                  <span>X-Ray</span>
+                </button>
               </div>
+              <p className="font-mono text-[11px] text-ink-muted mb-2.5">{dict.dom.badge}</p>
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 {dict.dom.desc}
               </p>
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted pt-2 border-t border-hairline">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted pt-2.5 border-t border-hairline">
               <span>React · TypeScript · IndexedDB · BYO-Cloud</span>
               <a
                 href="https://github.com/pablojavierrodriguez/dom-personalfinances"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
+                className="inline-flex items-center gap-1 py-1 text-ink-secondary hover:text-ink-primary transition-colors shrink-0"
               >
                 <span>GitHub</span>
                 <ArrowUpRightIcon size={11} />
@@ -427,32 +433,31 @@ export function SelectedWorkSection() {
 
           <article className="rounded-xl border border-hairline bg-surface-1/60 p-5 flex flex-col justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted mb-1.5">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted mb-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-ink-primary font-medium">c3admin</span>
+                  <span className="text-ink-primary font-medium text-xs">c3admin</span>
                   <span>·</span>
                   <span className="tabular-nums">v{c3adminVersion}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span>{dict.c3admin.badge}</span>
-                  <button
-                    type="button"
-                    onClick={() => openProductXRay('c3admin')}
-                    title={xrayDict.triggerTitle}
-                    aria-label={`${xrayDict.triggerAria} c3admin`}
-                    className="p-1 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer"
-                  >
-                    <ScanIcon size={12} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openProductXRay('c3admin')}
+                  title={xrayDict.triggerTitle}
+                  aria-label={`${xrayDict.triggerAria} c3admin`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-hairline bg-canvas text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
+                >
+                  <ScanIcon size={12} />
+                  <span>X-Ray</span>
+                </button>
               </div>
+              <p className="font-mono text-[11px] text-ink-muted mb-2.5">{dict.c3admin.badge}</p>
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 {dict.c3admin.desc}
               </p>
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted pt-2 border-t border-hairline">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted pt-2.5 border-t border-hairline">
               <span>React · TypeScript · Supabase · Capacitor</span>
-              <span className="text-positive">{dict.c3admin.live}</span>
+              <span className="text-positive shrink-0">{dict.c3admin.live}</span>
             </div>
           </article>
         </div>
