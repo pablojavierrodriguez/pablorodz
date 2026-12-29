@@ -163,11 +163,35 @@ const GRIPM_LAYERS = [
   },
 ]
 
+const PLAYBOOK_GATES = [
+  {
+    code: 'SLOP-001..005',
+    desc: {
+      es: 'Detecta casts inseguros, @ts-ignore, archivos >= 1000 LOC, .skip/.only y assertions borradas.',
+      en: 'Catches unsafe casts, @ts-ignore, >= 1000 LOC God-Files, .skip/.only, and deleted assertions.',
+    },
+  },
+  {
+    code: 'HARNESS-001..005',
+    desc: {
+      es: 'Audita bloat en AGENTS.md, referencias rotas, exceso de MCPs y archivos duplicados.',
+      en: 'Audits AGENTS.md bloat, broken refs, MCP overload, and duplicate instruction files.',
+    },
+  },
+  {
+    code: 'DRIFT & UX-001..021',
+    desc: {
+      es: 'Verifica drift entre docs y código más auditoría estática de UX y accesibilidad con ratchet.',
+      en: 'Catches doc-to-code drift plus static UX and accessibility checks with --ratchet.',
+    },
+  },
+]
+
 export function SelectedWorkSection() {
   const { lang } = useLanguage()
   const { getStats } = useLiveStats()
 
-  const [gripmTab, setGripmTab] = useState<'product' | 'arch'>('product')
+  const [gripmTab, setGripmTab] = useState<'product' | 'arch' | 'playbook'>('product')
   const [gripmLayerIdx, setGripmLayerIdx] = useState(0)
   const [copiedCli, setCopiedCli] = useState(false)
 
@@ -175,11 +199,15 @@ export function SelectedWorkSection() {
   const [ossNodeIdx, setOssNodeIdx] = useState(0)
 
   const gripm = systems[0]
-  const gripmVersion = (getStats('gripm')?.version ?? '1.12.0').replace(/^v/, '')
+  const playbook = systems[1]
+  const gripmVersion = (getStats('gripm')?.version ?? '1.16.0').replace(/^v/, '')
+  const playbookVersion = (getStats('gripm-playbook')?.version ?? '3.4.0').replace(/^v/, '')
+
+  const activeCli = gripmTab === 'playbook' ? 'npx -y @gripm/playbook verify' : 'npx @gripm/board'
 
   const handleCopyCli = async () => {
     try {
-      await navigator.clipboard.writeText('npx @gripm/board')
+      await navigator.clipboard.writeText(activeCli)
       setCopiedCli(true)
       setTimeout(() => setCopiedCli(false), 1800)
     } catch {
@@ -223,10 +251,12 @@ export function SelectedWorkSection() {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2 font-mono text-[11px]">
                   <span className="text-accent font-medium">
-                    {lang === 'es' ? 'Producto Open Source' : 'Open-Source Product'}
+                    {gripmTab === 'playbook' ? '@gripm/playbook' : '@gripm/board'}
                   </span>
                   <span className="text-ink-muted">·</span>
-                  <span className="text-ink-muted tabular-nums">v{gripmVersion}</span>
+                  <span className="text-ink-muted tabular-nums">
+                    v{gripmTab === 'playbook' ? playbookVersion : gripmVersion}
+                  </span>
                 </div>
 
                 {/* Clean View Toggle */}
@@ -240,7 +270,7 @@ export function SelectedWorkSection() {
                         : 'text-ink-muted hover:text-ink-primary'
                     }`}
                   >
-                    {lang === 'es' ? 'Producto' : 'Product'}
+                    {lang === 'es' ? 'Board' : 'Board'}
                   </button>
                   <button
                     type="button"
@@ -251,22 +281,40 @@ export function SelectedWorkSection() {
                         : 'text-ink-muted hover:text-ink-primary'
                     }`}
                   >
-                    {lang === 'es' ? 'Arquitectura MCP' : 'MCP Architecture'}
+                    MCP
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGripmTab('playbook')}
+                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      gripmTab === 'playbook'
+                        ? 'bg-surface-2 text-ink-primary font-medium'
+                        : 'text-ink-muted hover:text-ink-primary'
+                    }`}
+                  >
+                    Playbook
                   </button>
                 </div>
               </div>
 
               <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary">
-                gripm -{' '}
-                {lang === 'es'
-                  ? 'Backlog local-first en Git para humanos y agentes de IA'
-                  : 'Local-first Git backlog for developers and AI agents'}
+                {gripmTab === 'playbook'
+                  ? lang === 'es'
+                    ? 'gripm-playbook - Gates mecánicos anti-slop para agentes de IA'
+                    : 'gripm-playbook - Deterministic anti-slop gates for AI agents'
+                  : lang === 'es'
+                    ? 'gripm - Verified Delivery Cockpit para equipos con agentes de IA'
+                    : 'gripm - The Verified Delivery Cockpit for AI builders'}
               </h3>
 
               <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
-                {lang === 'es'
-                  ? 'Especificaciones y criterios de aceptación versionados junto al código, sincronizados con un tablero local en React y expuestos de forma nativa vía Model Context Protocol (MCP).'
-                  : 'Specs and acceptance criteria versioned alongside code, synced locally to a React cockpit and exposed natively through Model Context Protocol (MCP).'}
+                {gripmTab === 'playbook'
+                  ? lang === 'es'
+                    ? 'CLI Node.js zero-dependency y GitHub Action que frenan atajos de agentes con exit codes reales, más hooks de Git/Claude Code y QA en contexto limpio.'
+                    : 'Zero-dependency Node.js CLI and GitHub Action that catch AI coding shortcuts with real exit codes, plus Git/Claude hooks and clean-context QA.'
+                  : lang === 'es'
+                    ? 'Los agentes llevan el código a ready; las personas lo llevan a done. Backlog local-first en Git, servidor MCP nativo y gates mecánicos de calidad sin lock-in cloud.'
+                    : 'Agents ship to ready; humans ship to done. Local-first Git backlog, native MCP server, and mechanical quality gates with zero cloud lock-in.'}
               </p>
 
               {gripmTab === 'product' ? (
@@ -279,7 +327,7 @@ export function SelectedWorkSection() {
                     className="w-full h-auto block"
                   />
                 </div>
-              ) : (
+              ) : gripmTab === 'arch' ? (
                 <div className="mt-5 space-y-3">
                   <div className="grid grid-cols-2 gap-2">
                     {GRIPM_LAYERS.map((layer, idx) => {
@@ -314,6 +362,27 @@ export function SelectedWorkSection() {
                     </p>
                   </div>
                 </div>
+              ) : (
+                <div className="mt-5 space-y-2.5">
+                  {PLAYBOOK_GATES.map((gate) => (
+                    <div
+                      key={gate.code}
+                      className="p-3.5 rounded-lg border border-hairline bg-canvas flex flex-col gap-1"
+                    >
+                      <span className="font-mono text-xs font-medium text-accent">
+                        {gate.code}
+                      </span>
+                      <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                        {gate.desc[lang]}
+                      </p>
+                    </div>
+                  ))}
+                  <p className="font-mono text-[11px] text-ink-muted pt-1">
+                    {lang === 'es'
+                      ? '0 dependencias · MIT · Compatible con GitHub Actions (SARIF), Claude Code, Cursor y Antigravity'
+                      : '0 dependencies · MIT · Works with GitHub Actions (SARIF), Claude Code, Cursor, and Antigravity'}
+                  </p>
+                </div>
               )}
             </div>
 
@@ -325,7 +394,7 @@ export function SelectedWorkSection() {
                 title={lang === 'es' ? 'Copiar comando' : 'Copy command'}
               >
                 <span className="text-ink-muted">$</span>
-                <span>npx @gripm/board</span>
+                <span>{activeCli}</span>
                 {copiedCli ? (
                   <CheckIcon size={12} className="text-positive" />
                 ) : (
@@ -334,7 +403,7 @@ export function SelectedWorkSection() {
               </button>
 
               <div className="flex items-center gap-4 text-[11px]">
-                {gripm.links.demo && (
+                {gripmTab !== 'playbook' && gripm.links.demo && (
                   <a
                     href={gripm.links.demo}
                     target="_blank"
@@ -345,9 +414,9 @@ export function SelectedWorkSection() {
                     <ArrowUpRightIcon size={12} />
                   </a>
                 )}
-                {gripm.links.github && (
+                {(gripmTab === 'playbook' ? playbook.links.github : gripm.links.github) && (
                   <a
-                    href={gripm.links.github}
+                    href={gripmTab === 'playbook' ? playbook.links.github : gripm.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
@@ -356,9 +425,9 @@ export function SelectedWorkSection() {
                     <ArrowUpRightIcon size={12} />
                   </a>
                 )}
-                {gripm.links.npm && (
+                {(gripmTab === 'playbook' ? playbook.links.npm : gripm.links.npm) && (
                   <a
-                    href={gripm.links.npm}
+                    href={gripmTab === 'playbook' ? playbook.links.npm : gripm.links.npm}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"

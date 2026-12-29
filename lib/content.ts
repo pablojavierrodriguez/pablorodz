@@ -89,19 +89,19 @@ export const systems: SystemProject[] = [
     index: '01.01',
     name: 'gripm',
     tagline: {
-      es: 'Espacio de trabajo ágil y soberano para desarrolladores y agentes de IA.',
-      en: 'Sovereign agile workspace for developers and AI agents.',
+      es: 'Verified Delivery Cockpit para Tech Leads y AI Builders. Agents ship to ready; humans ship to done.',
+      en: 'The Verified Delivery Cockpit for Tech Leads & AI Builders. Agents ship to ready; humans ship to done.',
     },
     domain: {
-      es: 'AI & Agentic Workflows · Agile Tooling',
-      en: 'AI & Agentic Workflows · Agile Tooling',
+      es: 'AI & Agentic Workflows · Verified Delivery',
+      en: 'AI & Agentic Workflows · Verified Delivery',
     },
     status: 'production',
     visibility: 'open-source',
-    lifecycle: { es: 'Producción · v1.12.0', en: 'Production · v1.12.0' },
+    lifecycle: { es: 'Producción · v1.16.0', en: 'Production · v1.16.0' },
     description: {
-      es: 'Workspace local-first para gestionar backlogs de ingeniería y producto, iteraciones y releases directamente en Git. Da a los agentes de IA (Cursor, Claude Code, Antigravity) especificaciones estructuradas y criterios de aceptación verificables sin mover el roadmap a servicios cloud de terceros.',
-      en: 'A local-first workspace for managing engineering and product backlogs, iterations, and releases alongside your code in Git. Gives AI agents (Cursor, Claude Code, Antigravity) structured specifications and verifiable acceptance criteria without moving your roadmap to third-party cloud services.',
+      es: 'Backlog local-first en Git, servidor MCP nativo y cockpit visual para equipos que trabajan con agentes de IA (Cursor, Claude Code, Antigravity). Con gates mecánicos de verificación antes de pasar a producción.',
+      en: 'Local-first Git backlog, native MCP server, and visual cockpit for teams shipping with AI coding agents (Cursor, Claude Code, Antigravity), backed by mechanical verification gates.',
     },
     topology:
       '[AI Agent / IDE] ⇄ JSON-RPC · stdio (MCP) ⇄ [Gripm CLI Daemon]\n          ↓ FS Watcher & Sync Engine ↓\n[Local Git Repo / .md Backlog] ⇄ [React 18 Web Cockpit :4100]',
@@ -136,19 +136,19 @@ export const systems: SystemProject[] = [
     index: '01.02',
     name: 'gripm-playbook',
     tagline: {
-      es: 'Framework de ingeniería autónoma multi-agente con roles especializados.',
-      en: 'Autonomous multi-agent engineering framework with specialized roles.',
+      es: 'Gates mecánicos anti-slop para agentes de IA y QA en contexto limpio (zero-dependency CLI + GitHub Action).',
+      en: 'Deterministic anti-slop gates for AI coding agents and clean-context QA (zero-dependency CLI + GitHub Action).',
     },
     domain: {
-      es: 'Agile Methodology · AI Orchestration · Prompt Engineering',
-      en: 'Agile Methodology · AI Orchestration · Prompt Engineering',
+      es: 'Delivery Governance · Deterministic Quality Gates',
+      en: 'Delivery Governance · Deterministic Quality Gates',
     },
     status: 'active-oss',
     visibility: 'open-source',
-    lifecycle: { es: 'Activo · v3.0.0 · OSS', en: 'Active · v3.0.0 · OSS' },
+    lifecycle: { es: 'Activo · v3.4.0 · OSS', en: 'Active · v3.4.0 · OSS' },
     description: {
-      es: 'Marco de trabajo con roles adaptativos (PM Orchestrator, Principal Engineer, Rigorous QA Auditor, World-class UX Designer) y contratos de handoff verificables para orquestación de subagentes en ciclos de desarrollo acelerados por IA.',
-      en: 'An agile framework with adaptive roles (PM Orchestrator, Principal Engineer, Rigorous QA Auditor, World-class UX Designer) and verifiable handoff contracts for orchestrating sub-agents in AI-accelerated development cycles.',
+      es: 'CLI Node.js sin dependencias externas y GitHub Action que detectan atajos de agentes de IA (test.only, assertions borradas, @ts-ignore, God-Files, doc drift y bloat de instrucciones) con exit codes deterministas.',
+      en: 'Zero-dependency Node.js CLI and GitHub Action that catch AI coding shortcuts (test.only, deleted assertions, @ts-ignore, God-Files, doc drift, instruction bloat) with deterministic exit codes.',
     },
     topology:
       '[PM Orchestrator] → Handoff Contract\n          ↓\n[Principal Engineer] → Audit Gate → [Rigorous QA Auditor]\n          ↓                                    ↓\n[UX Designer Gate] ←──── Review Loop ──────────┘',
