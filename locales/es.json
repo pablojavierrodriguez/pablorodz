@@ -1,0 +1,228 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "primaryNav": "Navegación principal",
+    "work": "Trabajo",
+    "trajectory": "Recorrido",
+    "contact": "Contacto",
+    "cv": "CV",
+    "cvTitle": "Descargar CV (PDF - 1 página)",
+    "downloadCv": "Descargar CV (PDF)",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "hero": {
+    "roleLine": "Arquitecto de Soluciones y Productos · Remoto (UTC-3)",
+    "headline": "Diseño arquitecturas de soluciones y productos digitales listos para operar.",
+    "subcopy": "Convierto problemas operativos complejos en flujos claros, contratos de integración sólidos y software en producción - uniendo criterio de producto, UX y arquitectura escalable.",
+    "viewWork": "Ver trabajo",
+    "downloadCv": "Descargar CV (PDF)",
+    "emailCopied": "Email copiado"
+  },
+  "work": {
+    "kicker": "01 / Trabajo",
+    "title": "Productos y arquitectura en producción",
+    "hint": "Tocá los nodos para ver responsabilidades y contratos",
+    "viewsLabel": "Vistas de gripm",
+    "gripm": {
+      "boardTitle": "gripm - Motor de backlog en Git y servidor MCP para equipos con IA",
+      "boardDesc": "Workspace local-first que mantiene especificaciones, backlog y criterios de aceptación junto al código en Git, conectado por MCP a agentes de IA y respaldado por gates mecánicos.",
+      "playbookTitle": "gripm-playbook - Controles deterministas de calidad en CLI y CI",
+      "playbookDesc": "CLI Node.js sin dependencias y GitHub Action que validan diffs, modularidad, tests y auditoría estática de UX con exit codes deterministas.",
+      "playbookMeta": "0 dependencias · MIT · GitHub Actions (SARIF), Claude Code, Cursor y Antigravity",
+      "copyCommand": "Copiar comando",
+      "copied": "Copiado",
+      "commandCopied": "Comando copiado",
+      "demo": "Demo",
+      "layers": [
+        {
+          "id": "agents",
+          "title": "Agentes / IDE",
+          "sub": "Cursor · Claude Code · Antigravity",
+          "detail": "Sin respirarle en la nuca al LLM ni inflar AGENTS.md con micro-reglas: el agente lee tareas y criterios directo por MCP."
+        },
+        {
+          "id": "mcp",
+          "title": "MCP Server",
+          "sub": "JSON-RPC · stdio",
+          "detail": "Bloquea el pase a ready si faltan criterios de aceptación o fallan los checks. El agente que implementa nunca certifica su propio QA."
+        },
+        {
+          "id": "git",
+          "title": "Backlog en Git",
+          "sub": "Markdown · Sin cloud",
+          "detail": "Las tareas viajan en el mismo commit y PR que el código. Cero vendor lock-in, cero base externa, 100% offline."
+        },
+        {
+          "id": "ui",
+          "title": "Web Cockpit",
+          "sub": "React 18 · Vite · Local",
+          "detail": "Tablero visual rápido sincronizado con el disco local. Lo levantás en 60 segundos con npx @gripm/board."
+        }
+      ],
+      "gates": [
+        {
+          "code": "SLOP-001..005",
+          "desc": "Frena atajos típicos de agentes: casts inseguros, @ts-ignore, archivos >= 1000 líneas, .only/.skip y assertions borradas."
+        },
+        {
+          "code": "HARNESS-001..005",
+          "desc": "Detecta bloat en archivos de instrucciones, referencias rotas, exceso de MCPs y reglas duplicadas."
+        },
+        {
+          "code": "DRIFT & UX-001..021",
+          "desc": "Detecta desfasajes entre docs y código, más auditoría estática de UX y accesibilidad con exit codes reales."
+        }
+      ]
+    },
+    "eam": {
+      "kicker": "Integración y SoR",
+      "badge": "Caso aplicado",
+      "title": "Diseño de Integraciones y Sistemas de Registro",
+      "desc": "Fronteras claras entre plataformas para operar sin escrituras duales ni bloqueos. Caso aplicado: desacoplar activos y mantenimiento (IBM MAS) de finanzas (SAP S/4HANA).",
+      "nodes": [
+        {
+          "id": "mas",
+          "label": "IBM MAS",
+          "sub": "Campo · Activos",
+          "owner": "Dueño de los activos físicos, jerarquías y órdenes de mantenimiento diario.",
+          "resilience": "Si finanzas cierra ventana contable, las cuadrillas siguen trabajando sin frenarse."
+        },
+        {
+          "id": "layer",
+          "label": "Capa Async",
+          "sub": "Idempotente",
+          "owner": "Contratos claros entre ambos mundos para migrar sin cortar la operación.",
+          "resilience": "Absorbe picos de carga con reintentos controlados y rastro auditable de cada traspaso."
+        },
+        {
+          "id": "sap",
+          "label": "SAP S/4HANA",
+          "sub": "Finanzas · ERP",
+          "owner": "Dueño de presupuestos, compras, compromisos y asientos contables.",
+          "resilience": "Cada sistema escribe lo suyo: cero escrituras duplicadas ni discusiones sobre qué dato vale."
+        }
+      ]
+    },
+    "oss": {
+      "kicker": "OSS Core",
+      "badge": "TM Forum ODA",
+      "title": "Ordenar incidentes y despacho a escala",
+      "desc": "Si monitoreo, tickets y despacho hablan idiomas distintos, todo cae en traspasos manuales. Unificamos el flujo y separamos qué resolver de quién sale a la calle.",
+      "nodes": [
+        {
+          "id": "itsm",
+          "label": "BMC Helix",
+          "sub": "Tickets · Core",
+          "owner": "Unifica alarmas y fallas en un mismo idioma para toda la operación, sin traspasos manuales.",
+          "resilience": "Automatización tradicional + IA predictiva: +25% automatización ITSM y -15% delivery time."
+        },
+        {
+          "id": "wom",
+          "label": "WOM",
+          "sub": "Qué resolver",
+          "owner": "Maneja el ciclo de vida de la orden de trabajo, dependencias técnicas y SLAs.",
+          "resilience": "Permite cambiar reglas de negocio sin romper ni tocar la agenda de despacho."
+        },
+        {
+          "id": "wfm",
+          "label": "WFM",
+          "sub": "Quién y cuándo",
+          "owner": "Asigna cuadrillas, ruteo y ejecución en la calle con roadmap independiente.",
+          "resilience": "Alineado a TM Forum ODA y ~20% de reducción de FTE en tareas repetitivas de assurance."
+        }
+      ]
+    },
+    "dom": {
+      "badge": "Uso diario · Local-first PWA",
+      "desc": "App de finanzas personales sin suscripciones ni custodia: tus datos viven en tu dispositivo (con sync opcional a Supabase y bot de Telegram). Cargás gastos en una línea (\"café 2500 mp\") y ves tu proyección mensual antes de gastar."
+    },
+    "c3admin": {
+      "badge": "En producción · Primer cliente activo",
+      "desc": "Plataforma SaaS multi-tenant para gestionar organizaciones y comunidades, con control de acceso estricto por rol, auditoría de eventos y versión móvil en PWA y Android.",
+      "live": "Producción"
+    }
+  },
+  "experience": {
+    "kicker": "02 / Experiencia",
+    "title": "Trayectoria",
+    "credentialsPrefix": "Educación y certificaciones (UNLZ +",
+    "degreeLabel": "Formación",
+    "certificationsLabel": "Certificaciones"
+  },
+  "contact": {
+    "kicker": "03 / Contacto",
+    "title": "Contacto",
+    "subtitle": "Disponible para roles remotos de arquitectura y producto, y proyectos freelance B2B.",
+    "emailLabel": "Email",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "timezoneLabel": "Zona horaria",
+    "timezoneValue": "UTC-3 · Solapamiento horario completo con EE. UU. y Américas",
+    "focusAreasHeader": "Roles y áreas de foco",
+    "focusAreas": [
+      {
+        "title": "Arquitectura de Soluciones e Integraciones",
+        "desc": "Arquitectura de soluciones, límites de Sistema de Registro e integraciones complejas para startups, scaleups y entornos enterprise."
+      },
+      {
+        "title": "Product Management / Ownership Técnico",
+        "desc": "Discovery basado en datos, roadmaps técnicos y plataformas de operación donde el criterio de negocio, UX e ingeniería van juntos."
+      },
+      {
+        "title": "Diseño de Soluciones B2B (Freelance)",
+        "desc": "Sistemas internos, diseño de workflows e integraciones estándar o a medida para empresas, desde el diseño hasta producción."
+      }
+    ]
+  },
+  "footer": {
+    "role": "Arquitecto de Soluciones y Productos"
+  },
+  "scrollTop": {
+    "ariaLabel": "Volver al inicio",
+    "label": "Inicio"
+  },
+  "specs": {
+    "dialogLabel": "Ficha técnica del sitio",
+    "close": "Cerrar",
+    "languageLabel": "Tipado",
+    "activeThemeLabel": "Tema activo",
+    "versionLabel": "Versión",
+    "localTimeLabel": "Hora local",
+    "sourceLabel": "Fuente en GitHub"
+  },
+  "palette": {
+    "triggerAria": "Abrir paleta de comandos (Ctrl+K)",
+    "triggerTitle": "Paleta de comandos (Ctrl+K)",
+    "search": "Buscar",
+    "dialogLabel": "Paleta de comandos",
+    "placeholder": "Escribí un comando o sección...",
+    "close": "Cerrar",
+    "noResults": "Sin resultados.",
+    "groups": {
+      "navigation": "Navegación",
+      "actions": "Preferencias y Acciones",
+      "links": "Enlaces Rápidos"
+    },
+    "footerNav": "navegar · ↵ ejecutar",
+    "footerClose": "cerrar",
+    "actions": {
+      "navWork": "Ir a Trabajo Seleccionado",
+      "navWorkSub": "Casos de arquitectura y gripm",
+      "navGripm": "Ir a gripm",
+      "navExperience": "Ir a Recorrido",
+      "navExperienceSub": "Experiencia y credenciales",
+      "navContact": "Ir a Contacto",
+      "toLight": "Cambiar a tema claro (Light)",
+      "toDark": "Cambiar a tema oscuro (Dark)",
+      "switchLang": "Switch language to English",
+      "switchLangBadge": "ES → EN",
+      "cvEn": "Descargar CV en Inglés (PDF)",
+      "cvEs": "Descargar CV en Español (PDF)",
+      "openSpecs": "Abrir Site Specs",
+      "copyEmail": "Copiar email",
+      "copiedEmail": "Email copiado al portapapeles"
+    }
+  }
+}

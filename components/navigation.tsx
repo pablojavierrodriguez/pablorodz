@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { MenuIcon, CloseIcon, DownloadIcon } from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { CommandPaletteTrigger } from '@/components/command-palette'
@@ -11,6 +12,7 @@ import { profile } from '@/lib/content'
 
 export function Navigation() {
   const { lang } = useLanguage()
+  const dict = getDictionary(lang).nav
   const [activeSection, setActiveSection] = useState<string>('')
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -18,9 +20,9 @@ export function Navigation() {
   const cvHref = profile.cv[lang]
 
   const links = [
-    { href: '#work', id: 'work', label: lang === 'es' ? 'Trabajo' : 'Work' },
-    { href: '#experience', id: 'experience', label: lang === 'es' ? 'Recorrido' : 'Trajectory' },
-    { href: '#contact', id: 'contact', label: lang === 'es' ? 'Contacto' : 'Contact' },
+    { href: '#work', id: 'work', label: dict.work },
+    { href: '#experience', id: 'experience', label: dict.trajectory },
+    { href: '#contact', id: 'contact', label: dict.contact },
   ]
 
   useEffect(() => {
@@ -98,12 +100,12 @@ export function Navigation() {
             }
           }}
           className="inline-flex items-center font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
-          aria-label={lang === 'es' ? 'Inicio' : 'Home'}
+          aria-label={dict.home}
         >
           <span>/{profile.handle}</span>
         </Link>
 
-        <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Primary'} className="hidden md:flex items-center gap-1">
+        <nav aria-label={dict.primaryNav} className="hidden md:flex items-center gap-1">
           {links.map((l) => {
             const isActive = activeSection === l.id
             return (
@@ -130,10 +132,10 @@ export function Navigation() {
             href={cvHref}
             download
             className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-hairline bg-surface-1 font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
-            title={lang === 'es' ? 'Descargar CV (PDF - 1 página)' : 'Download Resume (1-page PDF)'}
+            title={dict.cvTitle}
           >
             <DownloadIcon size={12} />
-            <span>CV</span>
+            <span>{dict.cv}</span>
           </a>
           <ThemeToggle />
           <LanguageSwitcher />
@@ -143,15 +145,7 @@ export function Navigation() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
-            aria-label={
-              mobileMenuOpen
-                ? lang === 'es'
-                  ? 'Cerrar menú'
-                  : 'Close menu'
-                : lang === 'es'
-                  ? 'Abrir menú'
-                  : 'Open menu'
-            }
+            aria-label={mobileMenuOpen ? dict.closeMenu : dict.openMenu}
             className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <CloseIcon size={15} /> : <MenuIcon size={15} />}
@@ -178,7 +172,7 @@ export function Navigation() {
             className="px-3 py-2.5 rounded-md font-mono text-xs text-accent hover:bg-surface-1 transition-colors inline-flex items-center gap-2"
           >
             <DownloadIcon size={13} />
-            <span>{lang === 'es' ? 'Descargar CV (PDF)' : 'Download Resume (PDF)'}</span>
+            <span>{dict.downloadCv}</span>
           </a>
         </div>
       )}

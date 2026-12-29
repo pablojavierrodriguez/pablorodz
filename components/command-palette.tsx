@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
 import { useTheme } from '@/lib/theme-context'
 import { profile } from '@/lib/content'
 import { openSiteSpecs } from '@/components/site-specs-modal'
@@ -32,19 +33,18 @@ export function openCommandPalette() {
 
 export function CommandPaletteTrigger() {
   const { lang } = useLanguage()
+  const dict = getDictionary(lang).palette
 
   return (
     <button
       type="button"
       onClick={openCommandPalette}
-      aria-label={lang === 'es' ? 'Abrir paleta de comandos (Ctrl+K)' : 'Open command palette (Cmd+K)'}
-      title={lang === 'es' ? 'Paleta de comandos (Ctrl+K)' : 'Command palette (Cmd+K)'}
+      aria-label={dict.triggerAria}
+      title={dict.triggerTitle}
       className="inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer font-mono text-[11px]"
     >
       <SearchIcon size={13} className="text-ink-muted shrink-0" />
-      <span className="hidden lg:inline text-ink-muted">
-        {lang === 'es' ? 'Buscar' : 'Search'}
-      </span>
+      <span className="hidden lg:inline text-ink-muted">{dict.search}</span>
       <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-canvas border border-hairline text-[10px] text-ink-muted">
         ⌘K
       </kbd>
@@ -54,6 +54,7 @@ export function CommandPaletteTrigger() {
 
 export function CommandPalette() {
   const { lang, setLang } = useLanguage()
+  const dict = getDictionary(lang).palette
   const { theme, toggleTheme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -163,59 +164,53 @@ export function CommandPalette() {
   }, [isOpen])
 
   const actions = useMemo<PaletteAction[]>(() => {
+    const a = dict.actions
     return [
       {
         id: 'nav-work',
-        title: lang === 'es' ? 'Ir a Trabajo Seleccionado' : 'Go to Selected Work',
-        subtitle: lang === 'es' ? 'Casos de arquitectura y gripm' : 'Architecture case studies & gripm',
+        title: a.navWork,
+        subtitle: a.navWorkSub,
         group: 'navigation',
         keywords: ['work', 'cases', 'adr', 'eam', 'erp', 'trabajo', 'casos'],
       },
       {
         id: 'nav-gripm',
-        title: lang === 'es' ? 'Ir a gripm' : 'Go to gripm',
+        title: a.navGripm,
         subtitle: '@gripm/board · MCP & local-first workspace',
         group: 'navigation',
         keywords: ['gripm', 'mcp', 'open source', 'npm', 'board'],
       },
       {
         id: 'nav-experience',
-        title: lang === 'es' ? 'Ir a Recorrido' : 'Go to Trajectory',
-        subtitle: lang === 'es' ? 'Experiencia y credenciales' : 'Timeline & credentials',
+        title: a.navExperience,
+        subtitle: a.navExperienceSub,
         group: 'navigation',
         keywords: ['experience', 'trajectory', 'cv', 'resume', 'timeline', 'experiencia', 'recorrido'],
       },
       {
         id: 'nav-contact',
-        title: lang === 'es' ? 'Ir a Contacto' : 'Go to Contact',
+        title: a.navContact,
         subtitle: profile.email,
         group: 'navigation',
         keywords: ['contact', 'email', 'hire', 'contacto'],
       },
       {
         id: 'act-theme',
-        title:
-          theme === 'dark'
-            ? lang === 'es'
-              ? 'Cambiar a tema claro (Light)'
-              : 'Switch to Light theme'
-            : lang === 'es'
-              ? 'Cambiar a tema oscuro (Dark)'
-              : 'Switch to Dark theme',
+        title: theme === 'dark' ? a.toLight : a.toDark,
         group: 'actions',
         badge: theme === 'dark' ? 'DARK → LIGHT' : 'LIGHT → DARK',
         keywords: ['theme', 'dark', 'light', 'mode', 'tema', 'claro', 'oscuro'],
       },
       {
         id: 'act-lang',
-        title: lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a Español',
+        title: a.switchLang,
         group: 'actions',
-        badge: lang === 'es' ? 'ES → EN' : 'EN → ES',
+        badge: a.switchLangBadge,
         keywords: ['language', 'english', 'spanish', 'idioma', 'es', 'en'],
       },
       {
         id: 'act-cv-en',
-        title: lang === 'es' ? 'Descargar CV en Inglés (PDF)' : 'Download Resume - English (PDF)',
+        title: a.cvEn,
         subtitle: 'Harvard 1-page format',
         group: 'actions',
         badge: 'PDF · EN',
@@ -223,7 +218,7 @@ export function CommandPalette() {
       },
       {
         id: 'act-cv-es',
-        title: lang === 'es' ? 'Descargar CV en Español (PDF)' : 'Download Resume - Spanish (PDF)',
+        title: a.cvEs,
         subtitle: 'Formato Harvard 1 página',
         group: 'actions',
         badge: 'PDF · ES',
@@ -231,20 +226,14 @@ export function CommandPalette() {
       },
       {
         id: 'act-specs',
-        title: lang === 'es' ? 'Abrir Site Specs' : 'Open Site Specs',
+        title: a.openSpecs,
         subtitle: 'Next.js 16.5 · TypeScript · IBM Plex',
         group: 'actions',
         keywords: ['specs', 'stack', 'tech', 'ficha', 'meta'],
       },
       {
         id: 'act-copy-email',
-        title: copiedEmail
-          ? lang === 'es'
-            ? 'Email copiado al portapapeles'
-            : 'Email copied to clipboard'
-          : lang === 'es'
-            ? 'Copiar email'
-            : 'Copy email address',
+        title: copiedEmail ? a.copiedEmail : a.copyEmail,
         subtitle: profile.email,
         group: 'actions',
         keywords: ['copy', 'email', 'mail', 'copiar'],
@@ -266,7 +255,7 @@ export function CommandPalette() {
         keywords: ['linkedin', 'profile', 'social'],
       },
     ]
-  }, [lang, theme, copiedEmail])
+  }, [dict, theme, copiedEmail])
 
   const executeAction = useCallback(
     (id: string) => {
@@ -364,12 +353,6 @@ export function CommandPalette() {
 
   if (!isOpen) return null
 
-  const groupLabels: Record<PaletteAction['group'], string> = {
-    navigation: lang === 'es' ? 'Navegación' : 'Navigation',
-    actions: lang === 'es' ? 'Preferencias y Acciones' : 'Preferences & Actions',
-    links: lang === 'es' ? 'Enlaces Rápidos' : 'Quick Links',
-  }
-
   const groups: PaletteAction['group'][] = ['navigation', 'actions', 'links']
 
   return (
@@ -378,13 +361,12 @@ export function CommandPalette() {
       onClick={closePalette}
       role="dialog"
       aria-modal="true"
-      aria-label={lang === 'es' ? 'Paleta de comandos' : 'Command palette'}
+      aria-label={dict.dialogLabel}
     >
       <div
         className="w-full max-w-lg rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input */}
         <div className="flex items-center gap-3 px-4 py-3 border-b border-hairline bg-canvas/60">
           <SearchIcon size={15} className="text-ink-muted shrink-0" />
           <input
@@ -393,35 +375,30 @@ export function CommandPalette() {
             role="combobox"
             aria-expanded={true}
             aria-controls="cmd-palette-list"
-            aria-activedescendant={filtered[activeIndex] ? `cmd-opt-${filtered[activeIndex].id}` : undefined}
+            aria-activedescendant={activeOptionId}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value)
               setSelectedIndex(0)
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder={
-              lang === 'es'
-                ? 'Escribí un comando o sección...'
-                : 'Type a command or jump to a section...'
-            }
+            placeholder={dict.placeholder}
             className="w-full bg-transparent text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={closePalette}
-            aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+            aria-label={dict.close}
             className="p-1 rounded text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
           >
             <CloseIcon size={14} />
           </button>
         </div>
 
-        {/* Results */}
         <div id="cmd-palette-list" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="py-8 text-center font-mono text-xs text-ink-muted">
-              {lang === 'es' ? 'Sin resultados.' : 'No matching commands.'}
+              {dict.noResults}
             </p>
           ) : (
             groups.map((group) => {
@@ -430,7 +407,7 @@ export function CommandPalette() {
               return (
                 <div key={group} className="mb-2 last:mb-0">
                   <p className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                    {groupLabels[group]}
+                    {dict.groups[group]}
                   </p>
                   {items.map((item) => {
                     const idx = filtered.indexOf(item)
@@ -487,10 +464,9 @@ export function CommandPalette() {
           )}
         </div>
 
-        {/* Footer hints */}
         <div className="px-4 py-2 border-t border-hairline bg-canvas/60 flex items-center justify-between font-mono text-[10px] text-ink-muted">
-          <span>↑↓ {lang === 'es' ? 'navegar' : 'navigate'} · ↵ {lang === 'es' ? 'ejecutar' : 'run'}</span>
-          <span>ESC {lang === 'es' ? 'cerrar' : 'close'}</span>
+          <span>↑↓ {dict.footerNav}</span>
+          <span>ESC {dict.footerClose}</span>
         </div>
       </div>
     </div>

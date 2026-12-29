@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
 import { useTheme } from '@/lib/theme-context'
 import { profile } from '@/lib/content'
 import pkg from '@/package.json'
@@ -41,6 +42,7 @@ export function SiteSpecsTrigger() {
 
 export function SiteSpecsModal() {
   const { lang } = useLanguage()
+  const dict = getDictionary(lang).specs
   const { theme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [time, setTime] = useState<string>('--:--:--')
@@ -99,16 +101,16 @@ export function SiteSpecsModal() {
 
   const rows = [
     { label: 'Framework', value: 'Next.js 16.5 · React 19.3' },
-    { label: lang === 'es' ? 'Tipado' : 'Language', value: 'TypeScript 5 (Strict)' },
+    { label: dict.languageLabel, value: 'TypeScript 5 (Strict)' },
     { label: 'Design System', value: 'Tailwind CSS v4 · IBM Plex' },
-    { label: lang === 'es' ? 'Tema activo' : 'Active Theme', value: theme === 'light' ? 'Light' : 'Dark' },
+    { label: dict.activeThemeLabel, value: theme === 'light' ? 'Light' : 'Dark' },
     {
-      label: lang === 'es' ? 'Versión' : 'Version',
+      label: dict.versionLabel,
       value: `v${pkg.version}`,
       accent: true,
     },
     {
-      label: lang === 'es' ? 'Hora local' : 'Local Time',
+      label: dict.localTimeLabel,
       value: `${mounted ? time : '--:--:--'} ART (UTC-3)`,
     },
   ]
@@ -119,7 +121,7 @@ export function SiteSpecsModal() {
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
-      aria-label={lang === 'es' ? 'Ficha técnica del sitio' : 'Site technical specifications'}
+      aria-label={dict.dialogLabel}
     >
       <div
         className="w-full max-w-md rounded-lg border border-hairline-strong bg-surface-1 p-5 shadow-[var(--shadow-overlay)]"
@@ -135,7 +137,7 @@ export function SiteSpecsModal() {
             ref={closeBtnRef}
             type="button"
             onClick={handleClose}
-            aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+            aria-label={dict.close}
             className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
           >
             <CloseIcon size={15} />
@@ -161,7 +163,7 @@ export function SiteSpecsModal() {
         </div>
 
         <div className="pt-3.5 border-t border-hairline flex items-center justify-between font-mono text-[11px] text-ink-muted">
-          <span>{lang === 'es' ? 'Fuente en GitHub' : 'Source on GitHub'}</span>
+          <span>{dict.sourceLabel}</span>
           <a
             href={`${profile.links.github}/pablorodz`}
             target="_blank"

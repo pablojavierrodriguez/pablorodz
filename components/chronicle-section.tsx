@@ -2,11 +2,13 @@
 
 import { useState } from 'react'
 import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
 import { experience, education, profile } from '@/lib/content'
 import { ArrowUpRightIcon, ChevronDownIcon, ChevronUpIcon } from '@/components/icons'
 
 export function ChronicleSection() {
   const { lang } = useLanguage()
+  const dict = getDictionary(lang).experience
   const [expandedId, setExpandedId] = useState<string | null>(experience[0]?.id ?? null)
   const [showCreds, setShowCreds] = useState(false)
 
@@ -16,10 +18,10 @@ export function ChronicleSection() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
-              {lang === 'es' ? '02 / Experiencia' : '02 / Experience'}
+              {dict.kicker}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
-              {lang === 'es' ? 'Trayectoria' : 'Background'}
+              {dict.title}
             </h2>
           </div>
 
@@ -107,9 +109,7 @@ export function ChronicleSection() {
             className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
             <span>
-              {lang === 'es'
-                ? `Educación y certificaciones (UNLZ + ${education.certifications.length})`
-                : `Education & certifications (UNLZ + ${education.certifications.length})`}
+              {dict.credentialsPrefix} {education.certifications.length})
             </span>
             {showCreds ? <ChevronUpIcon size={13} /> : <ChevronDownIcon size={13} />}
           </button>
@@ -118,7 +118,7 @@ export function ChronicleSection() {
             <div className="mt-4 p-5 rounded-xl border border-hairline bg-surface-1 grid sm:grid-cols-2 gap-6">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-2.5">
-                  {lang === 'es' ? 'Formación' : 'Degree'}
+                  {dict.degreeLabel}
                 </p>
                 {education.degrees.map((d) => (
                   <div key={d.institution}>
@@ -131,7 +131,7 @@ export function ChronicleSection() {
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-2.5">
-                  {lang === 'es' ? 'Certificaciones' : 'Certifications'}
+                  {dict.certificationsLabel}
                 </p>
                 <ul className="space-y-1.5">
                   {education.certifications.map((cert) => (

@@ -1,0 +1,228 @@
+{
+  "nav": {
+    "home": "Home",
+    "primaryNav": "Primary",
+    "work": "Work",
+    "trajectory": "Trajectory",
+    "contact": "Contact",
+    "cv": "CV",
+    "cvTitle": "Download Resume (1-page PDF)",
+    "downloadCv": "Download Resume (PDF)",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to main content"
+  },
+  "hero": {
+    "roleLine": "Solutions & Product Architect · Remote (UTC-3)",
+    "headline": "I design solution architectures and production-ready digital products.",
+    "subcopy": "I turn messy operational problems into clear workflows, solid integration contracts, and working software - bridging product judgment, UX, and scalable architecture.",
+    "viewWork": "View work",
+    "downloadCv": "Resume (PDF)",
+    "emailCopied": "Email copied"
+  },
+  "work": {
+    "kicker": "01 / Work",
+    "title": "Products & architecture in production",
+    "hint": "Select any node to inspect ownership and contracts",
+    "viewsLabel": "gripm views",
+    "gripm": {
+      "boardTitle": "gripm - Git-backed workflow engine and MCP server for AI teams",
+      "boardDesc": "Local-first workspace keeping specs, backlog, and acceptance criteria alongside code in Git, wired over native MCP to AI coding agents with mechanical verification gates.",
+      "playbookTitle": "gripm-playbook - Deterministic quality gates for CLI and CI",
+      "playbookDesc": "Zero-dependency Node.js CLI and GitHub Action enforcing diff checks, modularity, test integrity, and static UX audits with deterministic exit codes.",
+      "playbookMeta": "0 dependencies · MIT · GitHub Actions (SARIF), Claude Code, Cursor, and Antigravity",
+      "copyCommand": "Copy command",
+      "copied": "Copied",
+      "commandCopied": "Command copied",
+      "demo": "Demo",
+      "layers": [
+        {
+          "id": "agents",
+          "title": "AI Agents / IDE",
+          "sub": "Cursor · Claude Code · Antigravity",
+          "detail": "No micromanaging the LLM or bloating AGENTS.md: the agent reads tasks and acceptance criteria directly over MCP."
+        },
+        {
+          "id": "mcp",
+          "title": "MCP Server",
+          "sub": "JSON-RPC · stdio",
+          "detail": "Blocks transitions to ready if acceptance criteria are unchecked or checks fail. The coding agent never certifies its own QA."
+        },
+        {
+          "id": "git",
+          "title": "Git Backlog",
+          "sub": "Markdown · Zero cloud",
+          "detail": "Tasks travel in the same commit and PR as the code. Zero vendor lock-in, zero cloud DB, 100% offline."
+        },
+        {
+          "id": "ui",
+          "title": "Web Cockpit",
+          "sub": "React 18 · Vite · Local",
+          "detail": "Fast visual board synced with local files. Up and running in 60 seconds with npx @gripm/board."
+        }
+      ],
+      "gates": [
+        {
+          "code": "SLOP-001..005",
+          "desc": "Catches common AI shortcuts: unsafe casts, @ts-ignore, >= 1000 LOC files, .only/.skip, and deleted assertions."
+        },
+        {
+          "code": "HARNESS-001..005",
+          "desc": "Flags bloated instruction files, broken refs, MCP overload, and duplicate rules."
+        },
+        {
+          "code": "DRIFT & UX-001..021",
+          "desc": "Catches doc-to-code drift plus static UX and accessibility checks enforced with real exit codes."
+        }
+      ]
+    },
+    "eam": {
+      "kicker": "Integration & SoR",
+      "badge": "Applied case",
+      "title": "System of Record & Integration Design",
+      "desc": "Clear platform boundaries to operate without dual writes or blocking dependencies. Applied case: decoupling field maintenance (IBM MAS) from finance (SAP S/4HANA).",
+      "nodes": [
+        {
+          "id": "mas",
+          "label": "IBM MAS",
+          "sub": "Field · Assets",
+          "owner": "Owns physical assets, hierarchies, and daily field maintenance.",
+          "resilience": "If finance hits an accounting freeze, field crews keep moving unblocked."
+        },
+        {
+          "id": "layer",
+          "label": "Async Layer",
+          "sub": "Idempotent",
+          "owner": "Clear contracts between both worlds so migration never stops ops.",
+          "resilience": "Absorbs load spikes with controlled retries and a full audit trail of every handoff."
+        },
+        {
+          "id": "sap",
+          "label": "SAP S/4HANA",
+          "sub": "Finance · ERP",
+          "owner": "Owns budgets, procurement, commitments, and ledger postings.",
+          "resilience": "Each system writes its own truth: zero dual writes and no arguing over which record wins."
+        }
+      ]
+    },
+    "oss": {
+      "kicker": "OSS Core",
+      "badge": "TM Forum ODA",
+      "title": "Untangling incidents and field dispatch",
+      "desc": "When monitoring, ticketing, and dispatch speak different languages, everything turns into manual handoffs. We unified the flow and split what from who.",
+      "nodes": [
+        {
+          "id": "itsm",
+          "label": "BMC Helix",
+          "sub": "Ticketing · Core",
+          "owner": "Brings alarms and faults into one shared format across ops, cutting manual handoffs.",
+          "resilience": "Traditional + predictive AI automation: +25% ITSM automation and -15% delivery time."
+        },
+        {
+          "id": "wom",
+          "label": "WOM",
+          "sub": "What & How",
+          "owner": "Owns the work order lifecycle, technical dependencies, and SLAs.",
+          "resilience": "Lets business rules evolve without breaking or touching the dispatch engine."
+        },
+        {
+          "id": "wfm",
+          "label": "WFM",
+          "sub": "Who & When",
+          "owner": "Handles crew capacity, routing, and field execution on its own roadmap.",
+          "resilience": "Aligned to TM Forum ODA and ~20% FTE reduction in repetitive assurance work."
+        }
+      ]
+    },
+    "dom": {
+      "badge": "Daily driver · Local-first PWA",
+      "desc": "Personal finance app with zero paywalls and zero custody: data stays on your device (optional BYO Supabase sync and Telegram bot). Log expenses in one line and see your real monthly projection before spending."
+    },
+    "c3admin": {
+      "badge": "In production · First client live",
+      "desc": "Multi-tenant SaaS platform for organizations and communities, with strict role-based access, event auditing, and mobile support across PWA and Android.",
+      "live": "Live"
+    }
+  },
+  "experience": {
+    "kicker": "02 / Experience",
+    "title": "Background",
+    "credentialsPrefix": "Education & certifications (UNLZ +",
+    "degreeLabel": "Degree",
+    "certificationsLabel": "Certifications"
+  },
+  "contact": {
+    "kicker": "03 / Contact",
+    "title": "Contact",
+    "subtitle": "Available for remote architecture and product roles, as well as B2B freelance engagements.",
+    "emailLabel": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "timezoneLabel": "Timezone",
+    "timezoneValue": "UTC-3 · Full US & Americas business-hours overlap",
+    "focusAreasHeader": "Roles & Focus Areas",
+    "focusAreas": [
+      {
+        "title": "Solutions & Integration Architecture",
+        "desc": "Solution architecture, System of Record boundaries, and complex integrations for startups, scaleups, and enterprise teams."
+      },
+      {
+        "title": "Technical Product Management / Ownership",
+        "desc": "Data-driven discovery, technical roadmaps, and operations platforms where business judgment, UX, and engineering meet."
+      },
+      {
+        "title": "B2B Solutions Design & Delivery (Freelance)",
+        "desc": "Internal systems, workflow design, and standard or custom integrations for companies, from design through production."
+      }
+    ]
+  },
+  "footer": {
+    "role": "Solutions & Product Architect"
+  },
+  "scrollTop": {
+    "ariaLabel": "Return to top",
+    "label": "Top"
+  },
+  "specs": {
+    "dialogLabel": "Site technical specifications",
+    "close": "Close",
+    "languageLabel": "Language",
+    "activeThemeLabel": "Active Theme",
+    "versionLabel": "Version",
+    "localTimeLabel": "Local Time",
+    "sourceLabel": "Source on GitHub"
+  },
+  "palette": {
+    "triggerAria": "Open command palette (Cmd+K)",
+    "triggerTitle": "Command palette (Cmd+K)",
+    "search": "Search",
+    "dialogLabel": "Command palette",
+    "placeholder": "Type a command or jump to a section...",
+    "close": "Close",
+    "noResults": "No matching commands.",
+    "groups": {
+      "navigation": "Navigation",
+      "actions": "Preferences & Actions",
+      "links": "Quick Links"
+    },
+    "footerNav": "navigate · ↵ run",
+    "footerClose": "close",
+    "actions": {
+      "navWork": "Go to Selected Work",
+      "navWorkSub": "Architecture case studies & gripm",
+      "navGripm": "Go to gripm",
+      "navExperience": "Go to Trajectory",
+      "navExperienceSub": "Timeline & credentials",
+      "navContact": "Go to Contact",
+      "toLight": "Switch to Light theme",
+      "toDark": "Switch to Dark theme",
+      "switchLang": "Cambiar idioma a Español",
+      "switchLangBadge": "EN → ES",
+      "cvEn": "Download Resume - English (PDF)",
+      "cvEs": "Download Resume - Spanish (PDF)",
+      "openSpecs": "Open Site Specs",
+      "copyEmail": "Copy email address",
+      "copiedEmail": "Email copied to clipboard"
+    }
+  }
+}

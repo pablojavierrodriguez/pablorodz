@@ -3,11 +3,13 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
 import { profile } from '@/lib/content'
 import { ArrowRightIcon, CheckIcon, CopyIcon, DownloadIcon } from '@/components/icons'
 
 export function Hero() {
   const { lang } = useLanguage()
+  const dict = getDictionary(lang).hero
   const [copiedEmail, setCopiedEmail] = useState(false)
 
   const cvHref = profile.cv[lang]
@@ -33,7 +35,6 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-hairline bg-canvas">
-      {/* Subtle monochrome studio light + masked architectural hairline grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 bg-[linear-gradient(125deg,transparent_20%,var(--hero-glow)_48%,transparent_72%)]"
@@ -67,23 +68,17 @@ export function Hero() {
                 {profile.name}
               </p>
               <p className="font-mono text-[11px] text-ink-muted mt-0.5">
-                {lang === 'es'
-                  ? 'Arquitecto de Soluciones y Productos · Remoto (UTC-3)'
-                  : 'Solutions & Product Architect · Remote (UTC-3)'}
+                {dict.roleLine}
               </p>
             </div>
           </div>
 
           <h1 className="font-display text-3xl sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-ink-primary">
-            {lang === 'es'
-              ? 'Diseño arquitecturas de soluciones y productos digitales listos para operar.'
-              : 'I design solution architectures and production-ready digital products.'}
+            {dict.headline}
           </h1>
 
           <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-2xl">
-            {lang === 'es'
-              ? 'Convierto problemas operativos complejos en flujos claros, contratos de integración sólidos y software en producción - uniendo criterio de producto, UX y arquitectura escalable.'
-              : 'I turn messy operational problems into clear workflows, solid integration contracts, and working software - bridging product judgment, UX, and scalable architecture.'}
+            {dict.subcopy}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-2.5">
@@ -92,7 +87,7 @@ export function Hero() {
               onClick={scrollToWork}
               className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-inverse text-ink-inverse text-xs font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <span>{lang === 'es' ? 'Ver trabajo' : 'View work'}</span>
+              <span>{dict.viewWork}</span>
               <ArrowRightIcon size={13} />
             </a>
 
@@ -102,7 +97,7 @@ export function Hero() {
               className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors"
             >
               <DownloadIcon size={13} />
-              <span>{lang === 'es' ? 'Descargar CV (PDF)' : 'Resume (PDF)'}</span>
+              <span>{dict.downloadCv}</span>
             </a>
 
             <button
@@ -113,7 +108,7 @@ export function Hero() {
               {copiedEmail ? (
                 <>
                   <CheckIcon size={13} className="text-positive" />
-                  <span className="text-positive">{lang === 'es' ? 'Email copiado' : 'Email copied'}</span>
+                  <span className="text-positive">{dict.emailCopied}</span>
                 </>
               ) : (
                 <>
