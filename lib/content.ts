@@ -283,13 +283,13 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: 'business-analyst-po',
-    title: { es: 'Business Analyst & Product Owner', en: 'Business Analyst & Product Owner' },
+    title: { es: 'Business Analyst & Product Owner · OSS', en: 'Business Analyst & Product Owner · OSS' },
     company: 'Telecom Argentina',
     companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Feb 2022 - Feb 2023', en: 'Feb 2022 - Feb 2023' },
     summary: {
-      es: 'Discovery basado en datos y priorización del backlog técnico y funcional entre negocio, ingeniería y operaciones.',
-      en: 'Data-driven discovery and technical/functional backlog prioritization across business, engineering, and operations.',
+      es: 'Discovery basado en datos y priorización del backlog técnico y funcional del ecosistema OSS entre negocio, ingeniería y operaciones.',
+      en: 'Data-driven discovery and technical/functional backlog prioritization for the OSS ecosystem across business, engineering, and operations.',
     },
     outcomes: [
       { es: '+25% KPIs de UX', en: '+25% UX KPIs' },
@@ -298,13 +298,13 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: 'process-analyst',
-    title: { es: 'Analista Sr. de Mejora Continua', en: 'Sr. Continuous Improvement Analyst' },
+    title: { es: 'Analista Sr. de Mejora Continua (CTO)', en: 'Sr. Continuous Improvement Analyst (CTO)' },
     company: 'Telecom Argentina',
     companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Jun 2019 - Ene 2022', en: 'Jun 2019 - Jan 2022' },
     summary: {
-      es: 'Convergencia post-fusión Telecom + Cablevisión: un único sistema de tickets para la operación combinada.',
-      en: 'Post-merger Telecom + Cablevisión convergence: a single ticketing system for the combined operation.',
+      es: 'Convergencia post-fusión Telecom + Cablevisión en el ámbito CTO: un único sistema de tickets para la operación combinada.',
+      en: 'Post-merger Telecom + Cablevisión convergence under CTO: a single ticketing system for the combined operation.',
     },
     outcomes: [
       {
@@ -314,18 +314,28 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    id: 'cablevision',
-    title: { es: 'Mejora continua, scripting y atención técnica', en: 'Continuous improvement, scripting & technical support' },
+    id: 'cto-processes',
+    title: { es: 'Analista de Mejora Continua y Procesos (CTO)', en: 'Continuous Improvement & Process Analyst (CTO)' },
     company: 'Cablevisión - Fibertel / Telecom Argentina',
-    period: { es: '2008 - 2019', en: '2008 - 2019' },
+    period: { es: 'Oct 2016 - Jun 2019', en: 'Oct 2016 - Jun 2019' },
     summary: {
-      es: 'Tres roles en once años: procesos y mejora continua, scripting y atención técnica B2C.',
-      en: 'Three roles across eleven years: process improvement, scripting, and B2C technical support.',
+      es: 'Definición, documentación y optimización de procesos clave en el ámbito CTO, conectando áreas técnicas con operaciones comerciales B2C y B2B.',
+      en: 'Defined, documented, and optimized key CTO processes bridging technical teams with B2C and B2B commercial operations.',
+    },
+  },
+  {
+    id: 'cablevision',
+    title: { es: 'Atención al cliente, calidad, procesos y scripting B2C', en: 'B2C Customer Service, Quality, Processes & Scripting' },
+    company: 'Cablevisión - Fibertel',
+    period: { es: 'Mar 2008 - Sep 2016', en: 'Mar 2008 - Sep 2016' },
+    summary: {
+      es: 'Recorrido por atención al cliente, calidad y procesos B2C de soporte técnico (2008 - 2013), seguido por rediseño integral de procedimientos y scripting técnico (2013 - 2016).',
+      en: 'Progressed across B2C customer service, quality, and technical support processes (2008 - 2013), followed by full redesign of B2C technical support procedures and scripting (2013 - 2016).',
     },
     outcomes: [
       {
-        es: 'Rediseño de atención técnica: mejora de FCR y AHT',
-        en: 'Technical support redesign: better FCR and AHT',
+        es: 'Rediseño de soporte técnico B2C: mejora de FCR y AHT',
+        en: 'B2C technical support redesign: improved FCR and AHT',
       },
     ],
   },
