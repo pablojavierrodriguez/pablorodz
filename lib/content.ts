@@ -268,7 +268,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'technical-product-owner',
     title: { es: 'Technical Product Owner · OSS Core', en: 'Technical Product Owner · OSS Core' },
-    company: 'Personal (ex Telecom Argentina)',
+    company: 'Telecom Argentina',
     companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Mar 2023 - Jun 2026', en: 'Mar 2023 - Jun 2026' },
     summary: {
@@ -284,7 +284,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'business-analyst-po',
     title: { es: 'Business Analyst & Product Owner', en: 'Business Analyst & Product Owner' },
-    company: 'Personal (ex Telecom Argentina)',
+    company: 'Telecom Argentina',
     companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Feb 2022 - Feb 2023', en: 'Feb 2022 - Feb 2023' },
     summary: {
@@ -299,7 +299,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'process-analyst',
     title: { es: 'Analista Sr. de Mejora Continua', en: 'Sr. Continuous Improvement Analyst' },
-    company: 'Personal (ex Telecom Argentina)',
+    company: 'Telecom Argentina',
     companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Jun 2019 - Ene 2022', en: 'Jun 2019 - Jan 2022' },
     summary: {
@@ -316,7 +316,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'cablevision',
     title: { es: 'Mejora continua, scripting y atención técnica', en: 'Continuous improvement, scripting & technical support' },
-    company: 'Cablevisión · Fibertel',
+    company: 'Cablevisión - Fibertel / Telecom Argentina',
     period: { es: '2008 - 2019', en: '2008 - 2019' },
     summary: {
       es: 'Tres roles en once años: procesos y mejora continua, scripting y atención técnica B2C.',
