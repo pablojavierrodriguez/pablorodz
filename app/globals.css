@@ -114,6 +114,31 @@
     cursor: default;
   }
 
+  .portrait-dark {
+    opacity: 1;
+  }
+  .group:hover .portrait-dark {
+    opacity: 0;
+  }
+  .portrait-light {
+    opacity: 0;
+  }
+  .group:hover .portrait-light {
+    opacity: 1;
+  }
+  :root[data-theme='light'] .portrait-dark {
+    opacity: 0;
+  }
+  :root[data-theme='light'] .group:hover .portrait-dark {
+    opacity: 1;
+  }
+  :root[data-theme='light'] .portrait-light {
+    opacity: 1;
+  }
+  :root[data-theme='light'] .group:hover .portrait-light {
+    opacity: 0;
+  }
+
   :focus-visible {
     outline: 2px solid var(--ring-focus);
     outline-offset: 2px;

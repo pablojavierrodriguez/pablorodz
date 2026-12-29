@@ -98,7 +98,7 @@ export function Hero() {
                 alt={profile.name}
                 width={48}
                 height={48}
-                className="w-full h-full object-cover scale-[1.05] translate-y-[4%]"
+                className="portrait-dark w-full h-full object-cover scale-[1.05] translate-y-[4%] transition-opacity duration-300 ease-out"
                 priority
               />
               <Image
@@ -107,7 +107,8 @@ export function Hero() {
                 aria-hidden="true"
                 width={48}
                 height={48}
-                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+                className="portrait-light absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out"
+                priority
               />
             </div>
             <div className="min-w-0">
