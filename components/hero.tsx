@@ -68,7 +68,7 @@ export function Hero() {
               </p>
               <p className="font-mono text-[11px] text-ink-muted mt-0.5">
                 {lang === 'es'
-                  ? 'Arquitecto de Soluciones y Producto · Remoto (UTC-3)'
+                  ? 'Arquitecto de Soluciones y Productos · Remoto (UTC-3)'
                   : 'Solutions & Product Architect · Remote (UTC-3)'}
               </p>
             </div>

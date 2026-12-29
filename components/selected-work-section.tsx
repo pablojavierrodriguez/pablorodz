@@ -34,8 +34,8 @@ const EAM_NODES: SchematicNode[] = [
     label: { es: 'Capa Async', en: 'Async Layer' },
     sub: { es: 'Idempotente', en: 'Idempotent' },
     owner: {
-      es: 'Contratos claros entre ambos mundos (ADD-001 / ADR-001) para migrar sin cortar la operación.',
-      en: 'Clear contracts between both worlds (ADD-001 / ADR-001) so migration never stops ops.',
+      es: 'Contratos claros entre ambos mundos para migrar sin cortar la operación.',
+      en: 'Clear contracts between both worlds so migration never stops ops.',
     },
     resilience: {
       es: 'Absorbe picos de carga con reintentos controlados y rastro auditable de cada traspaso.',
@@ -233,8 +233,8 @@ export function SelectedWorkSection() {
                     v{gripmTab === 'playbook' ? playbookVersion : gripmVersion}
                   </span>
                   <span className="text-ink-muted">·</span>
-                  <span className="text-positive tabular-nums">
-                    {lang === 'es' ? '+3.000 descargas npm' : '3,000+ npm downloads'}
+                  <span className="text-ink-muted">
+                    {gripmTab === 'playbook' ? '0 deps · MIT' : 'MIT'}
                   </span>
                 </div>
 
@@ -443,22 +443,22 @@ export function SelectedWorkSection() {
 
           {/* RIGHT (5 cols): Two Interactive Enterprise Cases */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            {/* Case 1: EAM <-> ERP */}
+            {/* Case 1: System of Record & Integration Design */}
             <article className="flex-1 rounded-xl border border-hairline-strong bg-surface-1 p-5 flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between font-mono text-[11px] mb-2 text-ink-muted">
-                  <span>{lang === 'es' ? 'Arquitectura · Fronteras' : 'Architecture · Boundaries'}</span>
-                  <span>ADD-001 · ADR-001</span>
+                  <span>{lang === 'es' ? 'Integración y SoR' : 'Integration & SoR'}</span>
+                  <span>{lang === 'es' ? 'Caso aplicado' : 'Applied case'}</span>
                 </div>
                 <h3 className="font-display text-base sm:text-lg font-semibold text-ink-primary tracking-tight">
                   {lang === 'es'
-                    ? 'Separar mantenimiento en campo de finanzas'
-                    : 'Keeping field ops unblocked from finance'}
+                    ? 'Diseño de Integraciones y Sistemas de Registro'
+                    : 'System of Record & Integration Design'}
                 </h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                   {lang === 'es'
-                    ? 'Cuando activos (IBM MAS) y finanzas (SAP) se pisan, cualquier cierre contable frena el día a día. Definimos qué es dueño cada uno para operar sin bloqueos.'
-                    : 'When physical assets (IBM MAS) and finance (SAP) step on each other, an accounting freeze stalls daily ops. We split ownership cleanly.'}
+                    ? 'Fronteras claras entre plataformas para operar sin escrituras duales ni bloqueos. Caso aplicado: desacoplar activos y mantenimiento (IBM MAS) de finanzas (SAP S/4HANA).'
+                    : 'Clear platform boundaries to operate without dual writes or blocking dependencies. Applied case: decoupling field maintenance (IBM MAS) from finance (SAP S/4HANA).'}
                 </p>
               </div>
 

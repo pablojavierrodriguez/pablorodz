@@ -68,6 +68,17 @@ export function ChronicleSection() {
                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-2xl">
                       {entry.summary[lang]}
                     </p>
+                    {entry.companyUrl && (
+                      <a
+                        href={entry.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted hover:text-ink-primary transition-colors"
+                      >
+                        <span>{entry.company}</span>
+                        <ArrowUpRightIcon size={11} />
+                      </a>
+                    )}
                     {entry.outcomes && entry.outcomes.length > 0 && (
                       <div className="flex flex-wrap gap-2">
                         {entry.outcomes.map((outcome) => (

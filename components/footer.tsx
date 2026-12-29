@@ -14,7 +14,7 @@ export function Footer() {
           <p className="text-ink-secondary font-medium">{profile.name}</p>
           <p className="mt-0.5">
             {lang === 'es'
-              ? 'Arquitecto de Soluciones y Producto'
+              ? 'Arquitecto de Soluciones y Productos'
               : 'Solutions & Product Architect'}
           </p>
         </div>

@@ -22,8 +22,8 @@ export const profile = {
   name: 'Pablo Javier Rodríguez',
   handle: 'pablorodz',
   role: {
-    es: 'Arquitecto de Soluciones y Creador de Productos Digitales',
-    en: 'Solutions Architect & Digital Products Builder',
+    es: 'Arquitecto de Soluciones y Productos',
+    en: 'Solutions & Product Architect',
   },
   location: {
     country: 'Argentina',
@@ -239,6 +239,7 @@ export interface ExperienceEntry {
   id: string
   title: { es: string; en: string }
   company: string
+  companyUrl?: string
   period: { es: string; en: string }
   isCurrent?: boolean
   summary: { es: string; en: string }
@@ -249,7 +250,8 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'solutions-architect',
     title: { es: 'Arquitecto de Soluciones', en: 'Solutions Architect' },
-    company: 'Personal',
+    company: 'Personal (ex Telecom Argentina)',
+    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Jun 2026 - Presente', en: 'Jun 2026 - Present' },
     isCurrent: true,
     summary: {
@@ -266,7 +268,8 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'technical-product-owner',
     title: { es: 'Technical Product Owner · OSS Core', en: 'Technical Product Owner · OSS Core' },
-    company: 'Personal',
+    company: 'Personal (ex Telecom Argentina)',
+    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Mar 2023 - Jun 2026', en: 'Mar 2023 - Jun 2026' },
     summary: {
       es: 'Ownership end-to-end de la ticketera OSS core (BMC Helix ITSM + NetOps), incluida la migración de la app core en 2025 sin interrumpir la operación.',
@@ -280,22 +283,24 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: 'business-analyst-po',
-    title: { es: 'Sr. Business Analyst & Product Owner', en: 'Sr. Business Analyst & Product Owner' },
-    company: 'Personal',
+    title: { es: 'Business Analyst & Product Owner', en: 'Business Analyst & Product Owner' },
+    company: 'Personal (ex Telecom Argentina)',
+    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Feb 2022 - Feb 2023', en: 'Feb 2022 - Feb 2023' },
     summary: {
       es: 'Discovery basado en datos y priorización del backlog técnico y funcional entre negocio, ingeniería y operaciones.',
       en: 'Data-driven discovery and technical/functional backlog prioritization across business, engineering, and operations.',
     },
     outcomes: [
-      { es: '+25% KPI de usabilidad', en: '+25% usability KPI' },
-      { es: '+30% eficiencia de sprints', en: '+30% sprint efficiency' },
+      { es: '+25% KPIs de UX', en: '+25% UX KPIs' },
+      { es: '~30% eficiencia de sprints', en: '~30% sprint efficiency' },
     ],
   },
   {
     id: 'process-analyst',
-    title: { es: 'Analista Sr. de Procesos y Mejora Continua', en: 'Sr. Continuous Improvement & Process Analyst' },
-    company: 'Personal',
+    title: { es: 'Analista Sr. de Mejora Continua', en: 'Sr. Continuous Improvement Analyst' },
+    company: 'Personal (ex Telecom Argentina)',
+    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Jun 2019 - Ene 2022', en: 'Jun 2019 - Jan 2022' },
     summary: {
       es: 'Convergencia post-fusión Telecom + Cablevisión: un único sistema de tickets para la operación combinada.',
@@ -307,16 +312,6 @@ export const experience: ExperienceEntry[] = [
         en: '3,500+ users migrated with zero disruption',
       },
     ],
-  },
-  {
-    id: 'mediavint',
-    title: { es: 'Co-fundador', en: 'Co-founder' },
-    company: 'Mediavint',
-    period: { es: 'Abr 2020 - Abr 2021', en: 'Apr 2020 - Apr 2021' },
-    summary: {
-      es: 'En paralelo: consultoría en comunicación y estrategia digital para emprendedores en etapa temprana.',
-      en: 'In parallel: digital strategy and communication consulting for early-stage founders.',
-    },
   },
   {
     id: 'cablevision',

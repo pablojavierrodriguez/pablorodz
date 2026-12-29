@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { MenuIcon, CloseIcon, DownloadIcon } from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -98,17 +97,9 @@ export function Navigation() {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
           }}
-          className="inline-flex items-center gap-2.5 font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
+          className="inline-flex items-center font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
           aria-label={lang === 'es' ? 'Inicio' : 'Home'}
         >
-          <Image
-            src={profile.avatar}
-            alt={profile.name}
-            width={22}
-            height={22}
-            className="w-[22px] h-[22px] rounded-full object-cover border border-hairline-strong"
-            priority
-          />
           <span>/{profile.handle}</span>
         </Link>
 

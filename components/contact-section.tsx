@@ -52,12 +52,12 @@ export function ContactSection() {
     {
       title:
         lang === 'es'
-          ? 'Diseño de Soluciones B2B Productivizables (Freelance)'
-          : 'Production-Ready B2B Solutions (Freelance)',
+          ? 'Diseño de Soluciones B2B (Freelance)'
+          : 'B2B Solutions Design & Delivery (Freelance)',
       desc:
         lang === 'es'
-          ? 'Diseño y construcción de herramientas internas, workflows y software a medida para empresas medianas y pequeñas.'
-          : 'End-to-end design and delivery of internal tools, workflows, and custom software for SMBs and mid-market companies.',
+          ? 'Sistemas internos, diseño de workflows e integraciones estándar o a medida para empresas, desde el diseño hasta producción.'
+          : 'Internal systems, workflow design, and standard or custom integrations for companies, from design through production.',
     },
   ]
 

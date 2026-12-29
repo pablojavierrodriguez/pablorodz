@@ -24,12 +24,12 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const siteUrl = getSiteUrl()
 const metaDescription =
-  'Solutions Architect & Product Builder. API-first workflows, System of Record boundaries, event-driven enterprise integrations, and open-source developer tooling (gripm).'
+  'Solutions & Product Architect. Solution architectures, System of Record boundaries, event-driven workflows, and production-ready B2B & open-source software (gripm).'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} · Solutions Architect & Product Builder`,
+    default: `${profile.name} · Solutions & Product Architect`,
     template: `%s | ${profile.name}`,
   },
   description: metaDescription,
@@ -63,13 +63,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     alternateLocale: ['es_AR'],
     url: siteUrl,
-    siteName: `${profile.name} · Solutions Architect & Product Builder`,
-    title: `${profile.name} · Solutions Architect & Product Builder`,
+    siteName: `${profile.name} · Solutions & Product Architect`,
+    title: `${profile.name} · Solutions & Product Architect`,
     description: metaDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${profile.name} · Solutions Architect & Product Builder`,
+    title: `${profile.name} · Solutions & Product Architect`,
     description: metaDescription,
     creator: '@pablitorodz',
     site: '@pablitorodz',
@@ -94,7 +94,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
       url: siteUrl,
-      name: `${profile.name} · Solutions Architect & Product Builder`,
+      name: `${profile.name} · Solutions & Product Architect`,
       description: metaDescription,
       publisher: {
         '@id': `${siteUrl}/#person`,
@@ -106,7 +106,7 @@ const jsonLd = {
       '@id': `${siteUrl}/#person`,
       name: profile.name,
       alternateName: ['Pablo Rodríguez', profile.handle],
-      jobTitle: 'Solutions Architect & Product Builder',
+      jobTitle: 'Solutions & Product Architect',
       description: metaDescription,
       url: siteUrl,
       image: `${siteUrl}${profile.avatar}`,
@@ -119,8 +119,8 @@ const jsonLd = {
       ],
       worksFor: {
         '@type': 'Organization',
-        name: 'Personal (Telecom Argentina)',
-        url: 'https://institucional.telecom.com.ar',
+        name: 'Personal (ex Telecom Argentina)',
+        url: 'https://www.linkedin.com/company/personalargentina/',
       },
       alumniOf: [
         {
