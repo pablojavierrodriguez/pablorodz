@@ -110,6 +110,16 @@ export function ArrowUpIcon({ size = 16, className, ...props }: IconProps) {
   )
 }
 
+export function DownloadIcon({ size = 16, className, ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" className={className} {...baseProps} {...props}>
+      <path d="M8 2.5V10.5" />
+      <path d="M4.5 7.5L8 11L11.5 7.5" />
+      <path d="M2.5 13.5H13.5" />
+    </svg>
+  )
+}
+
 export function BriefcaseIcon({ size = 16, className, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" className={className} {...baseProps} {...props}>

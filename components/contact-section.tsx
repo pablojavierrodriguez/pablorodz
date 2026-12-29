@@ -6,8 +6,8 @@ import { profile } from '@/lib/content'
 import {
   ArrowUpRightIcon,
   CheckIcon,
-  ClockIcon,
   CopyIcon,
+  DownloadIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
@@ -21,151 +21,99 @@ export function ContactSection() {
     try {
       await navigator.clipboard.writeText(profile.email)
       setCopiedEmail(true)
-      setTimeout(() => setCopiedEmail(false), 2500)
+      setTimeout(() => setCopiedEmail(false), 2000)
     } catch {
-      // Fallback: mailto link is right next to it
+      window.location.href = `mailto:${profile.email}`
     }
   }
 
-  const focusAreas = [
-    {
-      title: 'Solutions & Integration Architecture',
-      desc:
-        lang === 'es'
-          ? 'Flujos API-first, límites de Sistema de Registro e integraciones complejas entre plataformas B2B.'
-          : 'API-first workflows, System of Record boundaries, and complex cross-platform B2B integrations.',
-    },
-    {
-      title: 'Solutions / Forward Deployed Engineering',
-      desc:
-        lang === 'es'
-          ? 'Implementaciones técnicas enterprise, automatización de flujos y arquitectura orientada a eventos.'
-          : 'Enterprise technical delivery, workflow automation, and event-driven integration architecture.',
-    },
-    {
-      title: 'Technical Product Management',
-      desc:
-        lang === 'es'
-          ? 'Plataformas de operaciones, herramientas internas y productos B2B donde el criterio técnico y de negocio van juntos.'
-          : 'Operations platforms, internal tooling, and B2B software where product judgment and architecture meet.',
-    },
-  ]
-
   return (
     <section id="contact" className="py-16 sm:py-20 scroll-mt-16 bg-canvas">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="mb-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
-            {lang === 'es' ? '04 / Contacto' : '04 / Contact'}
-          </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
-            {lang === 'es' ? 'Conversemos' : "Let's talk"}
-          </h2>
-          <p className="text-sm text-ink-secondary mt-2 max-w-xl leading-relaxed">
-            {lang === 'es'
-              ? 'Abierto a oportunidades remotas internacionales en arquitectura de soluciones, integraciones y producto técnico.'
-              : 'Open to international remote roles in solutions architecture, enterprise integrations, and technical product.'}
-          </p>
-        </div>
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="rounded-xl border border-hairline-strong bg-surface-1 p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="max-w-xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
+              {lang === 'es' ? '03 / Contacto' : '03 / Contact'}
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
+              {lang === 'es' ? 'Hablemos' : "Let's talk"}
+            </h2>
+            <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+              {lang === 'es'
+                ? 'Abierto a roles remotos internacionales en arquitectura de soluciones, producto técnico e integraciones B2B. UTC-3 con solapamiento horario completo con EE. UU. y Américas.'
+                : 'Open to international remote roles in solutions architecture, technical product leadership, and B2B integrations. UTC-3 with full US and Americas overlap.'}
+            </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left: Direct Channels */}
-          <div className="lg:col-span-5 rounded-lg border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden flex flex-col">
-            <div className="flex-1 flex flex-col justify-center px-5 py-4">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
-                Email
-              </p>
-              <div className="flex items-center justify-between gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-ink-primary hover:text-accent transition-colors break-all"
-                >
-                  <MailIcon size={14} className="text-ink-muted shrink-0" />
-                  <span>{profile.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer shrink-0"
-                >
-                  {copiedEmail ? <CheckIcon size={12} className="text-positive" /> : <CopyIcon size={12} />}
-                  <span>{copiedEmail ? (lang === 'es' ? 'Copiado' : 'Copied') : (lang === 'es' ? 'Copiar' : 'Copy')}</span>
-                </button>
-              </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-md bg-inverse text-ink-inverse font-mono text-xs font-medium hover:opacity-90 transition-opacity"
+              >
+                <MailIcon size={13} />
+                <span>{profile.email}</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-hairline-strong bg-canvas font-mono text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <>
+                    <CheckIcon size={12} className="text-positive" />
+                    <span className="text-positive">{lang === 'es' ? 'Copiado' : 'Copied'}</span>
+                  </>
+                ) : (
+                  <>
+                    <CopyIcon size={12} />
+                    <span>{lang === 'es' ? 'Copiar' : 'Copy'}</span>
+                  </>
+                )}
+              </button>
             </div>
-
-            <div className="flex-1 flex flex-col justify-center px-5 py-4">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
-                {lang === 'es' ? 'Zona horaria' : 'Timezone'}
-              </p>
-              <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary">
-                <ClockIcon size={14} className="text-ink-muted shrink-0" />
-                <span>
-                  {lang === 'es'
-                    ? 'UTC-3 · Solapamiento horario completo con EE. UU. y Américas'
-                    : 'UTC-3 · Full US & Americas business-hours overlap'}
-                </span>
-              </p>
-            </div>
-
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-between gap-3 px-5 py-4 hover:bg-surface-2/60 transition-colors group"
-            >
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
-                  LinkedIn
-                </p>
-                <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary group-hover:text-accent transition-colors max-w-full">
-                  <LinkedInIcon size={14} className="text-ink-muted group-hover:text-accent transition-colors shrink-0" />
-                  <span className="truncate">linkedin.com/in/pablojavierrodriguez</span>
-                </p>
-              </div>
-              <ArrowUpRightIcon
-                size={14}
-                className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
-              />
-            </a>
-
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-between gap-3 px-5 py-4 hover:bg-surface-2/60 transition-colors group"
-            >
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
-                  GitHub
-                </p>
-                <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary group-hover:text-accent transition-colors max-w-full">
-                  <GitHubIcon size={14} className="text-ink-muted group-hover:text-accent transition-colors shrink-0" />
-                  <span className="truncate">github.com/pablojavierrodriguez</span>
-                </p>
-              </div>
-              <ArrowUpRightIcon
-                size={14}
-                className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
-              />
-            </a>
           </div>
 
-          {/* Right: Where I fit best */}
-          <div className="lg:col-span-7 rounded-lg border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden flex flex-col">
-            <div className="px-5 py-3 bg-canvas/60">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                {lang === 'es' ? 'Roles y temas de interés' : 'Roles & Focus Areas'}
-              </p>
+          <div className="flex flex-col gap-3 md:items-end shrink-0 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={profile.cv.en}
+                download
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-canvas text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+              >
+                <DownloadIcon size={12} />
+                <span>CV (EN · PDF)</span>
+              </a>
+              <a
+                href={profile.cv.es}
+                download
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-canvas text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+              >
+                <DownloadIcon size={12} />
+                <span>CV (ES · PDF)</span>
+              </a>
             </div>
-            {focusAreas.map((item) => (
-              <div key={item.title} className="flex-1 flex flex-col justify-center p-5">
-                <h3 className="text-sm font-semibold text-ink-primary">{item.title}</h3>
-                <p className="mt-1 text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+
+            <div className="flex items-center gap-4 text-ink-secondary pt-1">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-ink-primary transition-colors"
+              >
+                <GitHubIcon size={13} />
+                <span>GitHub</span>
+                <ArrowUpRightIcon size={12} />
+              </a>
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-ink-primary transition-colors"
+              >
+                <LinkedInIcon size={13} />
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon size={12} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

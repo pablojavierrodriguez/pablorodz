@@ -142,19 +142,11 @@ export function CommandPalette() {
         perform: () => scrollTo('#gripm'),
       },
       {
-        id: 'nav-approach',
-        title: lang === 'es' ? 'Ir a Modelo Operativo' : 'Go to Operating Model',
-        subtitle: lang === 'es' ? 'Cómo trabajo y principios' : 'How I work & operating principles',
-        group: 'navigation',
-        keywords: ['approach', 'principles', 'operating', 'enfoque', 'principios'],
-        perform: () => scrollTo('#approach'),
-      },
-      {
         id: 'nav-experience',
-        title: lang === 'es' ? 'Ir a Experiencia' : 'Go to Experience',
-        subtitle: lang === 'es' ? 'Trayectoria y credenciales' : 'Timeline & credentials',
+        title: lang === 'es' ? 'Ir a Recorrido' : 'Go to Trajectory',
+        subtitle: lang === 'es' ? 'Experiencia y credenciales' : 'Timeline & credentials',
         group: 'navigation',
-        keywords: ['experience', 'cv', 'resume', 'timeline', 'experiencia'],
+        keywords: ['experience', 'trajectory', 'cv', 'resume', 'timeline', 'experiencia', 'recorrido'],
         perform: () => scrollTo('#experience'),
       },
       {
@@ -191,6 +183,36 @@ export function CommandPalette() {
         keywords: ['language', 'english', 'spanish', 'idioma', 'es', 'en'],
         perform: () => {
           setLang(lang === 'es' ? 'en' : 'es')
+          closePalette()
+        },
+      },
+      {
+        id: 'act-cv-en',
+        title: lang === 'es' ? 'Descargar CV en Inglés (PDF)' : 'Download Resume - English (PDF)',
+        subtitle: 'Harvard 1-page format',
+        group: 'actions',
+        badge: 'PDF · EN',
+        keywords: ['cv', 'resume', 'pdf', 'download', 'english', 'descargar'],
+        perform: () => {
+          const a = document.createElement('a')
+          a.href = profile.cv.en
+          a.download = 'Pablo-Javier-Rodriguez-CV-EN.pdf'
+          a.click()
+          closePalette()
+        },
+      },
+      {
+        id: 'act-cv-es',
+        title: lang === 'es' ? 'Descargar CV en Español (PDF)' : 'Download Resume - Spanish (PDF)',
+        subtitle: 'Formato Harvard 1 página',
+        group: 'actions',
+        badge: 'PDF · ES',
+        keywords: ['cv', 'resume', 'pdf', 'download', 'spanish', 'espanol', 'descargar'],
+        perform: () => {
+          const a = document.createElement('a')
+          a.href = profile.cv.es
+          a.download = 'Pablo-Javier-Rodriguez-CV-ES.pdf'
+          a.click()
           closePalette()
         },
       },

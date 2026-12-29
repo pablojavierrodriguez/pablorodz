@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { MenuIcon, CloseIcon } from '@/components/icons'
+import Image from 'next/image'
+import { MenuIcon, CloseIcon, DownloadIcon } from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -15,17 +16,19 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
+  const cvHref = profile.cv[lang]
+
   const links = [
     { href: '#work', id: 'work', label: lang === 'es' ? 'Trabajo' : 'Work' },
-    { href: '#approach', id: 'approach', label: lang === 'es' ? 'Enfoque' : 'Approach' },
-    { href: '#experience', id: 'experience', label: lang === 'es' ? 'Experiencia' : 'Experience' },
+    { href: '#experience', id: 'experience', label: lang === 'es' ? 'Recorrido' : 'Trajectory' },
+    { href: '#contact', id: 'contact', label: lang === 'es' ? 'Contacto' : 'Contact' },
   ]
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15)
-      const sectionIds = ['work', 'approach', 'experience', 'contact']
-      const scrollPosition = window.scrollY + 120
+      const sectionIds = ['work', 'experience', 'contact']
+      const scrollPosition = window.scrollY + 140
 
       for (const id of sectionIds) {
         const el = document.getElementById(id)
@@ -67,7 +70,7 @@ export function Navigation() {
         scrolled ? 'border-hairline-strong' : 'border-hairline'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
         <Link
           href="/"
           onClick={(e) => {
@@ -78,10 +81,18 @@ export function Navigation() {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
           }}
-          className="font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2.5 font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
           aria-label="Home"
         >
-          /{profile.handle}
+          <Image
+            src={profile.avatar}
+            alt={profile.name}
+            width={22}
+            height={22}
+            className="w-[22px] h-[22px] rounded-full object-cover grayscale border border-hairline-strong"
+            priority
+          />
+          <span>/{profile.handle}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
@@ -92,10 +103,10 @@ export function Navigation() {
                 key={l.href}
                 href={l.href}
                 onClick={(e) => handleLinkClick(e, l.href, l.id)}
-                className={`px-3.5 py-1.5 text-xs font-mono rounded-md border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors cursor-pointer ${
                   isActive
-                    ? 'text-ink-primary bg-surface-1 border-hairline-strong font-medium'
-                    : 'text-ink-secondary border-transparent hover:text-ink-primary hover:bg-surface-1'
+                    ? 'text-ink-primary bg-surface-1 font-medium'
+                    : 'text-ink-secondary hover:text-ink-primary hover:bg-surface-1/60'
                 }`}
               >
                 {l.label}
@@ -104,27 +115,28 @@ export function Navigation() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <CommandPaletteTrigger />
+          <a
+            href={cvHref}
+            download
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-hairline bg-surface-1 font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+            title={lang === 'es' ? 'Descargar CV (PDF - 1 página)' : 'Download Resume (1-page PDF)'}
+          >
+            <DownloadIcon size={12} />
+            <span>CV</span>
+          </a>
           <ThemeToggle />
           <LanguageSwitcher />
-
-          <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
-            className="hidden sm:inline-flex items-center justify-center h-8 px-3.5 rounded-md text-xs font-mono font-medium bg-inverse text-ink-inverse hover:opacity-90 transition-opacity cursor-pointer"
-          >
-            {lang === 'es' ? 'Contacto' : 'Contact'}
-          </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
+            {mobileMenuOpen ? <CloseIcon size={15} /> : <MenuIcon size={15} />}
           </button>
         </div>
       </div>
@@ -142,11 +154,12 @@ export function Navigation() {
             </a>
           ))}
           <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, '#contact', 'contact')}
-            className="px-3 py-2.5 rounded-md font-mono text-xs text-accent hover:bg-surface-1 transition-colors"
+            href={cvHref}
+            download
+            className="px-3 py-2.5 rounded-md font-mono text-xs text-accent hover:bg-surface-1 transition-colors inline-flex items-center gap-2"
           >
-            {lang === 'es' ? 'Contacto' : 'Contact'}
+            <DownloadIcon size={13} />
+            <span>{lang === 'es' ? 'Descargar CV (PDF)' : 'Download Resume (PDF)'}</span>
           </a>
         </div>
       )}

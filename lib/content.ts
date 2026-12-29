@@ -32,6 +32,10 @@ export const profile = {
   },
   email: 'pabjrodriguez@gmail.com',
   avatar: '/images/pablo-portrait.jpg',
+  cv: {
+    en: '/cv/Pablo-Javier-Rodriguez-CV-EN.pdf',
+    es: '/cv/Pablo-Javier-Rodriguez-CV-ES.pdf',
+  },
   links: {
     github: 'https://github.com/pablojavierrodriguez',
     linkedin: 'https://linkedin.com/in/pablojavierrodriguez',
@@ -267,9 +271,9 @@ export const experience: ExperienceEntry[] = [
       en: 'End-to-end ownership of the core OSS ticketing platform (BMC Helix ITSM + NetOps), including the 2025 core app migration without operational disruption.',
     },
     outcomes: [
-      { es: '+30% automatización ITSM → MTTR −25%', en: '+30% ITSM automation → −25% MTTR' },
-      { es: '−20% FTE en assurance (2024)', en: '−20% assurance FTE (2024)' },
-      { es: '130k+ incidentes/mes sobre plataforma core', en: '130k+ monthly incidents on core platform' },
+      { es: '+25% automatización ITSM · -15% delivery time (2026)', en: '+25% ITSM automation · -15% delivery time (2026)' },
+      { es: '~20% reducción FTE en assurance (2024)', en: '~20% assurance FTE reduction (2024)' },
+      { es: 'Reemplazo app OSS core 2025 sin interrupción operativa', en: '2025 core OSS app replacement with zero disruption' },
     ],
   },
   {
