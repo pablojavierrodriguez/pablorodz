@@ -125,7 +125,7 @@ export function Hero() {
             {dict.headline}
           </h1>
 
-          <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-2xl">
+          <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-3xl">
             {dict.subcopy}
           </p>
 
