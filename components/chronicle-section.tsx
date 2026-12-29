@@ -16,18 +16,11 @@ export function ChronicleSection() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
-              {lang === 'es' ? '02 / Recorrido' : '02 / Trajectory'}
+              {lang === 'es' ? '02 / Experiencia' : '02 / Experience'}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
-              {lang === 'es'
-                ? '18 años adentro de la operación, no mirando desde afuera'
-                : '18 years inside operations, not watching from the sidelines'}
+              {lang === 'es' ? 'Trayectoria' : 'Background'}
             </h2>
-            <p className="mt-2 text-sm text-ink-secondary max-w-2xl leading-relaxed">
-              {lang === 'es'
-                ? 'Empecé atendiendo soporte técnico en 2008. Pasar por procesos, análisis y Product Ownership antes de llegar a Arquitectura es lo que me mantiene cerca de la fricción real.'
-                : 'I started in technical support in 2008. Going through processes, business analysis, and Product Ownership before Solutions Architecture is what keeps my decisions grounded in how things actually run.'}
-            </p>
           </div>
 
           <a

@@ -33,7 +33,6 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-hairline bg-canvas">
-      {/* Subtle monochrome studio light + architectural schematic echoing LinkedIn identity */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 bg-[linear-gradient(125deg,transparent_20%,var(--hero-glow)_48%,transparent_72%)]"
@@ -79,13 +78,13 @@ export function Hero() {
 
       <div className="relative max-w-5xl mx-auto px-5 sm:px-8 w-full">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-3 mb-7">
+          <div className="flex items-center gap-3.5 mb-7">
             <Image
               src={profile.avatar}
               alt={profile.name}
-              width={44}
-              height={44}
-              className="w-11 h-11 rounded-full object-cover border border-hairline-strong shrink-0"
+              width={48}
+              height={48}
+              className="w-12 h-12 rounded-full object-cover border border-hairline-strong shrink-0"
               priority
             />
             <div className="min-w-0">
@@ -93,45 +92,23 @@ export function Hero() {
                 {profile.name}
               </p>
               <p className="font-mono text-[11px] text-ink-muted mt-0.5">
-                Product Thinking · Solution Architecture · Digital Transformation
+                {lang === 'es'
+                  ? 'Arquitecto de Soluciones y Producto · Remoto (UTC-3)'
+                  : 'Solutions & Product Architect · Remote (UTC-3)'}
               </p>
             </div>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-[48px] font-semibold tracking-[-0.032em] leading-[1.08] text-ink-primary">
-            {lang === 'es' ? (
-              <>
-                Diseño arquitectura de día.
-                <br />
-                Llevo software propio a producción de noche.
-              </>
-            ) : (
-              <>
-                Architecture by day.
-                <br />
-                My own software in production by night.
-              </>
-            )}
+          <h1 className="font-display text-3xl sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-ink-primary">
+            {lang === 'es'
+              ? 'Diseño arquitecturas de soluciones y productos digitales listos para operar.'
+              : 'I design solution architectures and production-ready digital products.'}
           </h1>
 
           <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-2xl">
-            {lang === 'es' ? (
-              <>
-                No construyo para coleccionar repositorios. Exponer mis propias decisiones a producción me obliga a pagar el costo de mi arquitectura, lidiar con la fricción real y{' '}
-                <span className="text-ink-primary font-medium">
-                  no quedarme en la comodidad de la teoría
-                </span>
-                .
-              </>
-            ) : (
-              <>
-                I don&apos;t build to collect repositories. Shipping my own software to production forces me to pay the cost of my own architecture and design decisions, deal with real friction, and{' '}
-                <span className="text-ink-primary font-medium">
-                  never stay in the comfort of theory
-                </span>
-                .
-              </>
-            )}
+            {lang === 'es'
+              ? 'Combino 18 años en operaciones, análisis de negocio y producto de gran escala con ejecución técnica directa - desde contratos de integración enterprise (ERP, EAM, ITSM, WFM) hasta plataformas B2B completas en producción.'
+              : 'I combine 18 years across large-scale operations, business analysis, and product ownership with hands-on technical execution - from enterprise integration contracts (ERP, EAM, ITSM, WFM) to end-to-end B2B platforms in production.'}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-2.5">
@@ -140,7 +117,7 @@ export function Hero() {
               onClick={scrollToWork}
               className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-inverse text-ink-inverse text-xs font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <span>{lang === 'es' ? 'Ver proyectos y casos' : 'Projects & case studies'}</span>
+              <span>{lang === 'es' ? 'Ver trabajo' : 'View work'}</span>
               <ArrowRightIcon size={13} />
             </a>
 

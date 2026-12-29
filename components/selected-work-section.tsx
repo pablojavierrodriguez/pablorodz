@@ -200,18 +200,18 @@ export function SelectedWorkSection() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
-              {lang === 'es' ? '01 / En producción' : '01 / In production'}
+              {lang === 'es' ? '01 / Trabajo' : '01 / Work'}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
               {lang === 'es'
-                ? 'Software propio y problemas reales de escala'
-                : 'Products shipped and real-scale architecture'}
+                ? 'Productos y arquitectura en producción'
+                : 'Products & architecture in production'}
             </h2>
           </div>
           <p className="font-mono text-[11px] text-ink-muted">
             {lang === 'es'
-              ? '3 proyectos propios corriendo hoy + 2 casos enterprise'
-              : '3 self-built products live today + 2 enterprise cases'}
+              ? 'Tocá los nodos para ver responsabilidades y contratos'
+              : 'Select any node to inspect ownership and contracts'}
           </p>
         </div>
 
@@ -278,21 +278,21 @@ export function SelectedWorkSection() {
               <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary">
                 {gripmTab === 'playbook'
                   ? lang === 'es'
-                    ? 'Las reglas en prosa son sugerencias; los exit codes son ley.'
-                    : 'Prose rules are suggestions; exit codes are law.'
+                    ? 'gripm-playbook - Controles deterministas de calidad en CLI y CI'
+                    : 'gripm-playbook - Deterministic quality gates for CLI and CI'
                   : lang === 'es'
-                    ? 'gripm - Los agentes llevan el código a ready; las personas a done.'
-                    : 'gripm - Agents ship to ready; humans ship to done.'}
+                    ? 'gripm - Motor de backlog en Git y servidor MCP para equipos con IA'
+                    : 'gripm - Git-backed workflow engine and MCP server for AI teams'}
               </h3>
 
               <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
                 {gripmTab === 'playbook'
                   ? lang === 'es'
-                    ? 'CLI Node.js sin dependencias y GitHub Action para no hacerle micromanagement al LLM: gates mecánicos que verifican diffs, tests y UX en contexto aislado.'
-                    : 'Zero-dependency Node.js CLI and GitHub Action so you stop micromanaging your LLM: mechanical gates verifying diffs, tests, and UX in isolated context.'
+                    ? 'CLI Node.js sin dependencias y GitHub Action que validan diffs, modularidad, tests y auditoría estática de UX con exit codes deterministas.'
+                    : 'Zero-dependency Node.js CLI and GitHub Action enforcing diff checks, modularity, test integrity, and static UX audits with deterministic exit codes.'
                   : lang === 'es'
-                    ? 'Bajar el costo de programar sacó del medio la única fricción que alejaba las malas decisiones de producción. Armé gripm para tener backlog en Git, MCP nativo y gates mecánicos sin depender de un SaaS.'
-                    : 'Making code cheap removed the only friction keeping bad decisions out of production. I built gripm for a Git-backed backlog, native MCP, and mechanical gates with zero cloud lock-in.'}
+                    ? 'Workspace local-first que mantiene especificaciones, backlog y criterios de aceptación junto al código en Git, conectado por MCP a agentes de IA y respaldado por gates mecánicos.'
+                    : 'Local-first workspace keeping specs, backlog, and acceptance criteria alongside code in Git, wired over native MCP to AI coding agents with mechanical verification gates.'}
               </p>
 
               {gripmTab === 'product' ? (
