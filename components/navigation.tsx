@@ -89,7 +89,7 @@ export function Navigation() {
             alt={profile.name}
             width={22}
             height={22}
-            className="w-[22px] h-[22px] rounded-full object-cover grayscale border border-hairline-strong"
+            className="w-[22px] h-[22px] rounded-full object-cover border border-hairline-strong"
             priority
           />
           <span>/{profile.handle}</span>
