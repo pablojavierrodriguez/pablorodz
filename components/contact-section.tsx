@@ -36,12 +36,14 @@ export function ContactSection() {
               {lang === 'es' ? '03 / Contacto' : '03 / Contact'}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
-              {lang === 'es' ? 'Hablemos' : "Let's talk"}
+              {lang === 'es'
+                ? 'Si tenés un problema complejo y querés charlarlo directo, escribime.'
+                : 'Have a messy problem and want a straight conversation? Reach out.'}
             </h2>
             <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
               {lang === 'es'
-                ? 'Abierto a roles remotos internacionales en arquitectura de soluciones, producto técnico e integraciones B2B. UTC-3 con solapamiento horario completo con EE. UU. y Américas.'
-                : 'Open to international remote roles in solutions architecture, technical product leadership, and B2B integrations. UTC-3 with full US and Americas overlap.'}
+                ? 'Trabajo remoto desde Argentina (UTC-3), con horario compatible con todo América. Me interesan roles y proyectos donde producto, UX y arquitectura se definan juntos.'
+                : 'Working remotely from Argentina (UTC-3) with full Americas overlap. Most interested in roles and projects where product, UX, and architecture are shaped together.'}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">

@@ -12,7 +12,6 @@ interface SchematicNode {
   label: string
   sub: string
   owner: { es: string; en: string }
-  contract: { es: string; en: string }
   resilience: { es: string; en: string }
 }
 
@@ -20,52 +19,40 @@ const EAM_NODES: SchematicNode[] = [
   {
     id: 'mas',
     label: 'IBM MAS',
-    sub: 'EAM · Ops',
+    sub: 'Campo · Activos',
     owner: {
-      es: 'Sistema de Registro de activos físicos, jerarquías y mantenimiento en campo.',
-      en: 'System of Record for physical assets, hierarchies, and field maintenance.',
-    },
-    contract: {
-      es: 'Emite eventos de ciclo de vida y cierre de órdenes.',
-      en: 'Emits asset lifecycle and work order completion events.',
+      es: 'Dueño de los activos físicos, jerarquías y órdenes de mantenimiento diario.',
+      en: 'Owns physical assets, hierarchies, and daily field maintenance.',
     },
     resilience: {
-      es: 'Si SAP entra en cierre contable, las cuadrillas en campo siguen operando sin bloqueos.',
-      en: 'If SAP enters an accounting freeze, field crews keep operating unblocked.',
+      es: 'Si finanzas cierra ventana contable, las cuadrillas siguen trabajando sin frenarse.',
+      en: 'If finance hits an accounting freeze, field crews keep moving unblocked.',
     },
   },
   {
     id: 'layer',
-    label: 'Async Layer',
-    sub: 'Idempotent',
+    label: 'Capa Async',
+    sub: 'Idempotente',
     owner: {
-      es: 'Capa transicional de integración con trazabilidad y contratos versionados (ADD-001 / ADR-001).',
-      en: 'Transitional integration layer with full auditability and versioned contracts (ADD-001 / ADR-001).',
-    },
-    contract: {
-      es: 'Mensajes idempotentes con reintento controlado y auditoría de cada handoff.',
-      en: 'Idempotent messages with controlled retries and end-to-end handoff audit trail.',
+      es: 'Contratos claros entre ambos mundos (ADD-001 / ADR-001) para migrar sin cortar la operación.',
+      en: 'Clear contracts between both worlds (ADD-001 / ADR-001) so migration never stops ops.',
     },
     resilience: {
-      es: 'Absorbe picos de carga y desacopla la migración sin cutover big-bang.',
-      en: 'Absorbs traffic spikes and decouples migration without a risky big-bang cutover.',
+      es: 'Absorbe picos de carga con reintentos controlados y rastro auditable de cada traspaso.',
+      en: 'Absorbs load spikes with controlled retries and a full audit trail of every handoff.',
     },
   },
   {
     id: 'sap',
     label: 'SAP S/4HANA',
-    sub: 'ERP · Finance',
+    sub: 'Finanzas · ERP',
     owner: {
-      es: 'Sistema de Registro de presupuestos, compras, compromisos y asientos contables.',
-      en: 'System of Record for budgets, procurement, commitments, and ledger postings.',
-    },
-    contract: {
-      es: 'Consume eventos validados de CAPEX/OPEX y devuelve confirmación financiera.',
-      en: 'Consumes validated CAPEX/OPEX events and returns financial confirmation.',
+      es: 'Dueño de presupuestos, compras, compromisos y asientos contables.',
+      en: 'Owns budgets, procurement, commitments, and ledger postings.',
     },
     resilience: {
-      es: 'Cero escrituras duales por entidad: consistencia eventual auditable.',
-      en: 'Zero dual writes per entity: auditable eventual consistency.',
+      es: 'Cada sistema escribe lo suyo: cero escrituras duplicadas ni discusiones sobre qué dato vale.',
+      en: 'Each system writes its own truth: zero dual writes and no arguing over which record wins.',
     },
   },
 ]
@@ -74,52 +61,40 @@ const OSS_NODES: SchematicNode[] = [
   {
     id: 'itsm',
     label: 'BMC Helix',
-    sub: 'ITSM · Core',
+    sub: 'Tickets · Core',
     owner: {
-      es: 'Detección, normalización de alarmas y ciclo de vida del incidente bajo payload canónico.',
-      en: 'Detection, alarm normalization, and incident lifecycle under a canonical payload.',
-    },
-    contract: {
-      es: 'Open APIs alineadas a TM Forum ODA para suscripción limpia aguas abajo.',
-      en: 'TM Forum ODA-aligned Open APIs for clean downstream subscription.',
+      es: 'Unifica alarmas y fallas en un mismo idioma para toda la operación, sin traspasos manuales.',
+      en: 'Brings alarms and faults into one shared format across ops, cutting manual handoffs.',
     },
     resilience: {
-      es: 'Automatización ITSM tradicional e IA predictiva: +25% automatización, -15% delivery time.',
-      en: 'Traditional & predictive AI automation: +25% ITSM automation, -15% delivery time.',
+      es: 'Automatización tradicional + IA predictiva: +25% automatización ITSM y -15% delivery time.',
+      en: 'Traditional + predictive AI automation: +25% ITSM automation and -15% delivery time.',
     },
   },
   {
     id: 'wom',
-    label: 'WOM Layer',
-    sub: 'What & How',
+    label: 'WOM',
+    sub: 'Qué resolver',
     owner: {
-      es: 'Orquestación de órdenes de trabajo, dependencias técnicas y cumplimiento de SLAs.',
-      en: 'Work order orchestration, technical dependencies, and SLA tracking.',
-    },
-    contract: {
-      es: 'Máquina de estados compartida separada del motor de agenda en campo.',
-      en: 'Shared state machine decoupled from field scheduling logic.',
+      es: 'Maneja el ciclo de vida de la orden de trabajo, dependencias técnicas y SLAs.',
+      en: 'Owns the work order lifecycle, technical dependencies, and SLAs.',
     },
     resilience: {
-      es: 'Permite evolucionar reglas de negocio sin tocar el motor de despacho.',
-      en: 'Business rules evolve independently without touching the dispatch engine.',
+      es: 'Permite cambiar reglas de negocio sin romper ni tocar la agenda de despacho.',
+      en: 'Lets business rules evolve without breaking or touching the dispatch engine.',
     },
   },
   {
     id: 'wfm',
-    label: 'WFM Engine',
-    sub: 'Who & When',
+    label: 'WFM',
+    sub: 'Quién y cuándo',
     owner: {
-      es: 'Capacidad de cuadrillas, ruteo, agenda y ejecución en campo.',
-      en: 'Crew capacity, routing, scheduling, and field execution.',
-    },
-    contract: {
-      es: 'Recibe órdenes listas para despachar y reporta eventos de cierre en tiempo real.',
-      en: 'Consumes dispatch-ready orders and streams completion events in real time.',
+      es: 'Asigna cuadrillas, ruteo y ejecución en la calle con roadmap independiente.',
+      en: 'Handles crew capacity, routing, and field execution on its own roadmap.',
     },
     resilience: {
-      es: 'Roadmaps independientes por plataforma y ~20% reducción de FTE en assurance.',
-      en: 'Independent platform roadmaps and ~20% assurance FTE reduction.',
+      es: 'Alineado a TM Forum ODA y ~20% de reducción de FTE en tareas repetitivas de assurance.',
+      en: 'Aligned to TM Forum ODA and ~20% FTE reduction in repetitive assurance work.',
     },
   },
 ]
@@ -127,38 +102,38 @@ const OSS_NODES: SchematicNode[] = [
 const GRIPM_LAYERS = [
   {
     id: 'agents',
-    title: 'AI Agents / IDE',
+    title: 'Agentes / IDE',
     sub: 'Cursor · Claude Code · Antigravity',
     detail: {
-      es: 'Los agentes leen tareas, criterios de aceptación y estado del sprint sin copiar y pegar prompts ni depender de un SaaS externo.',
-      en: 'Agents read tasks, acceptance criteria, and sprint state directly without prompt copy-paste or external SaaS glue.',
+      es: 'Sin respirarle en la nuca al LLM ni inflar AGENTS.md con micro-reglas: el agente lee tareas y criterios directo por MCP.',
+      en: 'No micromanaging the LLM or bloating AGENTS.md: the agent reads tasks and acceptance criteria directly over MCP.',
     },
   },
   {
     id: 'mcp',
-    title: 'MCP Server (stdio)',
-    sub: 'JSON-RPC · TypeScript CLI',
+    title: 'MCP Server',
+    sub: 'JSON-RPC · stdio',
     detail: {
-      es: 'Contratos deterministas de lectura y escritura sobre el backlog, validando transiciones de estado en cada llamada.',
-      en: 'Deterministic read/write backlog contracts validating state transitions on every tool call.',
+      es: 'Bloquea el pase a ready si faltan criterios de aceptación o fallan los checks. El agente que implementa nunca certifica su propio QA.',
+      en: 'Blocks transitions to ready if acceptance criteria are unchecked or checks fail. The coding agent never certifies its own QA.',
     },
   },
   {
     id: 'git',
-    title: 'Git Markdown Backlog',
-    sub: 'Single Source of Truth',
+    title: 'Backlog en Git',
+    sub: 'Markdown · Sin cloud',
     detail: {
-      es: 'Specs y tareas versionadas junto al código: diffs claros, PRs revisables y cero lock-in cloud.',
-      en: 'Specs and tasks versioned right next to code: clean diffs, reviewable PRs, zero cloud lock-in.',
+      es: 'Las tareas viajan en el mismo commit y PR que el código. Cero vendor lock-in, cero base externa, 100% offline.',
+      en: 'Tasks travel in the same commit and PR as the code. Zero vendor lock-in, zero cloud DB, 100% offline.',
     },
   },
   {
     id: 'ui',
-    title: 'Local Web Cockpit',
-    sub: 'React 18 · Vite · FS Watcher',
+    title: 'Web Cockpit',
+    sub: 'React 18 · Vite · Local',
     detail: {
-      es: 'Tablero visual rápido sincronizado en tiempo real con el disco local. Adopción en menos de 60 segundos vía npx.',
-      en: 'Fast visual board synced in real time with local files. Ready in under 60 seconds via npx.',
+      es: 'Tablero visual rápido sincronizado con el disco local. Lo levantás en 60 segundos con npx @gripm/board.',
+      en: 'Fast visual board synced with local files. Up and running in 60 seconds with npx @gripm/board.',
     },
   },
 ]
@@ -167,22 +142,22 @@ const PLAYBOOK_GATES = [
   {
     code: 'SLOP-001..005',
     desc: {
-      es: 'Detecta casts inseguros, @ts-ignore, archivos >= 1000 LOC, .skip/.only y assertions borradas.',
-      en: 'Catches unsafe casts, @ts-ignore, >= 1000 LOC God-Files, .skip/.only, and deleted assertions.',
+      es: 'Frena atajos típicos de agentes: casts inseguros, @ts-ignore, archivos >= 1000 líneas, .only/.skip y assertions borradas.',
+      en: 'Catches common AI shortcuts: unsafe casts, @ts-ignore, >= 1000 LOC files, .only/.skip, and deleted assertions.',
     },
   },
   {
     code: 'HARNESS-001..005',
     desc: {
-      es: 'Audita bloat en AGENTS.md, referencias rotas, exceso de MCPs y archivos duplicados.',
-      en: 'Audits AGENTS.md bloat, broken refs, MCP overload, and duplicate instruction files.',
+      es: 'Detecta bloat en archivos de instrucciones, referencias rotas, exceso de MCPs y reglas duplicadas.',
+      en: 'Flags bloated instruction files, broken refs, MCP overload, and duplicate rules.',
     },
   },
   {
     code: 'DRIFT & UX-001..021',
     desc: {
-      es: 'Verifica drift entre docs y código más auditoría estática de UX y accesibilidad con ratchet.',
-      en: 'Catches doc-to-code drift plus static UX and accessibility checks with --ratchet.',
+      es: 'Detecta desfasajes entre docs y código, más auditoría estática de UX y accesibilidad con exit codes reales.',
+      en: 'Catches doc-to-code drift plus static UX and accessibility checks enforced with real exit codes.',
     },
   },
 ]
@@ -225,22 +200,22 @@ export function SelectedWorkSection() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
-              {lang === 'es' ? '01 / Trabajo seleccionado' : '01 / Selected work'}
+              {lang === 'es' ? '01 / En producción' : '01 / In production'}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
               {lang === 'es'
-                ? 'Un producto en producción, dos arquitecturas enterprise'
-                : 'One shipped product, two enterprise architectures'}
+                ? 'Software propio y problemas reales de escala'
+                : 'Products shipped and real-scale architecture'}
             </h2>
           </div>
           <p className="font-mono text-[11px] text-ink-muted">
             {lang === 'es'
-              ? 'Tocá cualquier nodo para inspeccionar contratos'
-              : 'Click any node to inspect boundaries'}
+              ? '3 proyectos propios corriendo hoy + 2 casos enterprise'
+              : '3 self-built products live today + 2 enterprise cases'}
           </p>
         </div>
 
-        {/* Asymmetric 12-col Craft Grid */}
+        {/* Asymmetric 12-col Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* LEFT (7 cols): gripm */}
           <article
@@ -250,16 +225,19 @@ export function SelectedWorkSection() {
             <div className="p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2 font-mono text-[11px]">
-                  <span className="text-accent font-medium">
+                  <span className="text-ink-primary font-medium">
                     {gripmTab === 'playbook' ? '@gripm/playbook' : '@gripm/board'}
                   </span>
                   <span className="text-ink-muted">·</span>
                   <span className="text-ink-muted tabular-nums">
                     v{gripmTab === 'playbook' ? playbookVersion : gripmVersion}
                   </span>
+                  <span className="text-ink-muted">·</span>
+                  <span className="text-positive tabular-nums">
+                    {lang === 'es' ? '+3.000 descargas npm' : '3,000+ npm downloads'}
+                  </span>
                 </div>
 
-                {/* Clean View Toggle */}
                 <div className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 font-mono text-[11px]">
                   <button
                     type="button"
@@ -270,7 +248,7 @@ export function SelectedWorkSection() {
                         : 'text-ink-muted hover:text-ink-primary'
                     }`}
                   >
-                    {lang === 'es' ? 'Board' : 'Board'}
+                    Board
                   </button>
                   <button
                     type="button"
@@ -300,21 +278,21 @@ export function SelectedWorkSection() {
               <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary">
                 {gripmTab === 'playbook'
                   ? lang === 'es'
-                    ? 'gripm-playbook - Gates mecánicos anti-slop para agentes de IA'
-                    : 'gripm-playbook - Deterministic anti-slop gates for AI agents'
+                    ? 'Las reglas en prosa son sugerencias; los exit codes son ley.'
+                    : 'Prose rules are suggestions; exit codes are law.'
                   : lang === 'es'
-                    ? 'gripm - Verified Delivery Cockpit para equipos con agentes de IA'
-                    : 'gripm - The Verified Delivery Cockpit for AI builders'}
+                    ? 'gripm - Los agentes llevan el código a ready; las personas a done.'
+                    : 'gripm - Agents ship to ready; humans ship to done.'}
               </h3>
 
               <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
                 {gripmTab === 'playbook'
                   ? lang === 'es'
-                    ? 'CLI Node.js zero-dependency y GitHub Action que frenan atajos de agentes con exit codes reales, más hooks de Git/Claude Code y QA en contexto limpio.'
-                    : 'Zero-dependency Node.js CLI and GitHub Action that catch AI coding shortcuts with real exit codes, plus Git/Claude hooks and clean-context QA.'
+                    ? 'CLI Node.js sin dependencias y GitHub Action para no hacerle micromanagement al LLM: gates mecánicos que verifican diffs, tests y UX en contexto aislado.'
+                    : 'Zero-dependency Node.js CLI and GitHub Action so you stop micromanaging your LLM: mechanical gates verifying diffs, tests, and UX in isolated context.'
                   : lang === 'es'
-                    ? 'Los agentes llevan el código a ready; las personas lo llevan a done. Backlog local-first en Git, servidor MCP nativo y gates mecánicos de calidad sin lock-in cloud.'
-                    : 'Agents ship to ready; humans ship to done. Local-first Git backlog, native MCP server, and mechanical quality gates with zero cloud lock-in.'}
+                    ? 'Bajar el costo de programar sacó del medio la única fricción que alejaba las malas decisiones de producción. Armé gripm para tener backlog en Git, MCP nativo y gates mecánicos sin depender de un SaaS.'
+                    : 'Making code cheap removed the only friction keeping bad decisions out of production. I built gripm for a Git-backed backlog, native MCP, and mechanical gates with zero cloud lock-in.'}
               </p>
 
               {gripmTab === 'product' ? (
@@ -354,7 +332,7 @@ export function SelectedWorkSection() {
                     })}
                   </div>
                   <div className="p-3.5 rounded-lg border border-hairline bg-canvas">
-                    <p className="font-mono text-[11px] text-accent mb-1">
+                    <p className="font-mono text-[11px] text-ink-primary mb-1">
                       {activeGripmLayer.title} · {activeGripmLayer.sub}
                     </p>
                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
@@ -369,7 +347,7 @@ export function SelectedWorkSection() {
                       key={gate.code}
                       className="p-3.5 rounded-lg border border-hairline bg-canvas flex flex-col gap-1"
                     >
-                      <span className="font-mono text-xs font-medium text-accent">
+                      <span className="font-mono text-xs font-medium text-ink-primary">
                         {gate.code}
                       </span>
                       <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
@@ -379,8 +357,8 @@ export function SelectedWorkSection() {
                   ))}
                   <p className="font-mono text-[11px] text-ink-muted pt-1">
                     {lang === 'es'
-                      ? '0 dependencias · MIT · Compatible con GitHub Actions (SARIF), Claude Code, Cursor y Antigravity'
-                      : '0 dependencies · MIT · Works with GitHub Actions (SARIF), Claude Code, Cursor, and Antigravity'}
+                      ? '0 dependencias · MIT · GitHub Actions (SARIF), Claude Code, Cursor y Antigravity'
+                      : '0 dependencies · MIT · GitHub Actions (SARIF), Claude Code, Cursor, and Antigravity'}
                   </p>
                 </div>
               )}
@@ -408,7 +386,7 @@ export function SelectedWorkSection() {
                     href={gripm.links.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ink-primary hover:text-accent transition-colors"
+                    className="inline-flex items-center gap-1 text-ink-primary hover:opacity-80 transition-opacity"
                   >
                     <span>Demo</span>
                     <ArrowUpRightIcon size={12} />
@@ -445,21 +423,19 @@ export function SelectedWorkSection() {
             {/* Case 1: EAM <-> ERP */}
             <article className="flex-1 rounded-xl border border-hairline-strong bg-surface-1 p-5 flex flex-col justify-between gap-4">
               <div>
-                <div className="flex items-center justify-between font-mono text-[11px] mb-2">
-                  <span className="text-ink-muted">
-                    {lang === 'es' ? 'Fronteras SoR' : 'SoR Boundaries'}
-                  </span>
-                  <span className="text-ink-muted">ADD-001 · ADR-001</span>
+                <div className="flex items-center justify-between font-mono text-[11px] mb-2 text-ink-muted">
+                  <span>{lang === 'es' ? 'Arquitectura · Fronteras' : 'Architecture · Boundaries'}</span>
+                  <span>ADD-001 · ADR-001</span>
                 </div>
                 <h3 className="font-display text-base sm:text-lg font-semibold text-ink-primary tracking-tight">
                   {lang === 'es'
-                    ? 'Desacoplamiento EAM <-> ERP'
-                    : 'EAM <-> ERP Decoupling'}
+                    ? 'Separar mantenimiento en campo de finanzas'
+                    : 'Keeping field ops unblocked from finance'}
                 </h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                   {lang === 'es'
-                    ? 'Arquitectura transicional para sincronizar activos y mantenimiento con finanzas sin escrituras duales ni bloqueos.'
-                    : 'Transitional architecture syncing field maintenance with financial ledgers with zero dual writes and zero blocking.'}
+                    ? 'Cuando activos (IBM MAS) y finanzas (SAP) se pisan, cualquier cierre contable frena el día a día. Definimos qué es dueño cada uno para operar sin bloqueos.'
+                    : 'When physical assets (IBM MAS) and finance (SAP) step on each other, an accounting freeze stalls daily ops. We split ownership cleanly.'}
                 </p>
               </div>
 
@@ -501,19 +477,19 @@ export function SelectedWorkSection() {
             {/* Case 2: OSS Incident & Dispatch */}
             <article className="flex-1 rounded-xl border border-hairline-strong bg-surface-1 p-5 flex flex-col justify-between gap-4">
               <div>
-                <div className="flex items-center justify-between font-mono text-[11px] mb-2">
-                  <span className="text-ink-muted">OSS Core</span>
-                  <span className="text-ink-muted">TM Forum ODA</span>
+                <div className="flex items-center justify-between font-mono text-[11px] mb-2 text-ink-muted">
+                  <span>OSS Core</span>
+                  <span>TM Forum ODA</span>
                 </div>
                 <h3 className="font-display text-base sm:text-lg font-semibold text-ink-primary tracking-tight">
                   {lang === 'es'
-                    ? 'Orquestación de incidentes y despacho'
-                    : 'Incident & Dispatch Orchestration'}
+                    ? 'Ordenar incidentes y despacho a escala'
+                    : 'Untangling incidents and field dispatch'}
                 </h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                   {lang === 'es'
-                    ? 'Modelo canónico separando órdenes (WOM) de despacho (WFM) y automatización ITSM con IA.'
-                    : 'Canonical model separating work orders (WOM) from field dispatch (WFM), paired with AI automation.'}
+                    ? 'Si monitoreo, tickets y despacho hablan idiomas distintos, todo cae en traspasos manuales. Unificamos el flujo y separamos qué resolver de quién sale a la calle.'
+                    : 'When monitoring, ticketing, and dispatch speak different languages, everything turns into manual handoffs. We unified the flow and split what from who.'}
                 </p>
               </div>
 
@@ -552,6 +528,53 @@ export function SelectedWorkSection() {
               </div>
             </article>
           </div>
+        </div>
+
+        {/* Other 2 shipped products in production (DOM & c3admin) */}
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article className="rounded-xl border border-hairline bg-surface-1/60 p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted mb-1.5">
+                <span className="text-ink-primary font-medium">DOM</span>
+                <span>{lang === 'es' ? 'Uso diario · Local-first PWA' : 'Daily driver · Local-first PWA'}</span>
+              </div>
+              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                {lang === 'es'
+                  ? 'App de finanzas personales sin suscripciones ni custodia: tus datos viven en tu dispositivo (con sync opcional a Supabase y bot de Telegram). Cargás gastos en una línea ("café 2500 mp") y ves tu proyección mensual antes de gastar.'
+                  : 'Personal finance app with zero paywalls and zero custody: data stays on your device (optional BYO Supabase sync and Telegram bot). Log expenses in one line and see your real monthly projection before spending.'}
+              </p>
+            </div>
+            <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted pt-2 border-t border-hairline">
+              <span>React · TypeScript · IndexedDB · BYO-Cloud</span>
+              <a
+                href="https://github.com/pablojavierrodriguez/dom-personalfinances"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRightIcon size={11} />
+              </a>
+            </div>
+          </article>
+
+          <article className="rounded-xl border border-hairline bg-surface-1/60 p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted mb-1.5">
+                <span className="text-ink-primary font-medium">c3admin</span>
+                <span>{lang === 'es' ? 'En producción · Primer cliente activo' : 'In production · First client live'}</span>
+              </div>
+              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                {lang === 'es'
+                  ? 'Plataforma SaaS multi-tenant para gestionar organizaciones y comunidades, con control de acceso estricto por rol, auditoría de eventos y versión móvil en PWA y Android.'
+                  : 'Multi-tenant SaaS platform for organizations and communities, with strict role-based access, event auditing, and mobile support across PWA and Android.'}
+              </p>
+            </div>
+            <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted pt-2 border-t border-hairline">
+              <span>React · TypeScript · Supabase · Capacitor</span>
+              <span className="text-positive">{lang === 'es' ? 'Producción' : 'Live'}</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
