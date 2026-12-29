@@ -55,14 +55,24 @@ export function Hero() {
       <div className="relative max-w-5xl mx-auto px-5 sm:px-8 w-full">
         <div className="max-w-3xl">
           <div className="flex items-center gap-3.5 mb-7">
-            <Image
-              src={profile.avatar}
-              alt={profile.name}
-              width={48}
-              height={48}
-              className="w-12 h-12 rounded-full object-cover border border-hairline-strong shrink-0"
-              priority
-            />
+            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-hairline-strong shrink-0 group cursor-pointer">
+              <Image
+                src={profile.avatar}
+                alt={profile.name}
+                width={48}
+                height={48}
+                className="w-full h-full object-cover"
+                priority
+              />
+              <Image
+                src={profile.avatarLight}
+                alt=""
+                aria-hidden="true"
+                width={48}
+                height={48}
+                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+              />
+            </div>
             <div className="min-w-0">
               <p className="text-sm font-medium text-ink-primary leading-tight">
                 {profile.name}

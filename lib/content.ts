@@ -31,7 +31,8 @@ export const profile = {
     remote: true,
   },
   email: 'pabjrodriguez@gmail.com',
-  avatar: '/images/pablo-portrait.jpg',
+  avatar: '/images/pablo-portrait-dark.jpg',
+  avatarLight: '/images/pablo-portrait.jpg',
   cv: {
     en: '/cv/Pablo-Javier-Rodriguez-CV-EN.pdf',
     es: '/cv/Pablo-Javier-Rodriguez-CV-ES.pdf',
