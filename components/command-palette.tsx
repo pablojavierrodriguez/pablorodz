@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { useTheme } from '@/lib/theme-context'
 import { profile } from '@/lib/content'
+import pkg from '@/package.json'
 import { openSiteSpecs } from '@/components/site-specs-modal'
 import {
   ArrowRightIcon,
@@ -14,6 +15,7 @@ import {
   CopyIcon,
   SearchIcon,
 } from '@/components/icons'
+import { lockBodyScroll, handleFocusTrapKeyDown } from '@/lib/modal-utils'
 
 interface PaletteAction {
   id: string
@@ -61,6 +63,7 @@ export function CommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
 
+  const dialogRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
@@ -151,11 +154,17 @@ export function CommandPalette() {
       if (!previousFocusRef.current) {
         previousFocusRef.current = document.activeElement as HTMLElement | null
       }
-      const prevOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
+      const unlock = lockBodyScroll()
       requestAnimationFrame(() => inputRef.current?.focus())
+
+      const onTrapKeyDown = (e: KeyboardEvent) => {
+        handleFocusTrapKeyDown(e, dialogRef.current)
+      }
+      window.addEventListener('keydown', onTrapKeyDown)
+
       return () => {
-        document.body.style.overflow = prevOverflow
+        unlock()
+        window.removeEventListener('keydown', onTrapKeyDown)
         const prev = previousFocusRef.current
         previousFocusRef.current = null
         if (prev && typeof prev.focus === 'function') {
@@ -229,7 +238,7 @@ export function CommandPalette() {
       {
         id: 'act-specs',
         title: a.openSpecs,
-        subtitle: 'Next.js 16.5 · TypeScript · IBM Plex',
+        subtitle: `Next.js ${pkg.dependencies.next.replace(/^[\^~]/, '').split('.').slice(0, 2).join('.')} · TypeScript · IBM Plex`,
         group: 'actions',
         keywords: ['specs', 'stack', 'tech', 'ficha', 'meta'],
       },
@@ -366,6 +375,7 @@ export function CommandPalette() {
       aria-label={dict.dialogLabel}
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-lg rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -391,7 +401,7 @@ export function CommandPalette() {
             type="button"
             onClick={closePalette}
             aria-label={dict.close}
-            className="p-1 rounded text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-7 sm:h-7 rounded text-ink-muted hover:text-ink-primary transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon size={14} />
           </button>
