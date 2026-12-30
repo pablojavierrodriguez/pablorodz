@@ -3,22 +3,30 @@
     "home": "Home",
     "primaryNav": "Primary",
     "work": "Work",
-    "trajectory": "Trajectory",
+    "trajectory": "Experience",
     "contact": "Contact",
     "cv": "CV",
     "cvTitle": "Download Resume (1-page PDF)",
-    "downloadCv": "Download Resume (PDF)",
+    "downloadCv": "Resume (PDF)",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "themeLabel": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "langLabel": "Lang",
+    "langSwitchValue": "EN -> ES",
+    "specsLabel": "Site Specs",
+    "specsSub": "Stack & Releases"
   },
   "hero": {
-    "roleLine": "Solutions & Product Architect · Remote (UTC-3)",
+    "roleLine": "Solutions & Product Architect · ES/EN · Argentina (UTC-3)",
     "headline": "I design solution architectures and production-ready digital products.",
     "subcopy": "I turn messy operational problems into clear workflows, solid integration contracts, and working software - bridging product judgment, UX, and scalable architecture.",
     "viewWork": "View work",
     "downloadCv": "Resume (PDF)",
-    "emailCopied": "Email copied"
+    "emailCopied": "Email copied",
+    "scrollCue": "01 / Work"
   },
   "work": {
     "kicker": "01 / Work",
@@ -78,7 +86,7 @@
     },
     "eam": {
       "kicker": "Integration & SoR",
-      "badge": "Applied case",
+      "badge": "Reference pattern",
       "title": "System of Record & Integration Design",
       "desc": "Clear platform boundaries to operate without dual writes or blocking dependencies. Applied case: decoupling field maintenance (IBM MAS) from finance (SAP S/4HANA).",
       "nodes": [
@@ -136,7 +144,8 @@
     },
     "dom": {
       "badge": "Daily driver · Local-first PWA",
-      "desc": "Personal finance app with zero paywalls and zero custody: data stays on your device (optional BYO Supabase sync and Telegram bot). Log expenses in one line and see your real monthly projection before spending."
+      "desc": "Personal finance app with zero paywalls and zero custody: data stays on your device (optional BYO Supabase sync and Telegram bot). Log expenses in one line and see your real monthly projection before spending.",
+      "status": "Private · MIT soon"
     },
     "c3admin": {
       "badge": "In production · First client live",
@@ -146,7 +155,7 @@
   },
   "experience": {
     "kicker": "02 / Experience",
-    "title": "Background",
+    "title": "Experience",
     "credentialsPrefix": "Education & certifications (UNLZ +",
     "degreeLabel": "Degree",
     "certificationsLabel": "Certifications"
@@ -159,7 +168,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "timezoneLabel": "Timezone",
-    "timezoneValue": "UTC-3 · Full US & Americas business-hours overlap",
+    "timezoneValue": "Argentina (UTC-3) · ES/EN · Full US & Americas overlap",
     "focusAreasHeader": "Roles & Focus Areas",
     "focusAreas": [
       {
@@ -186,7 +195,7 @@
   "specs": {
     "dialogLabel": "Site technical specifications",
     "close": "Close",
-    "languageLabel": "Language",
+    "languageLabel": "Typing",
     "activeThemeLabel": "Active Theme",
     "versionLabel": "Release",
     "localTimeLabel": "Local Time",
@@ -203,6 +212,8 @@
     "diagramHeading": "Conceptual Solution Architecture",
     "metricsHeading": "Engineering & Operational Signals",
     "decisionHeading": "Core Architectural Decision",
+    "tradeoffHeading": "Declared Trade-off",
+    "adrsHeading": "Documented ADRs",
     "products": {
       "gripm": {
         "name": "gripm",
@@ -240,7 +251,9 @@
           { "value": "4", "label": "Mechanical rule families" },
           { "value": "100%", "label": "Offline & loopback-bound" }
         ],
-        "decision": "Prose rules are suggestions; exit codes are law. Keeping the backlog in Git and isolating the QA agent from the coding agent removes confirmation bias without adding a cloud database."
+        "decision": "Prose rules are suggestions; exit codes are law. Keeping the backlog in Git and isolating the QA agent from the coding agent removes confirmation bias without adding a cloud database.",
+        "tradeoff": "Markdown in Git gives zero lock-in and reviewable diffs, at the cost of no format-level referential integrity (blocks/blocked_by) - making the round-trip parser and sync hooks the most critical component.",
+        "adrs": ["ADR-0001 · Markdown SoR", "ADR-0003 · stdio MCP", "ADR-0004 · Loopback Daemon", "Playbook ADR-003 · Anti-Gaming Gates"]
       },
       "dom": {
         "name": "DOM",
@@ -278,7 +291,9 @@
           { "value": "4", "label": "Telegram Edge Functions" },
           { "value": "0ms", "label": "Local read/write latency" }
         ],
-        "decision": "IndexedDB is the primary System of Record and network sync is an idempotent outbox. In Local Mode the sync dispatcher suspends silently, guaranteeing zero custody and full JSON portability."
+        "decision": "IndexedDB is the primary System of Record and network sync is an idempotent outbox. In Local Mode the sync dispatcher suspends silently, guaranteeing zero custody and full JSON portability.",
+        "tradeoff": "Persisting budgets in base currency (ARS) and converting on display avoids a breaking schema migration and preserves Telegram RPC parity, deferring native multi-currency budgets as tracked debt.",
+        "adrs": ["ADR-001 · External Channels", "ADR-002 · Multi-Currency Accounting", "ADR-003 · UI Primitives", "ADR-004 · Static CI"]
       },
       "c3admin": {
         "name": "c3admin",
@@ -316,7 +331,9 @@
           { "value": "32", "label": "Test suites + Lighthouse CI" },
           { "value": "2", "label": "Targets (PWA + Android)" }
         ],
-        "decision": "Permissions are evaluated as granular capabilities in UI and enforced independently via PostgreSQL Row-Level Security (RLS), so tenant boundaries hold even if a client request is tampered with."
+        "decision": "Permissions are evaluated as granular capabilities in UI and enforced independently via PostgreSQL Row-Level Security (RLS), so tenant boundaries hold even if a client request is tampered with.",
+        "tradeoff": "Delegating every RLS policy to public.has_permission() eliminates hardcoded role bypasses across tenants, at the cost of strict migration discipline and avoiding direct auth.users joins.",
+        "adrs": ["ADR-004 · Base Schema", "ADR-006 · RBAC 2.0 & RLS", "ADR-009 · React Query Layer", "ADR-011 · Release Automation"]
       }
     }
   },
@@ -339,7 +356,7 @@
       "navWork": "Go to Selected Work",
       "navWorkSub": "Architecture case studies & gripm",
       "navGripm": "Go to gripm",
-      "navExperience": "Go to Trajectory",
+      "navExperience": "Go to Experience",
       "navExperienceSub": "Timeline & credentials",
       "navContact": "Go to Contact",
       "toLight": "Switch to Light theme",

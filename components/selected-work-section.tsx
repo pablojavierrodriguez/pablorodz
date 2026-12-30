@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { useLiveStats } from '@/lib/use-live-stats'
+import { getFallbackVersion } from '@/lib/live-stats'
 import { systems } from '@/lib/content'
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, ScanIcon } from '@/components/icons'
 import { openProductXRay } from '@/components/product-xray-modal'
@@ -25,10 +26,23 @@ export function SelectedWorkSection() {
 
   const gripm = systems[0]
   const playbook = systems[1]
-  const gripmVersion = (getStats('gripm')?.version ?? '1.16.0').replace(/^v/, '')
-  const playbookVersion = (getStats('gripm-playbook')?.version ?? '3.4.0').replace(/^v/, '')
-  const domVersion = (getStats('dom')?.version ?? '0.29.3').replace(/^v/, '')
-  const c3adminVersion = (getStats('c3admin')?.version ?? '0.17.0').replace(/^v/, '')
+  const gripmVersion = (getStats('gripm')?.version ?? getFallbackVersion('gripm')).replace(/^v/, '')
+  const playbookVersion = (getStats('gripm-playbook')?.version ?? getFallbackVersion('gripm-playbook')).replace(/^v/, '')
+  const domVersion = (getStats('dom')?.version ?? getFallbackVersion('dom')).replace(/^v/, '')
+  const c3adminVersion = (getStats('c3admin')?.version ?? getFallbackVersion('c3admin')).replace(/^v/, '')
+
+  const gripmTabs: Array<'product' | 'arch' | 'playbook'> = ['product', 'arch', 'playbook']
+  const handleGripmTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    const nextIdx =
+      e.key === 'ArrowRight'
+        ? (currentIdx + 1) % gripmTabs.length
+        : (currentIdx - 1 + gripmTabs.length) % gripmTabs.length
+    const nextTab = gripmTabs[nextIdx]
+    setGripmTab(nextTab)
+    document.getElementById(`gripm-tab-${nextTab}`)?.focus()
+  }
 
   const activeCli = gripmTab === 'playbook' ? 'npx -y @gripm/playbook verify' : 'npx @gripm/board'
 
@@ -104,10 +118,14 @@ export function SelectedWorkSection() {
                     className="grid grid-cols-3 sm:inline-flex items-center gap-2 sm:gap-0 w-full sm:w-auto sm:rounded-md sm:border sm:border-hairline sm:bg-canvas sm:p-0.5 font-mono text-xs sm:text-[11px]"
                   >
                     <button
+                      id="gripm-tab-product"
                       type="button"
                       role="tab"
                       aria-selected={gripmTab === 'product'}
+                      aria-controls="gripm-tabpanel"
+                      tabIndex={gripmTab === 'product' ? 0 : -1}
                       onClick={() => setGripmTab('product')}
+                      onKeyDown={(e) => handleGripmTabKeyDown(e, 0)}
                       className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-3 sm:px-2.5 sm:py-1 rounded-md sm:rounded border sm:border-0 transition-colors cursor-pointer text-center ${
                         gripmTab === 'product'
                           ? 'border-hairline-strong bg-surface-2 text-ink-primary font-medium'
@@ -117,10 +135,14 @@ export function SelectedWorkSection() {
                       Board
                     </button>
                     <button
+                      id="gripm-tab-arch"
                       type="button"
                       role="tab"
                       aria-selected={gripmTab === 'arch'}
+                      aria-controls="gripm-tabpanel"
+                      tabIndex={gripmTab === 'arch' ? 0 : -1}
                       onClick={() => setGripmTab('arch')}
+                      onKeyDown={(e) => handleGripmTabKeyDown(e, 1)}
                       className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-3 sm:px-2.5 sm:py-1 rounded-md sm:rounded border sm:border-0 transition-colors cursor-pointer text-center ${
                         gripmTab === 'arch'
                           ? 'border-hairline-strong bg-surface-2 text-ink-primary font-medium'
@@ -130,10 +152,14 @@ export function SelectedWorkSection() {
                       MCP
                     </button>
                     <button
+                      id="gripm-tab-playbook"
                       type="button"
                       role="tab"
                       aria-selected={gripmTab === 'playbook'}
+                      aria-controls="gripm-tabpanel"
+                      tabIndex={gripmTab === 'playbook' ? 0 : -1}
                       onClick={() => setGripmTab('playbook')}
+                      onKeyDown={(e) => handleGripmTabKeyDown(e, 2)}
                       className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-3 sm:px-2.5 sm:py-1 rounded-md sm:rounded border sm:border-0 transition-colors cursor-pointer text-center ${
                         gripmTab === 'playbook'
                           ? 'border-hairline-strong bg-surface-2 text-ink-primary font-medium'
@@ -164,10 +190,11 @@ export function SelectedWorkSection() {
                 {gripmTab === 'playbook' ? dict.gripm.playbookDesc : dict.gripm.boardDesc}
               </p>
 
+              <div id="gripm-tabpanel" role="tabpanel" aria-labelledby={`gripm-tab-${gripmTab}`}>
               {gripmTab === 'product' ? (
                 <div className="mt-5 rounded-lg border border-hairline-strong overflow-hidden bg-[#0c0e14]">
                   <Image
-                    src="/images/projects/gripm-board.png"
+                    src={lang === 'en' ? '/images/projects/gripm-board-en.png' : '/images/projects/gripm-board.png'}
                     alt={gripm.previewImage?.alt[lang] ?? 'gripm workspace'}
                     width={1200}
                     height={750}
@@ -185,7 +212,7 @@ export function SelectedWorkSection() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setGripmLayerIdx(idx)}
-                          className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                          className={`min-h-[44px] p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                             active
                               ? 'border-accent-border bg-accent-subtle'
                               : 'border-hairline bg-canvas hover:border-hairline-strong'
@@ -194,7 +221,7 @@ export function SelectedWorkSection() {
                           <div className="font-mono text-xs font-medium text-ink-primary">
                             0{idx + 1} · {layer.title}
                           </div>
-                          <div className="font-mono text-[11px] text-ink-muted mt-0.5 truncate">
+                          <div className="font-mono text-xs sm:text-[11px] text-ink-muted mt-0.5 truncate">
                             {layer.sub}
                           </div>
                         </button>
@@ -202,7 +229,7 @@ export function SelectedWorkSection() {
                     })}
                   </div>
                   <div className="p-3.5 rounded-lg border border-hairline bg-canvas">
-                    <p className="font-mono text-[11px] text-ink-primary mb-1">
+                    <p className="font-mono text-xs sm:text-[11px] text-ink-primary mb-1">
                       {activeGripmLayer.title} · {activeGripmLayer.sub}
                     </p>
                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
@@ -225,11 +252,12 @@ export function SelectedWorkSection() {
                       </p>
                     </div>
                   ))}
-                  <p className="font-mono text-[11px] text-ink-muted pt-1">
+                  <p className="font-mono text-xs sm:text-[11px] text-ink-muted pt-1">
                     {dict.gripm.playbookMeta}
                   </p>
                 </div>
               )}
+              </div>
             </div>
 
             <div className="px-5 sm:px-6 py-3.5 border-t border-hairline bg-canvas/60 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
@@ -432,15 +460,7 @@ export function SelectedWorkSection() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs sm:text-[11px] text-ink-muted pt-2.5 border-t border-hairline">
               <span>React · TypeScript · IndexedDB · BYO-Cloud</span>
-              <a
-                href="https://github.com/pablojavierrodriguez/dom-personalfinances"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-ink-secondary hover:text-ink-primary transition-colors shrink-0"
-              >
-                <span>GitHub</span>
-                <ArrowUpRightIcon size={11} />
-              </a>
+              <span className="text-ink-secondary shrink-0">{dict.dom.status}</span>
             </div>
           </article>
 
