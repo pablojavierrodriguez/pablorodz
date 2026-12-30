@@ -31,6 +31,9 @@ function getArgentinaTime(): string {
 }
 
 export function SiteSpecsTrigger() {
+  const { lang } = useLanguage()
+  const dict = getDictionary(lang).specs
+
   return (
     <button
       type="button"
@@ -38,7 +41,7 @@ export function SiteSpecsTrigger() {
       className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
     >
       <span className="w-1.5 h-1.5 rounded-full bg-positive" />
-      <span>Site Specs</span>
+      <span>{dict.title}</span>
     </button>
   )
 }
@@ -115,9 +118,9 @@ export function SiteSpecsModal() {
   const navDict = getDictionary(lang).nav
 
   const rows = [
-    { label: 'Framework', value: `Next.js ${nextVersion} · React ${reactVersion}` },
+    { label: dict.frameworkLabel, value: `Next.js ${nextVersion} · React ${reactVersion}` },
     { label: dict.languageLabel, value: 'TypeScript 5 (Strict)' },
-    { label: 'Design System', value: 'Tailwind CSS v4 · IBM Plex' },
+    { label: dict.designSystemLabel, value: 'Tailwind CSS v4 · IBM Plex' },
     { label: dict.activeThemeLabel, value: theme === 'light' ? navDict.themeLight : navDict.themeDark },
     {
       label: dict.versionLabel,
@@ -162,7 +165,7 @@ export function SiteSpecsModal() {
           <div className="flex items-center gap-2 font-mono text-xs">
             <span className="w-2 h-2 rounded-full bg-positive" />
             <span className="font-semibold text-ink-primary">/{profile.handle}</span>
-            <span className="text-ink-muted">· Site Specs</span>
+            <span className="text-ink-muted">· {dict.title}</span>
           </div>
           <button
             ref={closeBtnRef}

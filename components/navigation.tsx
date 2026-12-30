@@ -80,11 +80,13 @@ export function Navigation() {
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('pablorodz:open-palette', onOtherModalOpen)
     window.addEventListener('pablorodz:open-xray', onOtherModalOpen)
+    window.addEventListener('pablorodz:open-specs', onOtherModalOpen)
     handleScroll()
     return () => {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('pablorodz:open-palette', onOtherModalOpen)
       window.removeEventListener('pablorodz:open-xray', onOtherModalOpen)
+      window.removeEventListener('pablorodz:open-specs', onOtherModalOpen)
     }
   }, [])
 

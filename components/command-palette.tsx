@@ -368,7 +368,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-black/60 backdrop-blur-sm"
       onClick={closePalette}
       role="dialog"
       aria-modal="true"
@@ -376,7 +376,7 @@ export function CommandPalette() {
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-lg rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
+        className="w-full max-w-xl rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-hairline bg-canvas/60">
@@ -407,7 +407,7 @@ export function CommandPalette() {
           </button>
         </div>
 
-        <div id="cmd-palette-list" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
+        <div id="cmd-palette-list" role="listbox" className="max-h-[343px] sm:max-h-[441px] overflow-y-auto p-2 scroll-py-2">
           {filtered.length === 0 ? (
             <p className="py-8 text-center font-mono text-xs text-ink-muted">
               {dict.noResults}
@@ -429,6 +429,7 @@ export function CommandPalette() {
                         key={item.id}
                         id={`cmd-opt-${item.id}`}
                         role="option"
+                        tabIndex={-1}
                         aria-selected={isSelected}
                         type="button"
                         onMouseEnter={() => setSelectedIndex(idx)}
@@ -440,11 +441,11 @@ export function CommandPalette() {
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-medium text-ink-primary truncate">
+                          <p className="text-xs font-medium text-ink-primary leading-snug">
                             {item.title}
                           </p>
                           {item.subtitle && (
-                            <p className="font-mono text-[11px] text-ink-muted truncate mt-0.5">
+                            <p className="font-mono text-[11px] text-ink-muted leading-snug mt-0.5">
                               {item.subtitle}
                             </p>
                           )}
