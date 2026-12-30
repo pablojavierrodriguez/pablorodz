@@ -112,9 +112,9 @@ export function ProductXRayModal() {
               type="button"
               onClick={handleClose}
               aria-label={dict.close}
-              className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
+              className="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
             >
-              <CloseIcon size={16} />
+              <CloseIcon size={17} />
             </button>
           </div>
 
@@ -122,7 +122,7 @@ export function ProductXRayModal() {
             <div
               role="tablist"
               aria-label={dict.dialogLabel}
-              className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-md border border-hairline bg-canvas p-0.5 font-mono text-[11px]"
+              className="grid grid-cols-3 gap-2 sm:gap-0 sm:inline-flex w-full sm:w-auto sm:rounded-md sm:border sm:border-hairline sm:bg-canvas sm:p-0.5 font-mono text-xs sm:text-[11px]"
             >
               {PRODUCT_IDS.map((pid) => {
                 const isSelected = pid === activeId
@@ -133,10 +133,10 @@ export function ProductXRayModal() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(pid)}
-                    className={`px-2.5 py-2 sm:py-1 rounded transition-colors cursor-pointer text-center ${
+                    className={`min-h-[44px] sm:min-h-0 px-2.5 sm:py-1 rounded-md sm:rounded border sm:border-0 transition-colors cursor-pointer text-center ${
                       isSelected
-                        ? 'bg-surface-2 text-ink-primary font-medium'
-                        : 'text-ink-muted hover:text-ink-primary'
+                        ? 'border-hairline-strong bg-surface-2 text-ink-primary font-medium'
+                        : 'border-hairline bg-canvas sm:bg-transparent text-ink-muted hover:text-ink-primary'
                     }`}
                   >
                     {dict.products[pid].name}

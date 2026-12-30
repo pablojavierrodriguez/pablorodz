@@ -99,7 +99,7 @@ export function Navigation() {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
           }}
-          className="inline-flex items-center font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
+          className="inline-flex items-center min-h-[44px] sm:min-h-0 font-mono text-sm font-medium text-ink-primary hover:text-accent transition-colors cursor-pointer"
           aria-label={dict.home}
         >
           <span>/{profile.handle}</span>
@@ -126,7 +126,7 @@ export function Navigation() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <CommandPaletteTrigger />
           <a
             href={cvHref}
@@ -146,7 +146,7 @@ export function Navigation() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
             aria-label={mobileMenuOpen ? dict.closeMenu : dict.openMenu}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
           </button>

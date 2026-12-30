@@ -33,7 +33,7 @@ export function SiteSpecsTrigger() {
     <button
       type="button"
       onClick={openSiteSpecs}
-      className="inline-flex items-center gap-1.5 py-1.5 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
     >
       <span className="w-1.5 h-1.5 rounded-full bg-positive" />
       <span>Site Specs</span>
@@ -161,7 +161,7 @@ export function SiteSpecsModal() {
             type="button"
             onClick={handleClose}
             aria-label={dict.close}
-            className="inline-flex items-center justify-center w-9 h-9 sm:w-7 sm:h-7 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-7 sm:h-7 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
           >
             <CloseIcon size={15} />
           </button>

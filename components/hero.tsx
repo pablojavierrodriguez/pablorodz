@@ -115,7 +115,7 @@ export function Hero() {
               <p className="text-sm font-medium text-ink-primary leading-tight">
                 {profile.name}
               </p>
-              <p className="font-mono text-[11px] text-ink-muted mt-0.5">
+              <p className="font-mono text-xs sm:text-[11px] text-ink-muted mt-0.5">
                 {dict.roleLine}
               </p>
             </div>
