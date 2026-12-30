@@ -187,7 +187,7 @@ export function CommandPalette() {
       {
         id: 'nav-gripm',
         title: a.navGripm,
-        subtitle: '@gripm/board · MCP & local-first workspace',
+        subtitle: a.navGripmSub,
         group: 'navigation',
         keywords: ['gripm', 'mcp', 'open source', 'npm', 'board'],
       },
@@ -385,6 +385,7 @@ export function CommandPalette() {
             ref={inputRef}
             type="text"
             role="combobox"
+            aria-autocomplete="list"
             aria-expanded={true}
             aria-controls="cmd-palette-list"
             aria-activedescendant={activeOptionId}

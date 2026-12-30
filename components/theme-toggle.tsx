@@ -3,22 +3,18 @@
 import { useSyncExternalStore } from 'react'
 import { useTheme } from '@/lib/theme-context'
 import { useLanguage } from '@/lib/language-context'
+import { getDictionary } from '@/lib/i18n'
 
 const emptySubscribe = () => () => {}
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
   const { lang } = useLanguage()
+  const dict = getDictionary(lang).palette.actions
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
   const isLight = mounted && theme === 'light'
-  const label = isLight
-    ? lang === 'es'
-      ? 'Cambiar a tema oscuro'
-      : 'Switch to dark theme'
-    : lang === 'es'
-      ? 'Cambiar a tema claro'
-      : 'Switch to light theme'
+  const label = isLight ? dict.toDark : dict.toLight
 
   return (
     <button
