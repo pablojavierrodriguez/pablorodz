@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { useTheme } from '@/lib/theme-context'
 import { profile } from '@/lib/content'
+import pkg from '@/package.json'
 import { openSiteSpecs } from '@/components/site-specs-modal'
 import {
   ArrowRightIcon,
@@ -14,6 +15,7 @@ import {
   CopyIcon,
   SearchIcon,
 } from '@/components/icons'
+import { lockBodyScroll, handleFocusTrapKeyDown } from '@/lib/modal-utils'
 
 interface PaletteAction {
   id: string
@@ -41,7 +43,7 @@ export function CommandPaletteTrigger() {
       onClick={openCommandPalette}
       aria-label={dict.triggerAria}
       title={dict.triggerTitle}
-      className="inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer font-mono text-[11px]"
+      className="inline-flex items-center justify-center gap-2 h-11 min-w-11 sm:h-8 sm:min-w-0 px-2.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer font-mono text-xs sm:text-[11px]"
     >
       <SearchIcon size={13} className="text-ink-muted shrink-0" />
       <span className="hidden lg:inline text-ink-muted">{dict.search}</span>
@@ -61,6 +63,7 @@ export function CommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
 
+  const dialogRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
@@ -151,11 +154,17 @@ export function CommandPalette() {
       if (!previousFocusRef.current) {
         previousFocusRef.current = document.activeElement as HTMLElement | null
       }
-      const prevOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
+      const unlock = lockBodyScroll()
       requestAnimationFrame(() => inputRef.current?.focus())
+
+      const onTrapKeyDown = (e: KeyboardEvent) => {
+        handleFocusTrapKeyDown(e, dialogRef.current)
+      }
+      window.addEventListener('keydown', onTrapKeyDown)
+
       return () => {
-        document.body.style.overflow = prevOverflow
+        unlock()
+        window.removeEventListener('keydown', onTrapKeyDown)
         const prev = previousFocusRef.current
         previousFocusRef.current = null
         if (prev && typeof prev.focus === 'function') {
@@ -178,7 +187,7 @@ export function CommandPalette() {
       {
         id: 'nav-gripm',
         title: a.navGripm,
-        subtitle: '@gripm/board · MCP & local-first workspace',
+        subtitle: a.navGripmSub,
         group: 'navigation',
         keywords: ['gripm', 'mcp', 'open source', 'npm', 'board'],
       },
@@ -229,7 +238,7 @@ export function CommandPalette() {
       {
         id: 'act-specs',
         title: a.openSpecs,
-        subtitle: 'Next.js 16.5 · TypeScript · IBM Plex',
+        subtitle: `Next.js ${pkg.dependencies.next.replace(/^[\^~]/, '').split('.').slice(0, 2).join('.')} · TypeScript · IBM Plex`,
         group: 'actions',
         keywords: ['specs', 'stack', 'tech', 'ficha', 'meta'],
       },
@@ -359,14 +368,15 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-black/60 backdrop-blur-sm"
       onClick={closePalette}
       role="dialog"
       aria-modal="true"
       aria-label={dict.dialogLabel}
     >
       <div
-        className="w-full max-w-lg rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
+        ref={dialogRef}
+        className="w-full max-w-xl rounded-lg border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-hairline bg-canvas/60">
@@ -375,6 +385,7 @@ export function CommandPalette() {
             ref={inputRef}
             type="text"
             role="combobox"
+            aria-autocomplete="list"
             aria-expanded={true}
             aria-controls="cmd-palette-list"
             aria-activedescendant={activeOptionId}
@@ -391,13 +402,13 @@ export function CommandPalette() {
             type="button"
             onClick={closePalette}
             aria-label={dict.close}
-            className="p-1 rounded text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-7 sm:h-7 rounded text-ink-muted hover:text-ink-primary transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon size={14} />
           </button>
         </div>
 
-        <div id="cmd-palette-list" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
+        <div id="cmd-palette-list" role="listbox" className="max-h-[343px] sm:max-h-[441px] overflow-y-auto p-2 scroll-py-2">
           {filtered.length === 0 ? (
             <p className="py-8 text-center font-mono text-xs text-ink-muted">
               {dict.noResults}
@@ -419,6 +430,7 @@ export function CommandPalette() {
                         key={item.id}
                         id={`cmd-opt-${item.id}`}
                         role="option"
+                        tabIndex={-1}
                         aria-selected={isSelected}
                         type="button"
                         onMouseEnter={() => setSelectedIndex(idx)}
@@ -430,11 +442,11 @@ export function CommandPalette() {
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-medium text-ink-primary truncate">
+                          <p className="text-xs font-medium text-ink-primary leading-snug">
                             {item.title}
                           </p>
                           {item.subtitle && (
-                            <p className="font-mono text-[11px] text-ink-muted truncate mt-0.5">
+                            <p className="font-mono text-[11px] text-ink-muted leading-snug mt-0.5">
                               {item.subtitle}
                             </p>
                           )}

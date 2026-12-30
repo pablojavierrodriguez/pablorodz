@@ -24,7 +24,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const siteUrl = getSiteUrl()
 const metaDescription =
-  'Solutions & Product Architect. Solution architectures, System of Record boundaries, event-driven workflows, and production-ready B2B & open-source software (gripm).'
+  'Solutions & Product Architect. System of Record boundaries, event-driven workflows, and production-ready B2B & open-source software (gripm).'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -71,8 +71,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${profile.name} · Solutions & Product Architect`,
     description: metaDescription,
-    creator: '@pablitorodz',
-    site: '@pablitorodz',
   },
   robots: {
     index: true,
@@ -114,8 +112,6 @@ const jsonLd = {
       sameAs: [
         profile.links.github,
         profile.links.linkedin,
-        profile.links.x,
-        profile.links.instagram,
       ],
       worksFor: {
         '@type': 'Organization',

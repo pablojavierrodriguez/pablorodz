@@ -1,130 +1,87 @@
-# /pablorodz — Personal Site
+# /pablorodz - Personal Site
 
-> **Profile summary and contact page for Pablo Javier Rodríguez (Solutions Architect & Digital Products Builder).**
+> **Solutions & Product Architect profile, shipped software blueprints, and direct contact for Pablo Javier Rodríguez.**
 
-[![Production Website](https://img.shields.io/badge/Live_Site-pablorodz.vercel.app-emerald?style=for-the-badge&logo=vercel&logoColor=white)](https://pablorodz.vercel.app)
-[![Release](https://img.shields.io/badge/release-v1.0.0-emerald?style=for-the-badge)](CHANGELOG.md)
+[![Production Website](https://img.shields.io/badge/Live_Site-pablorodz.vercel.app-111114?style=for-the-badge&logo=vercel&logoColor=white)](https://pablorodz.vercel.app)
+[![Release](https://img.shields.io/badge/release-v1.1.0-047857?style=for-the-badge)](CHANGELOG.md)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-pablorodz-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pablojavierrodriguez/pablorodz)
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=nextdotjs)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-black?logo=nextdotjs)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3-61dafb?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](LICENSE)
 
-🌐 **Live Production Application:** [https://pablorodz.vercel.app](https://pablorodz.vercel.app)  
-📦 **Source Repository:** [https://github.com/pablojavierrodriguez/pablorodz](https://github.com/pablojavierrodriguez/pablorodz)
+- **Live Production:** [https://pablorodz.vercel.app](https://pablorodz.vercel.app)
+- **Source Repository:** [https://github.com/pablojavierrodriguez/pablorodz](https://github.com/pablojavierrodriguez/pablorodz)
 
 ---
 
-## 🏛️ Architectural Overview
+## Overview
 
-This repository hosts the personal site for **Pablo Javier Rodríguez**: a concise profile summary, the systems he builds, and a direct way to get in touch.
+Personal portfolio and architecture profile for **Pablo Javier Rodríguez** (`Solutions & Product Architect`), built with a monochrome, mobile-first interface and only 4 runtime dependencies.
 
 ### Key Capabilities
 
-- **Profile Summary:** Editorial hero with an interactive snapshot of current scope, previous role, and active products.
-- **Systems Index:** A curated, interactive index of public open-source tools ([`gripm`](https://github.com/pablojavierrodriguez/gripm), [`gripm-playbook`](https://github.com/pablojavierrodriguez/gripm-playbook)), private enterprise systems (`c3admin`), and incubating projects (`DOM`).
-- **Dual-Lens Toggle:** Allows visitors to view every system from either a **Product Lens** (value proposition, operational impact, and live demo) or an **Architecture Lens** (system topology schematic, full tech stack, and protocol contracts).
-- **Experience Timeline:** Six roles from the 2026 CV, with dates and outcome metrics taken from the source document.
-- **Engineering & Product Principles:** Three business stages and four one-line principles.
-- **Native Bilingual i18n (ES / EN):** Automatic browser language detection with persistent client toggle and Spanish fallback.
-- **Live Dynamic Telemetry:** Real-time GitHub stars and npm download metrics aggregated via edge endpoint (`/api/live-stats`) with stale-while-revalidate caching and graceful resilience fallbacks.
-- **Single Source of Truth (`lib/content.ts`):** All professional data, project specifications, career roles, and credentials are decoupled from the presentation layer.
+- **Selected Work & Architecture Cases:** Interactive showcase for [`gripm`](https://github.com/pablojavierrodriguez/gripm) (`@gripm/board` + `@gripm/playbook` with localized EN/ES board screenshots and `Board`, `MCP`, and `Playbook` views), enterprise System of Record reference pattern & OSS architecture nodes, `DOM`, and `c3admin`.
+- **Product X-Ray Modal:** Conceptual solution architecture layers, operational signals, core architectural decisions, declared trade-offs, and documented ADRs for `gripm`, `DOM`, and `c3admin`.
+- **Experience Timeline:** Chronological career trajectory across Personal (ex Telecom Argentina) and Cablevisión - Fibertel, with scannable chronological outcome pills, an active indicator on the ongoing role, expandable role context, and 6 curated certifications aligned with the downloadable CVs.
+- **Harvard 1-Page CVs (EN / ES):** Ready-to-download bilingual PDF resumes in `public/cv/` accessible from the desktop header, Hero, mobile menu dock, `Cmd+K`, and Contact.
+- **Native Bilingual i18n (EN / ES):** Structured JSON dictionaries (`locales/en.json`, `locales/es.json`), SSR language negotiation via `proxy.ts` with `'en'` fallback, and instant client toggle.
+- **Live Release Telemetry (`/api/live-stats`):** Real-time GitHub release and npm version lookups for public repos with 1-hour live caching, 60-second fallback TTL, `404` validation for unknown IDs, and clean fallbacks for private repos.
+- **Accessibility & Command Palette:** `Cmd+K` quick actions, localized `SkipLink`, reference-counted `lockBodyScroll`, keyboard focus trapping across all dialogs and the mobile menu overlay, and `ArrowLeft`/`ArrowRight` tablist navigation.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology | Details |
 |---|---|---|
-| **Framework** | Next.js 16.4 | App Router with Turbopack, Partial Prerendering & Cache Components |
-| **UI Library** | React 19.3 + TypeScript 5 | Strict types, modular component topology |
-| **Styling** | Tailwind CSS v4 | CSS variables, responsive design, dark-mode-first aesthetic |
-| **Icons** | Lucide React | Tree-shaken SVG iconography |
-| **Typography** | Geist Sans & Geist Mono | Variable font families via `next/font` |
-| **i18n** | Custom React 19 Context | `useSyncExternalStore` persistent state, `?lang=en\|es` query parameter support |
-| **Hosting** | Vercel Edge Network | Serverless runtime for dynamic live telemetry & edge caching |
+| **Framework** | Next.js 16.5 | App Router, Turbopack, Cache Components |
+| **UI Library** | React 19.3 + TypeScript 5 | Strict typing, 4 runtime dependencies |
+| **Styling** | Tailwind CSS v4 | Semantic monochrome tokens, dark & light themes |
+| **Icons** | Custom inline SVG | 15 tree-shaken inline icons (`components/icons.tsx`) |
+| **Typography** | IBM Plex Sans & IBM Plex Mono | Self-hosted via `next/font/google` |
+| **i18n** | `locales/*.json` + `proxy.ts` | SSR header/cookie negotiation + `useSyncExternalStore` |
+| **Testing & CI** | `node:test` + GitHub Actions | Zero-deps unit tests (`tests/unit.test.mjs`) + `@gripm/playbook verify` |
+| **Hosting** | Vercel | Production on `main`, preview deployments on `dev` |
 
 ---
 
-## 🌐 Hosting & Deployment Architecture
-
-```
-                    ┌────────────────────────────────────────────────────────┐
-                    │       https://github.com/pablojavierrodriguez/pablorodz │
-                    │                     (Source Repository)                │
-                    └───────────────────────────┬────────────────────────────┘
-                                                │
-                                                ▼  Continuous Deployment (main)
-                    ┌────────────────────────────────────────────────────────┐
-                    │             https://pablorodz.vercel.app               │
-                    │               (Production Next.js 16)                  │
-                    ├───────────────────────────┬────────────────────────────┤
-                    │   Static Pre-rendered UI  │  Edge Serverless APIs      │
-                    │   - Profile & Systems     │  - /api/live-stats         │
-                    │   - Experience Timeline   │  - /opengraph-image        │
-                    │   - Bilingual UI          │  - /sitemap.xml            │
-                    └───────────────────────────┴────────────────────────────┘
-```
-
-- **Primary Production Environment:** Deployed on [Vercel](https://vercel.com) (`https://pablorodz.vercel.app`) with full serverless runtime support for dynamic edge API endpoints (`/api/live-stats`), dynamic OpenGraph generation (`/opengraph-image`, `/twitter-image`), and edge caching.
-- **Branch Strategy:**
-  - `main`: Production-ready, verified releases deployed directly to Vercel.
-  - `dev`: Active development and feature staging branch.
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Node.js `>= 20.0.0`
-- npm (or pnpm / yarn)
+- npm
 
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/pablojavierrodriguez/pablorodz.git
-   cd pablorodz
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm ci
-   ```
-
-3. Run the local development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Production Build & Test
+### Local Development
 
 ```bash
-# Compile optimized production bundle
-npm run build
+git clone https://github.com/pablojavierrodriguez/pablorodz.git
+cd pablorodz
+npm ci
+npm run dev
+```
 
-# Start local production server
-npm run start
+Open [http://localhost:3000](http://localhost:3000).
+
+### Verification & Production Build
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+npx -y @gripm/playbook verify
 ```
 
 ---
 
-## 🔒 Privacy & Architecture Notes
+## Author
 
-- **Sovereign Backlog:** The agile backlog managed via [Gripm](https://github.com/pablojavierrodriguez/gripm) is intentionally kept local-first and excluded from version control via `.gitignore` (`/backlog`, `.gripm`).
-- **Private Systems:** For proprietary enterprise projects (`c3admin`), the site displays public architectural blueprints, topology schemas, and verified outcomes without exposing proprietary codebases or private APIs.
-
----
-
-## 👤 Author
-
-**Pablo Javier Rodríguez**  
-*Solutions Architect & Digital Products Builder*
+**Pablo Javier Rodríguez**
+*Solutions & Product Architect*
 
 - **Website:** [https://pablorodz.vercel.app](https://pablorodz.vercel.app)
 - **GitHub:** [@pablojavierrodriguez](https://github.com/pablojavierrodriguez)
@@ -132,8 +89,6 @@ npm run start
 - **Email:** [pabjrodriguez@gmail.com](mailto:pabjrodriguez@gmail.com)
 - **Location:** Argentina (ART, UTC-3)
 
----
+## License
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+Available under the [MIT License](LICENSE).

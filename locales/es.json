@@ -3,22 +3,29 @@
     "home": "Inicio",
     "primaryNav": "Navegación principal",
     "work": "Trabajo",
-    "trajectory": "Recorrido",
+    "trajectory": "Experiencia",
     "contact": "Contacto",
     "cv": "CV",
     "cvTitle": "Descargar CV (PDF - 1 página)",
-    "downloadCv": "Descargar CV (PDF)",
+    "downloadCv": "CV (PDF)",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "skipToContent": "Saltar al contenido principal"
+    "skipToContent": "Saltar al contenido principal",
+    "themeLabel": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "langLabel": "Idioma",
+    "langSwitchValue": "ES -> EN",
+    "specsLabel": "Ficha Técnica"
   },
   "hero": {
-    "roleLine": "Arquitecto de Soluciones y Productos · Remoto (UTC-3)",
+    "roleLine": "Arquitecto de Soluciones y Productos · Remoto · ES/EN · Argentina (UTC-3)",
     "headline": "Diseño arquitecturas de soluciones y productos digitales listos para operar.",
     "subcopy": "Convierto problemas operativos complejos en flujos claros, contratos de integración sólidos y software en producción - uniendo criterio de producto, UX y arquitectura escalable.",
     "viewWork": "Ver trabajo",
-    "downloadCv": "Descargar CV (PDF)",
-    "emailCopied": "Email copiado"
+    "downloadCv": "CV (PDF)",
+    "emailCopied": "Email copiado",
+    "scrollCue": "01 / Trabajo"
   },
   "work": {
     "kicker": "01 / Trabajo",
@@ -78,7 +85,7 @@
     },
     "eam": {
       "kicker": "Integración y SoR",
-      "badge": "Caso aplicado",
+      "badge": "Patrón de referencia",
       "title": "Diseño de Integraciones y Sistemas de Registro",
       "desc": "Fronteras claras entre plataformas para operar sin escrituras duales ni bloqueos. Caso aplicado: desacoplar activos y mantenimiento (IBM MAS) de finanzas (SAP S/4HANA).",
       "nodes": [
@@ -136,7 +143,8 @@
     },
     "dom": {
       "badge": "Uso diario · Local-first PWA",
-      "desc": "App de finanzas personales sin suscripciones ni custodia: tus datos viven en tu dispositivo (con sync opcional a Supabase y bot de Telegram). Cargás gastos en una línea (\"café 2500 mp\") y ves tu proyección mensual antes de gastar."
+      "desc": "App de finanzas personales sin suscripciones ni custodia: tus datos viven en tu dispositivo (con sync opcional a Supabase y bot de Telegram). Cargás gastos en una línea (\"café 2500 mp\") y ves tu proyección mensual antes de gastar.",
+      "status": "Privado · MIT pronto"
     },
     "c3admin": {
       "badge": "En producción · Primer cliente activo",
@@ -146,7 +154,7 @@
   },
   "experience": {
     "kicker": "02 / Experiencia",
-    "title": "Trayectoria",
+    "title": "Experiencia",
     "credentialsPrefix": "Educación y certificaciones (UNLZ +",
     "degreeLabel": "Formación",
     "certificationsLabel": "Certificaciones"
@@ -159,7 +167,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "timezoneLabel": "Zona horaria",
-    "timezoneValue": "UTC-3 · Solapamiento horario completo con EE. UU. y Américas",
+    "timezoneValue": "Argentina (UTC-3) · ES/EN · Solapamiento con EE. UU. y Américas",
     "focusAreasHeader": "Roles y áreas de foco",
     "focusAreas": [
       {
@@ -184,9 +192,12 @@
     "label": "Inicio"
   },
   "specs": {
+    "title": "Ficha Técnica",
     "dialogLabel": "Ficha técnica del sitio",
     "close": "Cerrar",
+    "frameworkLabel": "Framework",
     "languageLabel": "Tipado",
+    "designSystemLabel": "Sistema de Diseño",
     "activeThemeLabel": "Tema activo",
     "versionLabel": "Release",
     "localTimeLabel": "Hora local",
@@ -203,6 +214,8 @@
     "diagramHeading": "Arquitectura Conceptual de Solución",
     "metricsHeading": "Señales Técnicas y Operativas",
     "decisionHeading": "Decisión Arquitectónica Clave",
+    "tradeoffHeading": "Trade-off Declarado",
+    "adrsHeading": "ADRs Documentados",
     "products": {
       "gripm": {
         "name": "gripm",
@@ -240,7 +253,9 @@
           { "value": "4", "label": "Familias de reglas mecánicas" },
           { "value": "100%", "label": "Offline en loopback local" }
         ],
-        "decision": "Las reglas en prosa son sugerencias; los exit codes son ley. Mantener el backlog en Git y aislar al agente de QA del que escribe código elimina el sesgo de confirmación sin sumar una base en la nube."
+        "decision": "Las reglas en prosa son sugerencias; los exit codes son ley. Mantener el backlog en Git y aislar al agente de QA del que escribe código elimina el sesgo de confirmación sin sumar una base en la nube.",
+        "tradeoff": "Markdown en Git da cero lock-in y diffs revisables, a cambio de no tener integridad referencial a nivel de formato (blocks/blocked_by) - volviendo al parser round-trip y a los hooks de sync la pieza más crítica.",
+        "adrs": ["ADR-0001 · Markdown SoR", "ADR-0003 · MCP stdio", "ADR-0004 · Daemon Loopback", "Playbook ADR-003 · Gates Anti-Gaming"]
       },
       "dom": {
         "name": "DOM",
@@ -278,7 +293,9 @@
           { "value": "4", "label": "Edge Functions (Telegram)" },
           { "value": "0ms", "label": "Latencia lectura/escritura local" }
         ],
-        "decision": "IndexedDB es el Sistema de Registro principal y la sincronización en nube funciona como outbox idempotente. En Modo Local el despacho de red se suspende en silencio, garantizando cero custodia y portabilidad total en JSON."
+        "decision": "IndexedDB es el Sistema de Registro principal y la sincronización en nube funciona como outbox idempotente. En Modo Local el despacho de red se suspende en silencio, garantizando cero custodia y portabilidad total en JSON.",
+        "tradeoff": "Persistir presupuestos en moneda base (ARS) y convertir al mostrar evita una migración disruptiva y mantiene paridad con las RPCs de Telegram, difiriendo presupuestos multimoneda como deuda registrada.",
+        "adrs": ["ADR-001 · Canales Externos", "ADR-002 · Motor Contable Multidivisa", "ADR-003 · Primitivos UI", "ADR-004 · CI Estático"]
       },
       "c3admin": {
         "name": "c3admin",
@@ -316,13 +333,15 @@
           { "value": "32", "label": "Suites de tests + Lighthouse CI" },
           { "value": "2", "label": "Destinos (PWA + Android)" }
         ],
-        "decision": "Los permisos se evalúan como capacidades granulares en UI y se hacen cumplir de forma independiente con Row-Level Security (RLS) en PostgreSQL, blindando el aislamiento entre tenants aunque se manipule el cliente."
+        "decision": "Los permisos se evalúan como capacidades granulares en UI y se hacen cumplir de forma independiente con Row-Level Security (RLS) en PostgreSQL, blindando el aislamiento entre tenants aunque se manipule el cliente.",
+        "tradeoff": "Delegar cada política RLS a public.has_permission() elimina bypasses por roles hardcodeados entre tenants, a cambio de mayor disciplina en migraciones y evitar joins directos a auth.users.",
+        "adrs": ["ADR-004 · Esquema Base", "ADR-006 · RBAC 2.0 y RLS", "ADR-009 · Capa React Query", "ADR-011 · Release Automation"]
       }
     }
   },
   "palette": {
-    "triggerAria": "Abrir paleta de comandos (Ctrl+K)",
-    "triggerTitle": "Paleta de comandos (Ctrl+K)",
+    "triggerAria": "Abrir paleta de comandos (Cmd+K)",
+    "triggerTitle": "Paleta de comandos (Cmd+K)",
     "search": "Buscar",
     "dialogLabel": "Paleta de comandos",
     "placeholder": "Escribí un comando o sección...",
@@ -339,7 +358,8 @@
       "navWork": "Ir a Trabajo Seleccionado",
       "navWorkSub": "Casos de arquitectura y gripm",
       "navGripm": "Ir a gripm",
-      "navExperience": "Ir a Recorrido",
+      "navGripmSub": "@gripm/board · MCP y workspace local-first",
+      "navExperience": "Ir a Experiencia",
       "navExperienceSub": "Experiencia y credenciales",
       "navContact": "Ir a Contacto",
       "toLight": "Cambiar a tema claro (Light)",
@@ -348,7 +368,7 @@
       "switchLangBadge": "ES → EN",
       "cvEn": "Descargar CV en Inglés (PDF)",
       "cvEs": "Descargar CV en Español (PDF)",
-      "openSpecs": "Abrir Site Specs",
+      "openSpecs": "Abrir Ficha Técnica",
       "copyEmail": "Copiar email",
       "copiedEmail": "Email copiado al portapapeles"
     }

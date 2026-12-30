@@ -9,15 +9,24 @@ import { ArrowUpRightIcon, ChevronDownIcon, ChevronUpIcon } from '@/components/i
 export function ChronicleSection() {
   const { lang } = useLanguage()
   const dict = getDictionary(lang).experience
-  const [expandedId, setExpandedId] = useState<string | null>(experience[0]?.id ?? null)
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set())
   const [showCreds, setShowCreds] = useState(false)
 
+  const toggleExpanded = (id: string) => {
+    setExpandedIds((cur) => {
+      const next = new Set(cur)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
   return (
-    <section id="experience" className="py-16 sm:py-20 border-b border-hairline scroll-mt-16 bg-canvas">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section id="experience" className="py-16 sm:py-20 border-b border-hairline scroll-mt-14 sm:scroll-mt-16 bg-canvas">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+        <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
+            <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
               {dict.kicker}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
@@ -29,70 +38,85 @@ export function ChronicleSection() {
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors self-start sm:self-end shrink-0"
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors shrink-0"
           >
             <span>LinkedIn</span>
             <ArrowUpRightIcon size={13} />
           </a>
         </div>
 
-        {/* Clean Expandable Rows */}
+        {/* Scannable Outcomes + Expand for Context */}
         <div className="border-t border-hairline divide-y divide-hairline">
           {experience.map((entry) => {
-            const isOpen = expandedId === entry.id
+            const isOpen = expandedIds.has(entry.id)
             return (
               <div key={entry.id}>
                 <button
                   type="button"
-                  onClick={() => setExpandedId((cur) => (cur === entry.id ? null : entry.id))}
+                  onClick={() => toggleExpanded(entry.id)}
                   aria-expanded={isOpen}
-                  className="w-full py-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 hover:bg-surface-1/50 transition-colors cursor-pointer px-2 -mx-2 rounded-md group"
+                  className="w-full py-4 text-left flex items-start justify-between gap-3 hover:bg-surface-1/50 transition-colors cursor-pointer px-2 -mx-2 rounded-md group"
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
-                    <span className="font-mono text-xs text-ink-muted tabular-nums w-36 shrink-0">
-                      {entry.period[lang]}
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-x-4 gap-y-1 min-w-0 flex-1">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted tabular-nums sm:w-40 shrink-0">
+                      {entry.isCurrent && (
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-positive shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{entry.period[lang]}</span>
                     </span>
-                    <span className="text-sm font-medium text-ink-primary group-hover:text-accent transition-colors">
-                      {entry.title[lang]}
-                    </span>
-                    <span className="font-mono text-xs text-ink-muted">
-                      · {entry.company}
-                    </span>
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 gap-y-0.5">
+                        <span className="text-sm font-medium text-ink-primary group-hover:text-accent transition-colors leading-snug">
+                          {entry.title[lang]}
+                        </span>
+                        <span className="font-mono text-xs text-ink-muted">
+                          <span className="hidden sm:inline">· </span>
+                          {entry.company}
+                        </span>
+                      </div>
+
+                      {entry.outcomes && entry.outcomes.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {entry.outcomes.map((outcome) => {
+                            const mobileText =
+                              lang === 'es'
+                                ? (outcome.shortEs ?? outcome.es)
+                                : (outcome.shortEn ?? outcome.en)
+                            return (
+                              <span
+                                key={outcome.en}
+                                className="px-2 py-0.5 rounded bg-surface-1 border border-hairline font-mono text-xs sm:text-[11px] text-ink-secondary tabular-nums leading-snug"
+                              >
+                                {outcome.shortEs || outcome.shortEn ? (
+                                  <>
+                                    <span className="sm:hidden">{mobileText}</span>
+                                    <span className="hidden sm:inline">{outcome[lang]}</span>
+                                  </>
+                                ) : (
+                                  outcome[lang]
+                                )}
+                              </span>
+                            )
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  <span className="text-ink-muted shrink-0 self-end sm:self-center">
-                    {isOpen ? <ChevronUpIcon size={14} /> : <ChevronDownIcon size={14} />}
+                  <span className="text-ink-muted shrink-0 mt-0.5">
+                    {isOpen ? <ChevronUpIcon size={15} /> : <ChevronDownIcon size={15} />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pb-5 pt-1 sm:pl-[156px] space-y-3">
+                  <div className="pb-4 pt-0.5 sm:pl-[176px]">
                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-2xl">
                       {entry.summary[lang]}
                     </p>
-                    {entry.companyUrl && (
-                      <a
-                        href={entry.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted hover:text-ink-primary transition-colors"
-                      >
-                        <span>{entry.company}</span>
-                        <ArrowUpRightIcon size={11} />
-                      </a>
-                    )}
-                    {entry.outcomes && entry.outcomes.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {entry.outcomes.map((outcome) => (
-                          <span
-                            key={outcome.en}
-                            className="text-[11px] font-mono tabular-nums px-2.5 py-1 rounded-md bg-surface-1 text-ink-primary border border-hairline"
-                          >
-                            {outcome[lang]}
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 )}
               </div>
@@ -106,7 +130,7 @@ export function ChronicleSection() {
             type="button"
             onClick={() => setShowCreds((prev) => !prev)}
             aria-expanded={showCreds}
-            className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 font-mono text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
           >
             <span>
               {dict.credentialsPrefix} {education.certifications.length})
@@ -117,20 +141,20 @@ export function ChronicleSection() {
           {showCreds && (
             <div className="mt-4 p-5 rounded-xl border border-hairline bg-surface-1 grid sm:grid-cols-2 gap-6">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-2.5">
+                <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-2.5">
                   {dict.degreeLabel}
                 </p>
                 {education.degrees.map((d) => (
                   <div key={d.institution}>
                     <p className="text-xs font-medium text-ink-primary">{d.degree[lang]}</p>
-                    <p className="font-mono text-[11px] text-ink-secondary mt-0.5">
+                    <p className="font-mono text-xs sm:text-[11px] text-ink-secondary mt-0.5">
                       {d.institution} · {d.period}
                     </p>
                   </div>
                 ))}
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-2.5">
+                <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-2.5">
                   {dict.certificationsLabel}
                 </p>
                 <ul className="space-y-1.5">

@@ -51,14 +51,28 @@ export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
   },
   dom: {
     id: 'dom',
-    githubRepo: 'pablojavierrodriguez/dom-personalfinances',
     fallbackVersion: '0.29.3',
   },
   c3admin: {
     id: 'c3admin',
-    githubRepo: 'pablojavierrodriguez/c3admin',
     fallbackVersion: '0.17.0',
   },
+}
+
+export function getFallbackVersion(id: string): string {
+  return LIVE_PROJECT_SOURCES[id]?.fallbackVersion ?? '1.0.0'
+}
+
+export function isValidLiveProjectId(id: string): boolean {
+  return Boolean(LIVE_PROJECT_SOURCES[id]) || systems.some((s) => s.id === id)
+}
+
+export function hasAllPublicLiveStats(allStats: Record<string, ProjectLiveStats>): boolean {
+  const publicIds = Object.values(LIVE_PROJECT_SOURCES)
+    .filter((source) => Boolean(source.githubRepo || source.npmPackage))
+    .map((source) => source.id)
+
+  return publicIds.every((id) => Boolean(allStats[id]?.isLive))
 }
 
 /**
@@ -67,10 +81,16 @@ export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
 interface CacheEntry {
   data: ProjectLiveStats
   timestamp: number
+  ttl: number
 }
 
 const memoryCache = new Map<string, CacheEntry>()
-const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour
+const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour for live data
+const FALLBACK_TTL_MS = 60 * 1000 // 60 seconds when upstream failed
+
+export function clearLiveStatsCache(): void {
+  memoryCache.clear()
+}
 
 /**
  * Return curated fallback data extracted from lib/content.ts.
@@ -127,6 +147,9 @@ export function getAllFallbackStats(): Record<string, ProjectLiveStats> {
  * Fetch GitHub repository stars and forks with timeout and cache.
  */
 export async function fetchGitHubRepo(repo: string): Promise<{ stars: number; forks: number } | null> {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null
+
   try {
     const headers: Record<string, string> = {
       Accept: 'application/vnd.github+json',
@@ -136,16 +159,11 @@ export async function fetchGitHubRepo(repo: string): Promise<{ stars: number; fo
       headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
     }
 
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
-    const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null
-
     const res = await fetch(`https://api.github.com/repos/${repo}`, {
       headers,
       next: { revalidate: 3600 },
       signal: controller?.signal,
     })
-
-    if (timeoutId) clearTimeout(timeoutId)
 
     if (!res.ok) {
       return null
@@ -158,6 +176,8 @@ export async function fetchGitHubRepo(repo: string): Promise<{ stars: number; fo
     }
   } catch {
     return null
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
   }
 }
 
@@ -171,26 +191,23 @@ export interface GitHubReleaseInfo {
  * Fetch latest release tag from GitHub releases or tags.
  */
 export async function fetchLatestRelease(repo: string): Promise<GitHubReleaseInfo | null> {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'pablorodz-portfolio/1.0',
+  }
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  }
+
+  // 1. Try releases/latest
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null
   try {
-    const headers: Record<string, string> = {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'pablorodz-portfolio/1.0',
-    }
-    if (process.env.GITHUB_TOKEN) {
-      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-    }
-
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
-    const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null
-
-    // 1. Try releases/latest
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers,
       next: { revalidate: 3600 },
       signal: controller?.signal,
     })
-
-    if (timeoutId) clearTimeout(timeoutId)
 
     if (res.ok) {
       const data = await res.json()
@@ -202,18 +219,21 @@ export async function fetchLatestRelease(repo: string): Promise<GitHubReleaseInf
         }
       }
     }
+  } catch {
+    // Fall through to tags lookup
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
+  }
 
-    // 2. Fallback: query tags list
-    const tagsController = typeof AbortController !== 'undefined' ? new AbortController() : null
-    const tagsTimeout = tagsController ? setTimeout(() => tagsController.abort(), 4000) : null
-
+  // 2. Fallback: query tags list
+  const tagsController = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const tagsTimeout = tagsController ? setTimeout(() => tagsController.abort(), 4000) : null
+  try {
     const tagsRes = await fetch(`https://api.github.com/repos/${repo}/tags`, {
       headers,
       next: { revalidate: 3600 },
       signal: tagsController?.signal,
     })
-
-    if (tagsTimeout) clearTimeout(tagsTimeout)
 
     if (tagsRes.ok) {
       const tags = await tagsRes.json()
@@ -230,6 +250,8 @@ export async function fetchLatestRelease(repo: string): Promise<GitHubReleaseInf
     return null
   } catch {
     return null
+  } finally {
+    if (tagsTimeout) clearTimeout(tagsTimeout)
   }
 }
 
@@ -237,10 +259,10 @@ export async function fetchLatestRelease(repo: string): Promise<GitHubReleaseInf
  * Fetch latest version from NPM registry.
  */
 export async function fetchNpmLatestVersion(packageName: string): Promise<string | null> {
-  try {
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
-    const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null
 
+  try {
     // NPM scoped package URLs work cleanly with raw path or encoded slash
     const url = `https://registry.npmjs.org/${packageName}/latest`
 
@@ -252,8 +274,6 @@ export async function fetchNpmLatestVersion(packageName: string): Promise<string
       signal: controller?.signal,
     })
 
-    if (timeoutId) clearTimeout(timeoutId)
-
     if (!res.ok) {
       return null
     }
@@ -262,6 +282,8 @@ export async function fetchNpmLatestVersion(packageName: string): Promise<string
     return typeof data?.version === 'string' ? data.version : null
   } catch {
     return null
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
   }
 }
 
@@ -278,7 +300,7 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
 
   // Check memory cache
   const cached = memoryCache.get(id)
-  if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+  if (cached && Date.now() - cached.timestamp < cached.ttl) {
     return cached.data
   }
 
@@ -324,7 +346,11 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
       sourceUrls: fallback.sourceUrls,
     }
 
-    memoryCache.set(id, { data: liveStats, timestamp: Date.now() })
+    memoryCache.set(id, {
+      data: liveStats,
+      timestamp: Date.now(),
+      ttl: hasLiveData ? CACHE_TTL_MS : FALLBACK_TTL_MS,
+    })
     return liveStats
   } catch (error) {
     console.warn(`[live-stats] Error fetching stats for ${id}, using fallback:`, error)

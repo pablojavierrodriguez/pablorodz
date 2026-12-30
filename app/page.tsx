@@ -1,4 +1,5 @@
 import { Navigation } from '@/components/navigation'
+import { SkipLink } from '@/components/skip-link'
 import { Hero } from '@/components/hero'
 import { SelectedWorkSection } from '@/components/selected-work-section'
 import { ChronicleSection } from '@/components/chronicle-section'
@@ -13,12 +14,7 @@ import { ConsoleEasterEgg } from '@/components/console-easter-egg'
 export default function Home() {
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-3 focus:py-2 focus:rounded-md focus:bg-inverse focus:text-ink-inverse focus:font-mono focus:text-xs"
-      >
-        Skip to main content
-      </a>
+      <SkipLink />
       <Navigation />
       <main id="main-content" className="flex-1">
         <Hero />

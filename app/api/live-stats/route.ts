@@ -1,23 +1,47 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { getAllProjectsLiveStats, getProjectLiveStats, getAllFallbackStats } from '@/lib/live-stats'
+import {
+  getAllProjectsLiveStats,
+  getProjectLiveStats,
+  getAllFallbackStats,
+  getFallbackStats,
+  isValidLiveProjectId,
+  hasAllPublicLiveStats,
+} from '@/lib/live-stats'
 
 export async function GET(request: NextRequest) {
-  try {
-    const id = request.nextUrl.searchParams.get('id')
+  const id = request.nextUrl.searchParams.get('id')
 
-    if (id) {
+  try {
+    if (id !== null) {
+      if (!isValidLiveProjectId(id)) {
+        return NextResponse.json(
+          { error: 'Unknown project id' },
+          {
+            status: 404,
+            headers: {
+              'Cache-Control': 'no-store',
+            },
+          }
+        )
+      }
+
       const stats = await getProjectLiveStats(id)
       return NextResponse.json(stats, {
         headers: {
-          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+          'Cache-Control': stats.isLive
+            ? 'public, s-maxage=3600, stale-while-revalidate=86400'
+            : 'public, s-maxage=60, stale-while-revalidate=300',
         },
       })
     }
 
     const allStats = await getAllProjectsLiveStats()
+    const allPublicLive = hasAllPublicLiveStats(allStats)
     return NextResponse.json(allStats, {
       headers: {
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': allPublicLive
+          ? 'public, s-maxage=3600, stale-while-revalidate=86400'
+          : 'public, s-maxage=60, stale-while-revalidate=300',
       },
     })
   } catch (error: unknown) {
@@ -33,8 +57,8 @@ export async function GET(request: NextRequest) {
     }
 
     console.error('Error in /api/live-stats route handler:', error)
-    const fallbacks = getAllFallbackStats()
-    return NextResponse.json(fallbacks, {
+    const fallbackBody = id && isValidLiveProjectId(id) ? getFallbackStats(id) : getAllFallbackStats()
+    return NextResponse.json(fallbackBody, {
       status: 200,
       headers: {
         'Cache-Control': 'no-store',

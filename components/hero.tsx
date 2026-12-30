@@ -52,7 +52,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-hairline bg-canvas"
+      className="relative overflow-hidden min-h-[100svh] sm:min-h-0 flex flex-col justify-between pt-24 pb-6 sm:pt-36 sm:pb-24 border-b border-hairline bg-canvas"
     >
       {/* Subtle monochrome studio light */}
       <div
@@ -89,7 +89,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 w-full">
+      <div className="relative max-w-5xl mx-auto px-6 sm:px-8 w-full my-auto">
         <div className="max-w-3xl">
           <div className="flex items-center gap-3.5 mb-7">
             <div className="relative w-12 h-12 rounded-full overflow-hidden border border-hairline-strong shrink-0 group">
@@ -115,25 +115,41 @@ export function Hero() {
               <p className="text-sm font-medium text-ink-primary leading-tight">
                 {profile.name}
               </p>
-              <p className="font-mono text-[11px] text-ink-muted mt-0.5">
-                {dict.roleLine}
+              <p className="font-mono text-xs sm:text-[11px] text-ink-muted mt-0.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1.5 leading-snug">
+                {(() => {
+                  const [roleTitle, ...metaParts] = dict.roleLine.split(' · ')
+                  const metaLine = metaParts.join(' · ')
+                  return (
+                    <>
+                      <span className="whitespace-nowrap">{roleTitle}</span>
+                      {metaLine && (
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <span aria-hidden="true" className="hidden sm:inline">
+                            ·
+                          </span>
+                          <span>{metaLine}</span>
+                        </span>
+                      )}
+                    </>
+                  )
+                })()}
               </p>
             </div>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-ink-primary">
+          <h1 className="font-display text-[34px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.08] sm:leading-[1.1] text-ink-primary">
             {dict.headline}
           </h1>
 
-          <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-3xl">
+          <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.68] sm:leading-[1.7] max-w-3xl">
             {dict.subcopy}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-2.5">
+          <div className="mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <a
               href="#work"
               onClick={scrollToWork}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-inverse text-ink-inverse text-xs font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-4 rounded-md bg-inverse text-ink-inverse text-xs font-mono font-medium hover:opacity-90 transition-opacity cursor-pointer"
             >
               <span>{dict.viewWork}</span>
               <ArrowRightIcon size={13} />
@@ -142,7 +158,7 @@ export function Hero() {
             <a
               href={cvHref}
               download
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-4 rounded-md border border-hairline-strong bg-surface-1 text-ink-primary text-xs font-mono hover:bg-surface-2 transition-colors cursor-pointer"
             >
               <DownloadIcon size={13} />
               <span>{dict.downloadCv}</span>
@@ -151,7 +167,7 @@ export function Hero() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-md border border-hairline bg-transparent text-ink-secondary text-xs font-mono hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-3.5 rounded-md border border-hairline bg-transparent text-ink-secondary text-xs font-mono hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy"
             >
               {copiedEmail ? (
                 <>
@@ -167,6 +183,18 @@ export function Hero() {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Subtle bottom anchor on mobile full-viewport cover */}
+      <div className="relative sm:hidden max-w-5xl mx-auto px-6 w-full pt-4 flex justify-center">
+        <a
+          href="#work"
+          onClick={scrollToWork}
+          className="inline-flex items-center gap-2 min-h-[44px] px-3 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+        >
+          <span>{dict.scrollCue}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   )

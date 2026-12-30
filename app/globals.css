@@ -114,6 +114,11 @@
     cursor: default;
   }
 
+  a p,
+  button p {
+    cursor: inherit;
+  }
+
   .portrait-dark {
     opacity: 1;
   }

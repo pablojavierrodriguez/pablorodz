@@ -31,11 +31,11 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-16 sm:py-20 scroll-mt-16 bg-canvas">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+    <section id="contact" className="py-16 sm:py-20 scroll-mt-14 sm:scroll-mt-16 bg-canvas">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
         <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
+            <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
               {dict.kicker}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary tracking-tight">
@@ -46,11 +46,11 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-2 font-mono text-xs shrink-0">
             <a
               href={profile.cv.en}
               download
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 sm:py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
             >
               <DownloadIcon size={12} />
               <span>CV (EN · PDF)</span>
@@ -58,7 +58,7 @@ export function ContactSection() {
             <a
               href={profile.cv.es}
               download
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 sm:py-1.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors"
             >
               <DownloadIcon size={12} />
               <span>CV (ES · PDF)</span>
@@ -70,34 +70,35 @@ export function ContactSection() {
           {/* Left: Direct Channels (4 equal rows) */}
           <div className="lg:col-span-5 rounded-xl border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden flex flex-col">
             <div className="flex-1 flex flex-col justify-center px-5 py-4">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
+              <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
                 {dict.emailLabel}
               </p>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-2">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-ink-primary hover:text-accent transition-colors break-all"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs sm:text-sm text-ink-primary hover:text-accent transition-colors whitespace-nowrap min-w-0 truncate"
                 >
                   <MailIcon size={14} className="text-ink-muted shrink-0" />
-                  <span>{profile.email}</span>
+                  <span className="truncate">{profile.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline bg-canvas font-mono text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
+                  aria-label={copiedEmail ? dict.copied : `${dict.copy} ${profile.email}`}
+                  className="inline-flex items-center justify-center gap-1.5 w-11 h-11 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-md border border-hairline bg-canvas font-mono text-xs sm:text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
                 >
                   {copiedEmail ? (
-                    <CheckIcon size={12} className="text-positive" />
+                    <CheckIcon size={14} className="text-positive" />
                   ) : (
-                    <CopyIcon size={12} />
+                    <CopyIcon size={14} />
                   )}
-                  <span>{copiedEmail ? dict.copied : dict.copy}</span>
+                  <span className="hidden sm:inline">{copiedEmail ? dict.copied : dict.copy}</span>
                 </button>
               </div>
             </div>
 
             <div className="flex-1 flex flex-col justify-center px-5 py-4">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
+              <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
                 {dict.timezoneLabel}
               </p>
               <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary">
@@ -113,7 +114,7 @@ export function ContactSection() {
               className="flex-1 flex items-center justify-between gap-3 px-5 py-4 hover:bg-surface-2/60 transition-colors group"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
+                <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-1">
                   LinkedIn
                 </p>
                 <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary group-hover:text-accent transition-colors max-w-full">
@@ -121,7 +122,9 @@ export function ContactSection() {
                     size={14}
                     className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
                   />
-                  <span className="truncate">linkedin.com/in/pablojavierrodriguez</span>
+                  <span className="truncate">
+                    <span className="hidden sm:inline">linkedin.com</span>/in/pablojavierrodriguez
+                  </span>
                 </p>
               </div>
               <ArrowUpRightIcon
@@ -137,7 +140,7 @@ export function ContactSection() {
               className="flex-1 flex items-center justify-between gap-3 px-5 py-4 hover:bg-surface-2/60 transition-colors group"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mb-1">
+                <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-1">
                   GitHub
                 </p>
                 <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary group-hover:text-accent transition-colors max-w-full">
@@ -145,7 +148,9 @@ export function ContactSection() {
                     size={14}
                     className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
                   />
-                  <span className="truncate">github.com/pablojavierrodriguez</span>
+                  <span className="truncate">
+                    <span className="hidden sm:inline">github.com</span>/pablojavierrodriguez
+                  </span>
                 </p>
               </div>
               <ArrowUpRightIcon
@@ -158,7 +163,7 @@ export function ContactSection() {
           {/* Right: Where I fit best */}
           <div className="lg:col-span-7 rounded-xl border border-hairline-strong bg-surface-1 divide-y divide-hairline overflow-hidden flex flex-col">
             <div className="px-5 py-3 bg-canvas/60">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+              <p className="font-mono text-xs sm:text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                 {dict.focusAreasHeader}
               </p>
             </div>
