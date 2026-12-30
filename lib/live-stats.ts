@@ -51,14 +51,20 @@ export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
   },
   dom: {
     id: 'dom',
-    githubRepo: 'pablojavierrodriguez/dom-personalfinances',
     fallbackVersion: '0.29.3',
   },
   c3admin: {
     id: 'c3admin',
-    githubRepo: 'pablojavierrodriguez/c3admin',
     fallbackVersion: '0.17.0',
   },
+}
+
+export function getFallbackVersion(id: string): string {
+  return LIVE_PROJECT_SOURCES[id]?.fallbackVersion ?? '1.0.0'
+}
+
+export function isValidLiveProjectId(id: string): boolean {
+  return Boolean(LIVE_PROJECT_SOURCES[id]) || systems.some((s) => s.id === id)
 }
 
 /**
@@ -67,10 +73,16 @@ export const LIVE_PROJECT_SOURCES: Record<string, LiveProjectSource> = {
 interface CacheEntry {
   data: ProjectLiveStats
   timestamp: number
+  ttl: number
 }
 
 const memoryCache = new Map<string, CacheEntry>()
-const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour
+const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour for live data
+const FALLBACK_TTL_MS = 60 * 1000 // 60 seconds when upstream failed
+
+export function clearLiveStatsCache(): void {
+  memoryCache.clear()
+}
 
 /**
  * Return curated fallback data extracted from lib/content.ts.
@@ -278,7 +290,7 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
 
   // Check memory cache
   const cached = memoryCache.get(id)
-  if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+  if (cached && Date.now() - cached.timestamp < cached.ttl) {
     return cached.data
   }
 
@@ -324,7 +336,11 @@ export async function getProjectLiveStats(id: string): Promise<ProjectLiveStats>
       sourceUrls: fallback.sourceUrls,
     }
 
-    memoryCache.set(id, { data: liveStats, timestamp: Date.now() })
+    memoryCache.set(id, {
+      data: liveStats,
+      timestamp: Date.now(),
+      ttl: hasLiveData ? CACHE_TTL_MS : FALLBACK_TTL_MS,
+    })
     return liveStats
   } catch (error) {
     console.warn(`[live-stats] Error fetching stats for ${id}, using fallback:`, error)
