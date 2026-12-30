@@ -5,6 +5,7 @@ import {
   getAllFallbackStats,
   getFallbackStats,
   isValidLiveProjectId,
+  hasAllPublicLiveStats,
 } from '@/lib/live-stats'
 
 export async function GET(request: NextRequest) {
@@ -35,9 +36,12 @@ export async function GET(request: NextRequest) {
     }
 
     const allStats = await getAllProjectsLiveStats()
+    const allPublicLive = hasAllPublicLiveStats(allStats)
     return NextResponse.json(allStats, {
       headers: {
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': allPublicLive
+          ? 'public, s-maxage=3600, stale-while-revalidate=86400'
+          : 'public, s-maxage=60, stale-while-revalidate=300',
       },
     })
   } catch (error: unknown) {

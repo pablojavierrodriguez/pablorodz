@@ -144,3 +144,68 @@ test('live-stats does not pin failed fetches for 1 hour', async () => {
     Date.now = origNow
   }
 })
+
+test('live-stats route lowers CDN Cache-Control on aggregate endpoint when any public upstream fails', async () => {
+  const liveStats = loadTsModule('lib/live-stats.ts')
+  const makeRoute = () =>
+    loadTsModule('app/api/live-stats/route.ts', {
+      '@/lib/live-stats': liveStats,
+      'next/server': {
+        NextResponse: {
+          json(body, init = {}) {
+            return {
+              status: init.status ?? 200,
+              headers: init.headers ?? {},
+              body,
+            }
+          },
+        },
+      },
+    })
+
+  const route = makeRoute()
+  const req = { nextUrl: new URL('http://localhost/api/live-stats') }
+  const origFetch = globalThis.fetch
+
+  try {
+    // 1. All public upstreams fail -> must NOT cache for 1 hour on CDN
+    liveStats.clearLiveStatsCache()
+    globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => ({}) })
+
+    const degradedRes = await route.GET(req)
+    assert.equal(degradedRes.status, 200)
+    assert.equal(degradedRes.headers['Cache-Control'], 'public, s-maxage=60, stale-while-revalidate=300')
+
+    // 2. All public upstreams succeed (private repos stay isLive=false) -> 1h CDN cache
+    liveStats.clearLiveStatsCache()
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('registry.npmjs.org')) {
+        return { ok: true, status: 200, json: async () => ({ version: '1.16.0' }) }
+      }
+      if (String(url).includes('/releases/latest')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            tag_name: 'v1.1.0',
+            html_url: 'https://github.com/pablojavierrodriguez/pablorodz/releases/tag/v1.1.0',
+            published_at: '2026-12-29T00:00:00Z',
+          }),
+        }
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ stargazers_count: 1, forks_count: 0 }),
+      }
+    }
+
+    const healthyRes = await route.GET(req)
+    assert.equal(healthyRes.status, 200)
+    assert.equal(healthyRes.headers['Cache-Control'], 'public, s-maxage=3600, stale-while-revalidate=86400')
+    assert.equal(healthyRes.body.dom.isLive, false)
+    assert.equal(healthyRes.body.gripm.isLive, true)
+  } finally {
+    globalThis.fetch = origFetch
+  }
+})

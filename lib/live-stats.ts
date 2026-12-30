@@ -67,6 +67,14 @@ export function isValidLiveProjectId(id: string): boolean {
   return Boolean(LIVE_PROJECT_SOURCES[id]) || systems.some((s) => s.id === id)
 }
 
+export function hasAllPublicLiveStats(allStats: Record<string, ProjectLiveStats>): boolean {
+  const publicIds = Object.values(LIVE_PROJECT_SOURCES)
+    .filter((source) => Boolean(source.githubRepo || source.npmPackage))
+    .map((source) => source.id)
+
+  return publicIds.every((id) => Boolean(allStats[id]?.isLive))
+}
+
 /**
  * In-memory cache for live stats to prevent duplicate fetches within the same runtime.
  */
