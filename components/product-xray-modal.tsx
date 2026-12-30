@@ -89,26 +89,40 @@ export function ProductXRayModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/65 backdrop-blur-sm"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label={`${dict.dialogLabel} - ${product.name}`}
     >
       <div
-        className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl border border-hairline-strong bg-surface-1 shadow-[var(--shadow-overlay)]"
+        className="w-full max-w-2xl max-h-[90vh] sm:max-h-[88vh] overflow-y-auto rounded-t-2xl sm:rounded-xl border border-hairline-strong border-b-0 sm:border-b bg-surface-1 shadow-[var(--shadow-overlay)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-hairline bg-surface-1/95 backdrop-blur-md">
-          <div className="flex items-center gap-2 font-mono text-xs">
-            <ScanIcon size={14} className="text-ink-primary" />
-            <span className="text-ink-muted">{dict.kicker}</span>
-            <span className="text-hairline-strong">/</span>
+        <div className="sticky top-0 z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3 border-b border-hairline bg-surface-1/95 backdrop-blur-md">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <ScanIcon size={14} className="text-ink-primary shrink-0" />
+              <span className="text-ink-muted whitespace-nowrap">{dict.kicker}</span>
+            </div>
+
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={handleClose}
+              aria-label={dict.close}
+              className="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
+            >
+              <CloseIcon size={17} />
+            </button>
+          </div>
+
+          <div className="flex items-center gap-3">
             <div
               role="tablist"
               aria-label={dict.dialogLabel}
-              className="inline-flex rounded-md border border-hairline bg-canvas p-0.5 text-[11px]"
+              className="grid grid-cols-3 gap-2 sm:gap-0 sm:inline-flex w-full sm:w-auto sm:rounded-md sm:border sm:border-hairline sm:bg-canvas sm:p-0.5 font-mono text-xs sm:text-[11px]"
             >
               {PRODUCT_IDS.map((pid) => {
                 const isSelected = pid === activeId
@@ -119,10 +133,10 @@ export function ProductXRayModal() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(pid)}
-                    className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-0 px-2.5 sm:py-1 rounded-md sm:rounded border sm:border-0 transition-colors cursor-pointer text-center ${
                       isSelected
-                        ? 'bg-surface-2 text-ink-primary font-medium'
-                        : 'text-ink-muted hover:text-ink-primary'
+                        ? 'border-hairline-strong bg-surface-2 text-ink-primary font-medium'
+                        : 'border-hairline bg-canvas sm:bg-transparent text-ink-muted hover:text-ink-primary'
                     }`}
                   >
                     {dict.products[pid].name}
@@ -130,17 +144,16 @@ export function ProductXRayModal() {
                 )
               })}
             </div>
-          </div>
 
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={handleClose}
-            aria-label={dict.close}
-            className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
-          >
-            <CloseIcon size={15} />
-          </button>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label={dict.close}
+              className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
+            >
+              <CloseIcon size={15} />
+            </button>
+          </div>
         </div>
 
         <div className="p-5 sm:p-6 space-y-6">

@@ -10,9 +10,9 @@ export function Footer() {
   const dict = getDictionary(lang).footer
 
   return (
-    <footer className="border-t border-hairline py-6 bg-canvas">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-        <div>
+    <footer className="border-t border-hairline pt-7 pb-16 sm:py-6 bg-canvas">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
+        <div className="text-center sm:text-left">
           <p className="text-ink-secondary font-medium">{profile.name}</p>
           <p className="mt-0.5">{dict.role}</p>
         </div>

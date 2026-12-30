@@ -33,7 +33,7 @@ export function SiteSpecsTrigger() {
     <button
       type="button"
       onClick={openSiteSpecs}
-      className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
     >
       <span className="w-1.5 h-1.5 rounded-full bg-positive" />
       <span>Site Specs</span>
@@ -140,14 +140,14 @@ export function SiteSpecsModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label={dict.dialogLabel}
     >
       <div
-        className="w-full max-w-md rounded-lg border border-hairline-strong bg-surface-1 p-5 shadow-[var(--shadow-overlay)]"
+        className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-t-2xl sm:rounded-lg border border-hairline-strong border-b-0 sm:border-b bg-surface-1 p-5 shadow-[var(--shadow-overlay)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3.5 border-b border-hairline">
@@ -161,7 +161,7 @@ export function SiteSpecsModal() {
             type="button"
             onClick={handleClose}
             aria-label={dict.close}
-            className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-7 sm:h-7 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-2 transition-colors cursor-pointer"
           >
             <CloseIcon size={15} />
           </button>
@@ -201,7 +201,7 @@ export function SiteSpecsModal() {
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">
             {dict.releasesHeading}
           </p>
-          <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-[11px]">
             {portfolioReleases.map((rel) => (
               <div
                 key={rel.id}

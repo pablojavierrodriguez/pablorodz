@@ -41,7 +41,7 @@ export function CommandPaletteTrigger() {
       onClick={openCommandPalette}
       aria-label={dict.triggerAria}
       title={dict.triggerTitle}
-      className="inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer font-mono text-[11px]"
+      className="inline-flex items-center justify-center gap-2 h-11 min-w-11 sm:h-8 sm:min-w-0 px-2.5 rounded-md border border-hairline bg-surface-1 text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer font-mono text-xs sm:text-[11px]"
     >
       <SearchIcon size={13} className="text-ink-muted shrink-0" />
       <span className="hidden lg:inline text-ink-muted">{dict.search}</span>
