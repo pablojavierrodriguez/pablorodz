@@ -16,11 +16,10 @@
     "themeDark": "Dark",
     "langLabel": "Lang",
     "langSwitchValue": "EN -> ES",
-    "specsLabel": "Site Specs",
-    "specsSub": "Stack & Releases"
+    "specsLabel": "Site Specs"
   },
   "hero": {
-    "roleLine": "Solutions & Product Architect · ES/EN · Argentina (UTC-3)",
+    "roleLine": "Solutions & Product Architect · Remote · ES/EN · Argentina (UTC-3)",
     "headline": "I design solution architectures and production-ready digital products.",
     "subcopy": "I turn messy operational problems into clear workflows, solid integration contracts, and working software - bridging product judgment, UX, and scalable architecture.",
     "viewWork": "View work",
@@ -193,9 +192,12 @@
     "label": "Top"
   },
   "specs": {
+    "title": "Site Specs",
     "dialogLabel": "Site technical specifications",
     "close": "Close",
-    "languageLabel": "Typing",
+    "frameworkLabel": "Framework",
+    "languageLabel": "Type System",
+    "designSystemLabel": "Design System",
     "activeThemeLabel": "Active Theme",
     "versionLabel": "Release",
     "localTimeLabel": "Local Time",

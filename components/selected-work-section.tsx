@@ -194,7 +194,7 @@ export function SelectedWorkSection() {
               {gripmTab === 'product' ? (
                 <div className="mt-5 rounded-lg border border-hairline-strong overflow-hidden bg-[#0c0e14]">
                   <Image
-                    src={lang === 'en' ? '/images/projects/gripm-board-en.png' : '/images/projects/gripm-board.png'}
+                    src={gripm.previewImage?.src[lang] ?? '/images/projects/gripm-board.png'}
                     alt={gripm.previewImage?.alt[lang] ?? 'gripm workspace'}
                     width={1200}
                     height={750}

@@ -16,11 +16,10 @@
     "themeDark": "Oscuro",
     "langLabel": "Idioma",
     "langSwitchValue": "ES -> EN",
-    "specsLabel": "Site Specs",
-    "specsSub": "Stack y Releases"
+    "specsLabel": "Ficha Técnica"
   },
   "hero": {
-    "roleLine": "Arquitecto de Soluciones y Productos · ES/EN · Argentina (UTC-3)",
+    "roleLine": "Arquitecto de Soluciones y Productos · Remoto · ES/EN · Argentina (UTC-3)",
     "headline": "Diseño arquitecturas de soluciones y productos digitales listos para operar.",
     "subcopy": "Convierto problemas operativos complejos en flujos claros, contratos de integración sólidos y software en producción - uniendo criterio de producto, UX y arquitectura escalable.",
     "viewWork": "Ver trabajo",
@@ -193,9 +192,12 @@
     "label": "Inicio"
   },
   "specs": {
+    "title": "Ficha Técnica",
     "dialogLabel": "Ficha técnica del sitio",
     "close": "Cerrar",
+    "frameworkLabel": "Framework",
     "languageLabel": "Tipado",
+    "designSystemLabel": "Sistema de Diseño",
     "activeThemeLabel": "Tema activo",
     "versionLabel": "Release",
     "localTimeLabel": "Hora local",
@@ -365,7 +367,7 @@
       "switchLangBadge": "ES → EN",
       "cvEn": "Descargar CV en Inglés (PDF)",
       "cvEs": "Descargar CV en Español (PDF)",
-      "openSpecs": "Abrir Site Specs",
+      "openSpecs": "Abrir Ficha Técnica",
       "copyEmail": "Copiar email",
       "copiedEmail": "Email copiado al portapapeles"
     }

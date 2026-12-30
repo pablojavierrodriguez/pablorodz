@@ -21,15 +21,6 @@ export function getSiteUrl(): string {
 export const profile = {
   name: 'Pablo Javier Rodríguez',
   handle: 'pablorodz',
-  role: {
-    es: 'Arquitecto de Soluciones y Productos',
-    en: 'Solutions & Product Architect',
-  },
-  location: {
-    country: 'Argentina',
-    timezone: 'ART (UTC-3)',
-    remote: true,
-  },
   email: 'pabjrodriguez@gmail.com',
   avatar: '/images/pablo-portrait-dark.jpg',
   avatarLight: '/images/pablo-portrait.jpg',
@@ -54,9 +45,8 @@ export interface SystemProject {
     npm?: string
   }
   previewImage?: {
-    src: string
+    src: { es: string; en: string }
     alt: { es: string; en: string }
-    caption: { es: string; en: string }
   }
 }
 
@@ -71,14 +61,13 @@ export const systems: SystemProject[] = [
       npm: 'https://www.npmjs.com/package/@gripm/board',
     },
     previewImage: {
-      src: '/images/projects/gripm-board.png',
+      src: {
+        es: '/images/projects/gripm-board.png',
+        en: '/images/projects/gripm-board-en.png',
+      },
       alt: {
         es: 'Captura real del tablero Kanban local-first de gripm en producción',
         en: 'Live screenshot of the gripm local-first Kanban workspace in production',
-      },
-      caption: {
-        es: 'gripm.vercel.app · Interfaz web local-first sincronizada con backlog Markdown en Git',
-        en: 'gripm.vercel.app · Local-first web workspace synced with Git Markdown backlog',
       },
     },
   },
@@ -110,7 +99,6 @@ export interface ExperienceEntry {
   id: string
   title: { es: string; en: string }
   company: string
-  companyUrl?: string
   period: { es: string; en: string }
   isCurrent?: boolean
   summary: { es: string; en: string }
@@ -122,7 +110,6 @@ export const experience: ExperienceEntry[] = [
     id: 'solutions-architect',
     title: { es: 'Arquitecto de Soluciones', en: 'Solutions Architect' },
     company: 'Personal (ex Telecom Argentina)',
-    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Jun 2026 - Presente', en: 'Jun 2026 - Present' },
     isCurrent: true,
     summary: {
@@ -142,7 +129,6 @@ export const experience: ExperienceEntry[] = [
     id: 'technical-product-owner',
     title: { es: 'Technical Product Owner · OSS Core', en: 'Technical Product Owner · OSS Core' },
     company: 'Telecom Argentina',
-    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Mar 2023 - Jun 2026', en: 'Mar 2023 - Jun 2026' },
     summary: {
       es: 'Ownership end-to-end de la ticketera OSS core (BMC Helix ITSM + NetOps), incluida la migración de la app core en 2025 sin interrumpir la operación.',
@@ -173,7 +159,6 @@ export const experience: ExperienceEntry[] = [
     id: 'business-analyst-po',
     title: { es: 'Business Analyst & Product Owner · OSS', en: 'Business Analyst & Product Owner · OSS' },
     company: 'Telecom Argentina',
-    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Feb 2022 - Feb 2023', en: 'Feb 2022 - Feb 2023' },
     summary: {
       es: 'Discovery basado en datos y priorización del backlog técnico y funcional del ecosistema OSS entre negocio, ingeniería y operaciones.',
@@ -188,7 +173,6 @@ export const experience: ExperienceEntry[] = [
     id: 'process-analyst',
     title: { es: 'Analista Sr. de Mejora Continua (CTO)', en: 'Sr. Continuous Improvement Analyst (CTO)' },
     company: 'Telecom Argentina',
-    companyUrl: 'https://www.linkedin.com/company/personalargentina/',
     period: { es: 'Jun 2019 - Ene 2022', en: 'Jun 2019 - Jan 2022' },
     summary: {
       es: 'Convergencia post-fusión Telecom + Cablevisión en el ámbito CTO: un único sistema de tickets para la operación combinada.',
@@ -210,6 +194,14 @@ export const experience: ExperienceEntry[] = [
       es: 'Definición, documentación y optimización de procesos clave en el ámbito CTO, conectando áreas técnicas con operaciones comerciales B2C y B2B.',
       en: 'Defined, documented, and optimized key CTO processes bridging technical teams with B2C and B2B commercial operations.',
     },
+    outcomes: [
+      {
+        es: 'Optimización de procesos CTO · Operaciones B2C y B2B',
+        en: 'CTO process optimization · B2C & B2B operations',
+        shortEs: 'Procesos CTO · Ops B2C/B2B',
+        shortEn: 'CTO processes · B2C/B2B ops',
+      },
+    ],
   },
   {
     id: 'cablevision',
@@ -236,15 +228,14 @@ export const education = {
       degree: { es: 'Licenciatura en Publicidad, Comunicación y Marketing', en: 'Bachelor\'s in Advertising, Communication & Marketing' },
       institution: 'Universidad Nacional de Lomas de Zamora (UNLZ)',
       period: '2015',
-      status: { es: 'Completado', en: 'Completed' },
     },
   ],
   certifications: [
     'Introduction to Model Context Protocol (MCP) · Anthropic',
+    'Atlassian Agile Project Management Professional',
+    'Product Management Basics · Pendo.io',
+    'Product Manager & Data Analytics · Coderhouse',
     'ITIL® Foundation & PPO · Xelere',
     'LeSS (Large-Scale Scrum) Practitioner',
-    'Atlassian Agile Project Management Professional Certificate',
-    'Product Manager Certification · Coderhouse',
-    'Data Analytics Certification · Coderhouse',
   ],
 }
