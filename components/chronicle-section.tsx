@@ -15,7 +15,7 @@ export function ChronicleSection() {
   return (
     <section id="experience" className="py-16 sm:py-20 border-b border-hairline scroll-mt-16 bg-canvas">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
               {dict.kicker}
@@ -29,7 +29,7 @@ export function ChronicleSection() {
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors self-start sm:self-end shrink-0"
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors shrink-0"
           >
             <span>LinkedIn</span>
             <ArrowUpRightIcon size={13} />

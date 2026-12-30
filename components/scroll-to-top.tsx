@@ -11,7 +11,7 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > 400)
+      setVisible(window.scrollY > 700)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })

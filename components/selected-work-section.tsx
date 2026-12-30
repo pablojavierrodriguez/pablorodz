@@ -436,7 +436,7 @@ export function SelectedWorkSection() {
                 href="https://github.com/pablojavierrodriguez/dom-personalfinances"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-ink-secondary hover:text-ink-primary transition-colors shrink-0"
+                className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-ink-secondary hover:text-ink-primary transition-colors shrink-0"
               >
                 <span>GitHub</span>
                 <ArrowUpRightIcon size={11} />
