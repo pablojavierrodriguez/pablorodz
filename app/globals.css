@@ -103,6 +103,13 @@
     color: var(--fg-primary);
   }
 
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-snap-type: y proximity;
+      scroll-padding-top: 3.5rem;
+    }
+  }
+
   body {
     background-color: var(--bg-canvas);
     color: var(--fg-primary);

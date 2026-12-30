@@ -52,7 +52,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden pt-24 sm:pt-36 pb-14 sm:pb-24 border-b border-hairline bg-canvas"
+      className="relative overflow-hidden min-h-[100svh] sm:min-h-0 flex flex-col justify-center snap-start pt-20 pb-12 sm:pt-36 sm:pb-24 border-b border-hairline bg-canvas"
     >
       {/* Subtle monochrome studio light */}
       <div

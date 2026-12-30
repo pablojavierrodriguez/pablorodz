@@ -47,7 +47,7 @@ export function SelectedWorkSection() {
   const activeGripmLayer = dict.gripm.layers[gripmLayerIdx]
 
   return (
-    <section id="work" className="py-16 sm:py-20 border-b border-hairline scroll-mt-16 bg-canvas">
+    <section id="work" className="py-16 sm:py-20 border-b border-hairline scroll-mt-14 sm:scroll-mt-16 snap-start bg-canvas">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
