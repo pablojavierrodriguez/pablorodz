@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useEffect, useSyncExternalStore } from 'react'
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { MenuIcon, CloseIcon, DownloadIcon, ArrowRightIcon } from '@/components/icons'
+import { MenuIcon, CloseIcon, DownloadIcon, ArrowRightIcon, ArrowUpRightIcon } from '@/components/icons'
 import { useLanguage } from '@/lib/language-context'
 import { useTheme } from '@/lib/theme-context'
 import { getDictionary } from '@/lib/i18n'
@@ -11,6 +11,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { CommandPaletteTrigger } from '@/components/command-palette'
 import { openSiteSpecs } from '@/components/site-specs-modal'
 import { profile } from '@/lib/content'
+import { lockBodyScroll, handleFocusTrapKeyDown } from '@/lib/modal-utils'
 
 const emptySubscribe = () => () => {}
 
@@ -22,6 +23,16 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
+  const mobileCloseBtnRef = useRef<HTMLButtonElement>(null)
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null)
+
+  const closeMobileMenu = useCallback((restoreFocus = true) => {
+    setMobileMenuOpen(false)
+    if (restoreFocus) {
+      requestAnimationFrame(() => mobileTriggerRef.current?.focus())
+    }
+  }, [])
 
   const cvHref = profile.cv[lang]
   const isLight = mounted && theme === 'light'
@@ -64,27 +75,39 @@ export function Navigation() {
       }
     }
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false)
-    }
+    const onOtherModalOpen = () => setMobileMenuOpen(false)
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('pablorodz:open-palette', onOtherModalOpen)
+    window.addEventListener('pablorodz:open-xray', onOtherModalOpen)
     handleScroll()
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('pablorodz:open-palette', onOtherModalOpen)
+      window.removeEventListener('pablorodz:open-xray', onOtherModalOpen)
     }
   }, [])
 
   useEffect(() => {
     if (!mobileMenuOpen) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prevOverflow
+    const unlock = lockBodyScroll()
+    requestAnimationFrame(() => mobileCloseBtnRef.current?.focus())
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        closeMobileMenu(true)
+        return
+      }
+      handleFocusTrapKeyDown(e, mobileMenuRef.current)
     }
-  }, [mobileMenuOpen])
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      unlock()
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [mobileMenuOpen, closeMobileMenu])
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, id: string) => {
     e.preventDefault()
@@ -170,6 +193,7 @@ export function Navigation() {
               {lang === 'es' ? 'EN' : 'ES'}
             </button>
             <button
+              ref={mobileTriggerRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
@@ -186,6 +210,7 @@ export function Navigation() {
       {/* Mobile-first full-viewport overlay (outside header stacking context) */}
       {mobileMenuOpen && (
         <div
+          ref={mobileMenuRef}
           id="mobile-nav"
           role="dialog"
           aria-modal="true"
@@ -198,8 +223,9 @@ export function Navigation() {
               /{profile.handle}
             </span>
             <button
+              ref={mobileCloseBtnRef}
               type="button"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => closeMobileMenu(true)}
               aria-label={dict.closeMenu}
               className="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-md text-ink-primary hover:bg-surface-1 transition-colors cursor-pointer"
             >
@@ -247,22 +273,16 @@ export function Navigation() {
           </nav>
 
           {/* Thumb-zone bottom preferences dock */}
-          <div className="px-6 pt-4 pb-8 border-t border-hairline bg-surface-1/60 space-y-3">
+          <div className="px-6 pt-4 pb-5 border-t border-hairline bg-surface-1/60 space-y-2.5">
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={toggleTheme}
                 className="min-h-[44px] px-3.5 rounded-lg border border-hairline bg-canvas font-mono text-xs text-ink-secondary hover:text-ink-primary flex items-center justify-between transition-colors cursor-pointer"
               >
-                <span className="text-ink-muted">{lang === 'es' ? 'Tema' : 'Theme'}</span>
+                <span className="text-ink-muted">{dict.themeLabel}</span>
                 <span className="text-ink-primary font-medium">
-                  {isLight
-                    ? lang === 'es'
-                      ? 'Claro'
-                      : 'Light'
-                    : lang === 'es'
-                      ? 'Oscuro'
-                      : 'Dark'}
+                  {isLight ? dict.themeLight : dict.themeDark}
                 </span>
               </button>
 
@@ -271,27 +291,61 @@ export function Navigation() {
                 onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
                 className="min-h-[44px] px-3.5 rounded-lg border border-hairline bg-canvas font-mono text-xs text-ink-secondary hover:text-ink-primary flex items-center justify-between transition-colors cursor-pointer"
               >
-                <span className="text-ink-muted">{lang === 'es' ? 'Idioma' : 'Lang'}</span>
+                <span className="text-ink-muted">{dict.langLabel}</span>
                 <span className="text-ink-primary font-medium">
-                  {lang === 'es' ? 'ES -> EN' : 'EN -> ES'}
+                  {dict.langSwitchValue}
                 </span>
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false)
-                openSiteSpecs()
-              }}
-              className="w-full min-h-[44px] px-3.5 rounded-lg border border-hairline bg-canvas font-mono text-xs text-ink-secondary hover:text-ink-primary flex items-center justify-between transition-colors cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-positive" />
-                <span>Site Specs</span>
-              </span>
-              <span className="text-ink-muted">Stack & Releases</span>
-            </button>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={cvHref}
+                download
+                onClick={() => closeMobileMenu(false)}
+                className="min-h-[44px] px-3.5 rounded-lg border border-hairline bg-canvas font-mono text-xs text-ink-primary hover:border-hairline-strong flex items-center justify-center gap-2 transition-colors"
+                title={dict.cvTitle}
+              >
+                <DownloadIcon size={13} />
+                <span>{dict.downloadCv}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  closeMobileMenu(false)
+                  openSiteSpecs()
+                }}
+                className="min-h-[44px] px-3.5 rounded-lg border border-hairline bg-canvas font-mono text-xs text-ink-secondary hover:text-ink-primary flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-positive shrink-0" />
+                <span>{dict.specsLabel}</span>
+              </button>
+            </div>
+
+            <div className="flex items-center justify-center gap-4 pt-0.5 font-mono text-xs text-ink-muted">
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => closeMobileMenu(false)}
+                className="inline-flex items-center gap-1 min-h-[44px] px-2 hover:text-ink-primary transition-colors"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon size={12} />
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => closeMobileMenu(false)}
+                className="inline-flex items-center gap-1 min-h-[44px] px-2 hover:text-ink-primary transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRightIcon size={12} />
+              </a>
+            </div>
           </div>
         </div>
       )}

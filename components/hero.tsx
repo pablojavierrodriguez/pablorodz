@@ -116,16 +116,23 @@ export function Hero() {
                 {profile.name}
               </p>
               <p className="font-mono text-xs sm:text-[11px] text-ink-muted mt-0.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1.5 leading-snug">
-                {dict.roleLine.split(' · ').map((part, idx) => (
-                  <span key={part} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    {idx > 0 && (
-                      <span aria-hidden="true" className="hidden sm:inline">
-                        ·
-                      </span>
-                    )}
-                    <span>{part}</span>
-                  </span>
-                ))}
+                {(() => {
+                  const [roleTitle, ...metaParts] = dict.roleLine.split(' · ')
+                  const metaLine = metaParts.join(' · ')
+                  return (
+                    <>
+                      <span className="whitespace-nowrap">{roleTitle}</span>
+                      {metaLine && (
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <span aria-hidden="true" className="hidden sm:inline">
+                            ·
+                          </span>
+                          <span>{metaLine}</span>
+                        </span>
+                      )}
+                    </>
+                  )
+                })()}
               </p>
             </div>
           </div>
@@ -185,7 +192,7 @@ export function Hero() {
           onClick={scrollToWork}
           className="inline-flex items-center gap-2 min-h-[44px] px-3 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
         >
-          <span>01 / {lang === 'es' ? 'Trabajo' : 'Work'}</span>
+          <span>{dict.scrollCue}</span>
           <span aria-hidden="true">↓</span>
         </a>
       </div>

@@ -17,14 +17,14 @@ function getCookie(name: string): string | null {
 }
 
 function getLanguageSnapshot(): Language {
-  if (typeof window === 'undefined') return 'es'
+  if (typeof window === 'undefined') return 'en'
   const urlLang = new URLSearchParams(window.location.search).get('lang')
   if (urlLang === 'es' || urlLang === 'en') return urlLang
   const cookieLang = getCookie('lang')
   if (cookieLang === 'es' || cookieLang === 'en') return cookieLang
   const saved = localStorage.getItem('lang') as Language | null
   if (saved === 'es' || saved === 'en') return saved
-  return navigator.language.startsWith('en') ? 'en' : 'es'
+  return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en'
 }
 
 let listeners: Array<() => void> = []
@@ -43,7 +43,7 @@ function subscribe(callback: () => void) {
 
 export function LanguageProvider({
   children,
-  initialLang = 'es',
+  initialLang = 'en',
 }: {
   children: ReactNode
   initialLang?: Language

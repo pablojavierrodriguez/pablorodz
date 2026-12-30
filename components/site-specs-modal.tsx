@@ -1,13 +1,15 @@
 'use client'
 
-import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react'
 import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { useTheme } from '@/lib/theme-context'
 import { useLiveStats } from '@/lib/use-live-stats'
+import { getFallbackVersion } from '@/lib/live-stats'
 import { profile } from '@/lib/content'
 import pkg from '@/package.json'
 import { ArrowUpRightIcon, CloseIcon } from '@/components/icons'
+import { lockBodyScroll, handleFocusTrapKeyDown } from '@/lib/modal-utils'
 
 const emptySubscribe = () => () => {}
 
@@ -48,18 +50,19 @@ export function SiteSpecsModal() {
   const { getStats } = useLiveStats()
   const [isOpen, setIsOpen] = useState(false)
   const [time, setTime] = useState<string>('--:--:--')
+  const dialogRef = useRef<HTMLDivElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
   const prevFocusRef = useRef<HTMLElement | null>(null)
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsOpen(false)
     const prev = prevFocusRef.current
     prevFocusRef.current = null
     if (prev && typeof prev.focus === 'function') {
       requestAnimationFrame(() => prev.focus())
     }
-  }
+  }, [])
 
   useEffect(() => {
     const onOpen = () => {
@@ -79,8 +82,7 @@ export function SiteSpecsModal() {
 
   useEffect(() => {
     if (!isOpen) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const unlock = lockBodyScroll()
     requestAnimationFrame(() => closeBtnRef.current?.focus())
 
     const update = () => setTime(getArgentinaTime())
@@ -91,27 +93,32 @@ export function SiteSpecsModal() {
       if (e.key === 'Escape') {
         e.preventDefault()
         handleClose()
+        return
       }
+      handleFocusTrapKeyDown(e, dialogRef.current)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
       clearInterval(id)
-      document.body.style.overflow = prevOverflow
+      unlock()
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [isOpen])
+  }, [isOpen, handleClose])
 
   if (!isOpen) return null
 
   const siteStats = getStats('pablorodz')
   const siteVersion = (siteStats?.version ?? pkg.version).replace(/^v/, '')
   const siteReleaseUrl = siteStats?.releaseUrl ?? `${profile.links.github}/pablorodz/releases`
+  const nextVersion = pkg.dependencies.next.replace(/^[\^~]/, '').split('.').slice(0, 2).join('.')
+  const reactVersion = pkg.dependencies.react.replace(/^[\^~]/, '').split('.').slice(0, 2).join('.')
+  const navDict = getDictionary(lang).nav
 
   const rows = [
-    { label: 'Framework', value: 'Next.js 16.5 · React 19.3' },
+    { label: 'Framework', value: `Next.js ${nextVersion} · React ${reactVersion}` },
     { label: dict.languageLabel, value: 'TypeScript 5 (Strict)' },
     { label: 'Design System', value: 'Tailwind CSS v4 · IBM Plex' },
-    { label: dict.activeThemeLabel, value: theme === 'light' ? 'Light' : 'Dark' },
+    { label: dict.activeThemeLabel, value: theme === 'light' ? navDict.themeLight : navDict.themeDark },
     {
       label: dict.versionLabel,
       value: `v${siteVersion}`,
@@ -125,15 +132,15 @@ export function SiteSpecsModal() {
   ]
 
   const portfolioReleases = [
-    { id: 'gripm', label: '@gripm/board', fallback: '1.16.0' },
-    { id: 'gripm-playbook', label: '@gripm/playbook', fallback: '3.4.0' },
-    { id: 'dom', label: 'DOM', fallback: '0.29.3' },
-    { id: 'c3admin', label: 'c3admin', fallback: '0.17.0' },
+    { id: 'gripm', label: '@gripm/board' },
+    { id: 'gripm-playbook', label: '@gripm/playbook' },
+    { id: 'dom', label: 'DOM' },
+    { id: 'c3admin', label: 'c3admin' },
   ].map((item) => {
     const stat = getStats(item.id)
     return {
       ...item,
-      version: (stat?.version ?? item.fallback).replace(/^v/, ''),
+      version: (stat?.version ?? getFallbackVersion(item.id)).replace(/^v/, ''),
       isLive: Boolean(stat?.isLive),
     }
   })
@@ -147,6 +154,7 @@ export function SiteSpecsModal() {
       aria-label={dict.dialogLabel}
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-t-2xl sm:rounded-lg border border-hairline-strong border-b-0 sm:border-b bg-surface-1 p-5 shadow-[var(--shadow-overlay)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -176,7 +184,7 @@ export function SiteSpecsModal() {
                   href={row.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-positive font-medium tabular-nums hover:underline"
+                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-positive font-medium tabular-nums hover:underline"
                 >
                   <span>{row.value}</span>
                   <ArrowUpRightIcon size={11} />
@@ -198,10 +206,10 @@ export function SiteSpecsModal() {
         </div>
 
         <div className="py-3 border-t border-hairline">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">
+          <p className="font-mono text-xs sm:text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">
             {dict.releasesHeading}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-xs sm:text-[11px]">
             {portfolioReleases.map((rel) => (
               <div
                 key={rel.id}
@@ -223,13 +231,13 @@ export function SiteSpecsModal() {
           </div>
         </div>
 
-        <div className="pt-3.5 border-t border-hairline flex items-center justify-between font-mono text-[11px] text-ink-muted">
+        <div className="pt-3.5 border-t border-hairline flex items-center justify-between font-mono text-xs sm:text-[11px] text-ink-muted">
           <span>{dict.sourceLabel}</span>
           <a
             href={`${profile.links.github}/pablorodz`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-accent hover:text-accent-hover transition-colors font-medium"
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-accent hover:text-accent-hover transition-colors font-medium"
           >
             <span>pablorodz</span>
             <ArrowUpRightIcon size={12} />
