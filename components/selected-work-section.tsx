@@ -71,7 +71,7 @@ export function SelectedWorkSection() {
             <div className="p-5 sm:p-6">
               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 mb-4">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-mono text-xs sm:text-[11px]">
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-xs sm:text-[11px] min-w-0">
                     <span className="text-ink-primary font-medium">
                       {gripmTab === 'playbook' ? '@gripm/playbook' : '@gripm/board'}
                     </span>
@@ -79,8 +79,8 @@ export function SelectedWorkSection() {
                     <span className="text-ink-muted tabular-nums">
                       v{gripmTab === 'playbook' ? playbookVersion : gripmVersion}
                     </span>
-                    <span className="text-ink-muted">·</span>
-                    <span className="text-ink-muted">
+                    <span className="hidden sm:inline text-ink-muted">·</span>
+                    <span className="hidden sm:inline text-ink-muted">
                       {gripmTab === 'playbook' ? '0 deps · MIT' : 'MIT'}
                     </span>
                   </div>
@@ -90,7 +90,7 @@ export function SelectedWorkSection() {
                     onClick={() => openProductXRay('gripm')}
                     title={xrayDict.triggerTitle}
                     aria-label={`${xrayDict.triggerAria} gripm`}
-                    className="sm:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-md border border-hairline bg-canvas font-mono text-xs text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
+                    className="sm:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 rounded-md border border-hairline bg-canvas font-mono text-xs text-ink-muted hover:text-ink-primary hover:border-hairline-strong hover:bg-surface-2 transition-colors cursor-pointer shrink-0"
                   >
                     <ScanIcon size={13} />
                     <span>X-Ray</span>

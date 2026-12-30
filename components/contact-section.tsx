@@ -73,25 +73,26 @@ export function ContactSection() {
               <p className="font-mono text-xs sm:text-[10px] uppercase tracking-wider text-ink-muted mb-1.5">
                 {dict.emailLabel}
               </p>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-2">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 font-mono text-xs sm:text-sm text-ink-primary hover:text-accent transition-colors break-all"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs sm:text-sm text-ink-primary hover:text-accent transition-colors whitespace-nowrap min-w-0 truncate"
                 >
                   <MailIcon size={14} className="text-ink-muted shrink-0" />
-                  <span>{profile.email}</span>
+                  <span className="truncate">{profile.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 sm:px-2.5 sm:py-1 rounded-md border border-hairline bg-canvas font-mono text-xs sm:text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
+                  aria-label={copiedEmail ? dict.copied : `${dict.copy} ${profile.email}`}
+                  className="inline-flex items-center justify-center gap-1.5 w-11 h-11 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-md border border-hairline bg-canvas font-mono text-xs sm:text-[11px] text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-copy shrink-0"
                 >
                   {copiedEmail ? (
-                    <CheckIcon size={12} className="text-positive" />
+                    <CheckIcon size={14} className="text-positive" />
                   ) : (
-                    <CopyIcon size={12} />
+                    <CopyIcon size={14} />
                   )}
-                  <span>{copiedEmail ? dict.copied : dict.copy}</span>
+                  <span className="hidden sm:inline">{copiedEmail ? dict.copied : dict.copy}</span>
                 </button>
               </div>
             </div>
