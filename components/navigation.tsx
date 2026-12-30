@@ -105,7 +105,7 @@ export function Navigation() {
           scrolled ? 'border-hairline-strong' : 'border-hairline'
         }`}
       >
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 h-14 flex items-center justify-between gap-4">
           <Link
             href="/"
             onClick={(e) => {
@@ -193,7 +193,7 @@ export function Navigation() {
           className="md:hidden fixed inset-0 z-[60] bg-canvas/98 backdrop-blur-xl flex flex-col justify-between"
         >
           {/* Overlay top bar */}
-          <div className="px-5 h-14 border-b border-hairline flex items-center justify-between">
+          <div className="px-6 h-14 border-b border-hairline flex items-center justify-between">
             <span className="font-mono text-sm font-medium text-ink-primary">
               /{profile.handle}
             </span>
@@ -247,7 +247,7 @@ export function Navigation() {
           </nav>
 
           {/* Thumb-zone bottom preferences dock */}
-          <div className="px-5 pt-4 pb-8 border-t border-hairline bg-surface-1/60 space-y-3">
+          <div className="px-6 pt-4 pb-8 border-t border-hairline bg-surface-1/60 space-y-3">
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"

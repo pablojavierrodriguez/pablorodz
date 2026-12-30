@@ -48,7 +48,7 @@ export function SelectedWorkSection() {
 
   return (
     <section id="work" className="py-16 sm:py-20 border-b border-hairline scroll-mt-14 sm:scroll-mt-16 bg-canvas">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-2">
