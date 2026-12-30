@@ -52,7 +52,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden min-h-[100svh] sm:min-h-0 flex flex-col justify-center snap-start pt-20 pb-12 sm:pt-36 sm:pb-24 border-b border-hairline bg-canvas"
+      className="relative overflow-hidden min-h-[100svh] sm:min-h-0 flex flex-col justify-between sm:justify-center pt-24 pb-6 sm:pt-36 sm:pb-24 border-b border-hairline bg-canvas"
     >
       {/* Subtle monochrome studio light */}
       <div
@@ -89,9 +89,9 @@ export function Hero() {
         }}
       />
 
-      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 w-full">
+      <div className="relative max-w-5xl mx-auto px-7 sm:px-8 w-full my-auto">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-3.5 mb-7">
+          <div className="flex items-center gap-3.5 mb-8 sm:mb-7">
             <div className="relative w-12 h-12 rounded-full overflow-hidden border border-hairline-strong shrink-0 group">
               <Image
                 src={profile.avatar}
@@ -121,15 +121,15 @@ export function Hero() {
             </div>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-ink-primary">
+          <h1 className="font-display text-[34px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.08] sm:leading-[1.1] text-ink-primary">
             {dict.headline}
           </h1>
 
-          <p className="mt-6 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-3xl">
+          <p className="mt-6 text-[16px] sm:text-[17px] text-ink-secondary leading-[1.68] sm:leading-[1.7] max-w-3xl">
             {dict.subcopy}
           </p>
 
-          <div className="mt-8 sm:mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+          <div className="mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <a
               href="#work"
               onClick={scrollToWork}
@@ -167,6 +167,18 @@ export function Hero() {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Subtle bottom anchor on mobile full-viewport cover */}
+      <div className="relative sm:hidden max-w-5xl mx-auto px-7 w-full pt-4 flex justify-center">
+        <a
+          href="#work"
+          onClick={scrollToWork}
+          className="inline-flex items-center gap-2 min-h-[44px] px-3 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+        >
+          <span>01 / {lang === 'es' ? 'Trabajo' : 'Work'}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   )

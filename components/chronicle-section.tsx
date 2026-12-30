@@ -13,7 +13,7 @@ export function ChronicleSection() {
   const [showCreds, setShowCreds] = useState(false)
 
   return (
-    <section id="experience" className="py-16 sm:py-20 border-b border-hairline scroll-mt-14 sm:scroll-mt-16 snap-start bg-canvas">
+    <section id="experience" className="py-16 sm:py-20 border-b border-hairline scroll-mt-14 sm:scroll-mt-16 bg-canvas">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>

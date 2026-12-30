@@ -31,7 +31,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-16 sm:py-20 scroll-mt-14 sm:scroll-mt-16 snap-start bg-canvas">
+    <section id="contact" className="py-16 sm:py-20 scroll-mt-14 sm:scroll-mt-16 bg-canvas">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
