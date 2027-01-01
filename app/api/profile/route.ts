@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { getSiteUrl } from '@/lib/content'
 import { buildAgentProfile, normalizeLang } from '@/lib/agent-profile'
+import { logAgentAccess } from '@/lib/agent-telemetry'
 import {
   getAllFallbackStats,
   getAllProjectsLiveStats,
@@ -21,6 +22,7 @@ export async function OPTIONS() {
 }
 
 export async function GET(request: NextRequest) {
+  const start = Date.now()
   const lang = normalizeLang(request.nextUrl.searchParams.get('lang'))
   const includeLive = request.nextUrl.searchParams.get('live') !== '0'
   const siteUrl = getSiteUrl()
@@ -32,6 +34,15 @@ export async function GET(request: NextRequest) {
       !includeLive || hasAllPublicLiveStats(liveStats)
         ? 'public, s-maxage=3600, stale-while-revalidate=86400'
         : 'public, s-maxage=60, stale-while-revalidate=300'
+
+    logAgentAccess({
+      endpoint: '/api/profile',
+      httpMethod: 'GET',
+      status: 200,
+      lang,
+      userAgent: request.headers.get('user-agent'),
+      durationMs: Date.now() - start,
+    })
 
     return NextResponse.json(payload, {
       status: 200,

@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { getSiteUrl } from '@/lib/content'
 import { handleMcpMessage, MAX_MCP_BODY_BYTES } from '@/lib/mcp-server'
+import { logAgentAccess } from '@/lib/agent-telemetry'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -37,6 +38,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const start = Date.now()
+  const userAgent = request.headers.get('user-agent')
+
   let rawText: string
   try {
     rawText = await request.text()
@@ -85,13 +89,42 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  const rpcObj = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+    ? (parsed as { method?: unknown; params?: Record<string, unknown> })
+    : undefined
+  const rpcMethod = typeof rpcObj?.method === 'string' ? rpcObj.method : undefined
+  const rpcParams = rpcObj?.params && typeof rpcObj.params === 'object' ? rpcObj.params : undefined
+  const tool = rpcMethod === 'tools/call' && typeof rpcParams?.name === 'string' ? rpcParams.name : undefined
+  const resource = rpcMethod === 'resources/read' && typeof rpcParams?.uri === 'string' ? rpcParams.uri : undefined
+  const prompt = rpcMethod === 'prompts/get' && typeof rpcParams?.name === 'string' ? rpcParams.name : undefined
+
   const response = await handleMcpMessage(parsed)
   if (response === null) {
+    logAgentAccess({
+      endpoint: '/mcp',
+      httpMethod: 'POST',
+      status: 202,
+      rpcMethod,
+      userAgent,
+      durationMs: Date.now() - start,
+    })
     return new NextResponse(null, {
       status: 202,
       headers: { ...CORS_HEADERS, 'Cache-Control': 'no-store' },
     })
   }
+
+  logAgentAccess({
+    endpoint: '/mcp',
+    httpMethod: 'POST',
+    status: 200,
+    rpcMethod,
+    tool,
+    resource,
+    prompt,
+    userAgent,
+    durationMs: Date.now() - start,
+  })
 
   return NextResponse.json(response, {
     status: 200,

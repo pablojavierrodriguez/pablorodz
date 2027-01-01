@@ -22,6 +22,22 @@ export function openAgentConnect() {
   }
 }
 
+export function AgentConnectTrigger() {
+  const { lang } = useLanguage()
+  const label = getDictionary(lang).footer.agentAccess
+
+  return (
+    <button
+      type="button"
+      onClick={openAgentConnect}
+      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer"
+    >
+      <TerminalIcon size={12} className="text-positive" />
+      <span>{label}</span>
+    </button>
+  )
+}
+
 export function AgentConnectModal() {
   const { lang } = useLanguage()
   const dict = getDictionary(lang).agentConnect

@@ -30,6 +30,25 @@ Personal portfolio and architecture profile for **Pablo Javier Rodríguez** (`So
 - **Native Bilingual i18n (EN / ES):** Structured JSON dictionaries (`locales/en.json`, `locales/es.json`), SSR language negotiation via `proxy.ts` with `'en'` fallback, and instant client toggle.
 - **Live Release Telemetry (`/api/live-stats`):** Real-time GitHub release and npm version lookups for public repos with 1-hour live caching, 60-second fallback TTL, `404` validation for unknown IDs, and clean fallbacks for private repos.
 - **Accessibility & Command Palette:** `Cmd+K` quick actions, localized `SkipLink`, reference-counted `lockBodyScroll`, keyboard focus trapping across all dialogs and the mobile menu overlay, and `ArrowLeft`/`ArrowRight` tablist navigation.
+- **Agent-Native Recruiter Access (MCP + `llms.txt`):** Zero-dependency stateless Streamable HTTP MCP server (`/mcp`, alias `/api/mcp`), `/.well-known/mcp.json`, `/llms.txt`, `/llms-full.txt`, `Accept: text/markdown` negotiation on `/`, structured JSON profile API (`/api/profile`), and 1-click *Connect AI Agent* onboarding modal.
+
+### Connect an AI Agent / Recruiter Harness
+
+- **Claude Code:**
+  ```bash
+  claude mcp add --transport http pablorodz https://pablorodz.vercel.app/mcp
+  ```
+- **Antigravity / Cursor / VS Code Copilot:**
+  ```json
+  {
+    "mcpServers": {
+      "pablorodz": {
+        "url": "https://pablorodz.vercel.app/mcp"
+      }
+    }
+  }
+  ```
+- **Direct HTTP / Any LLM:** [`/llms.txt`](https://pablorodz.vercel.app/llms.txt) · [`/llms-full.txt`](https://pablorodz.vercel.app/llms-full.txt) · [`/api/profile`](https://pablorodz.vercel.app/api/profile) · `curl -H "Accept: text/markdown" https://pablorodz.vercel.app`
 
 ---
 

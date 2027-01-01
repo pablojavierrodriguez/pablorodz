@@ -114,6 +114,12 @@ export interface AgentProfilePayload {
     targetRoles: string[]
     notLookingFor: string[]
     focusAreas: { title: string; desc: string }[]
+    outreach: {
+      preferredChannel: string
+      email: string
+      linkedin: string
+      recommendedDetails: string[]
+    }
   }
   experience: {
     id: string
@@ -356,6 +362,26 @@ export function buildAgentProfile(
       targetRoles: recruiterFacts.targetRoles[lang],
       notLookingFor: recruiterFacts.notLookingFor[lang],
       focusAreas: dict.contact.focusAreas,
+      outreach: {
+        preferredChannel:
+          lang === 'es'
+            ? 'Email directo o mensaje por LinkedIn con contexto del rol'
+            : 'Direct email or LinkedIn message with role context',
+        email: profile.email,
+        linkedin: profile.links.linkedin,
+        recommendedDetails:
+          lang === 'es'
+            ? [
+                'Job Description o problema principal a resolver',
+                'Confirmación de modalidad 100% remota y huso horario del equipo',
+                'Tipo de contratación (contractor / EOR / relación de dependencia / freelance B2B) y rango estimado',
+              ]
+            : [
+                'Job Description or core problem to solve',
+                'Confirmation of 100% remote work mode and team timezone',
+                'Hiring model (contractor / EOR / direct employment / B2B freelance) and expected compensation range',
+              ],
+      },
     },
     experience: experience.map((entry) => ({
       id: entry.id,
@@ -440,6 +466,12 @@ export function renderScreeningMarkdown(lang: Language = 'en'): string {
     '',
     `## ${lang === 'es' ? 'Fuera de Foco' : 'Not Looking For'}`,
     ...s.notLookingFor.map((n) => `- ${n}`),
+    '',
+    `## ${lang === 'es' ? 'Siguiente Paso / Contacto' : 'Next Step / Outreach'}`,
+    `- **${lang === 'es' ? 'Canal preferido' : 'Preferred channel'}:** ${s.outreach.preferredChannel}`,
+    `- **Email:** ${s.outreach.email}`,
+    `- **LinkedIn:** ${s.outreach.linkedin}`,
+    `- **${lang === 'es' ? 'Qué incluir para acelerar la respuesta' : 'Recommended details to include'}:** ${s.outreach.recommendedDetails.join(' ; ')}`,
     '',
   ].join('\n')
 }
@@ -528,6 +560,7 @@ export function renderLlmsFullTxt(
     `- **Target Roles:** ${data.screening.targetRoles.join(', ')}`,
     `- **Not Looking For:** ${data.screening.notLookingFor.join(', ')}`,
     `- **Contact:** ${data.identity.email} | LinkedIn: ${data.identity.links.linkedin} | GitHub: ${data.identity.links.github}`,
+    `- **Outreach Next Step:** ${data.screening.outreach.preferredChannel} (${data.screening.outreach.recommendedDetails.join('; ')})`,
     '',
     `## ${isEs ? 'Experiencia Profesional (Cronológica)' : 'Professional Experience (Chronological)'}`,
   ]

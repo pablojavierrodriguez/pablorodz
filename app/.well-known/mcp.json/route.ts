@@ -1,5 +1,6 @@
-import { NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 import { getSiteUrl, profile } from '@/lib/content'
+import { logAgentAccess } from '@/lib/agent-telemetry'
 import pkg from '@/package.json'
 
 const CORS_HEADERS = {
@@ -12,8 +13,17 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS })
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const start = Date.now()
   const siteUrl = getSiteUrl()
+
+  logAgentAccess({
+    endpoint: '/.well-known/mcp.json',
+    httpMethod: 'GET',
+    status: 200,
+    userAgent: request.headers.get('user-agent'),
+    durationMs: Date.now() - start,
+  })
 
   return NextResponse.json(
     {

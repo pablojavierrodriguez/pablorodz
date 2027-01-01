@@ -25,6 +25,8 @@
     "viewWork": "View work",
     "downloadCv": "Resume (PDF)",
     "emailCopied": "Email copied",
+    "agentHintPrefix": "Using an AI agent?",
+    "agentHintAction": "Connect via MCP / llms.txt",
     "scrollCue": "01 / Work"
   },
   "work": {
@@ -186,7 +188,8 @@
     ]
   },
   "footer": {
-    "role": "Solutions & Product Architect"
+    "role": "Solutions & Product Architect",
+    "agentAccess": "MCP / AI"
   },
   "scrollTop": {
     "ariaLabel": "Return to top",

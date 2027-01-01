@@ -5,7 +5,8 @@ import Image from 'next/image'
 import { useLanguage } from '@/lib/language-context'
 import { getDictionary } from '@/lib/i18n'
 import { profile } from '@/lib/content'
-import { ArrowRightIcon, CheckIcon, CopyIcon, DownloadIcon } from '@/components/icons'
+import { ArrowRightIcon, CheckIcon, CopyIcon, DownloadIcon, TerminalIcon } from '@/components/icons'
+import { openAgentConnect } from '@/components/agent-connect-modal'
 
 export function Hero() {
   const { lang } = useLanguage()
@@ -180,6 +181,18 @@ export function Hero() {
                   <span>{profile.email}</span>
                 </>
               )}
+            </button>
+          </div>
+
+          <div className="mt-4 flex items-center gap-2 font-mono text-xs sm:text-[11px] text-ink-muted">
+            <TerminalIcon size={12} className="text-positive shrink-0" />
+            <span>{dict.agentHintPrefix}</span>
+            <button
+              type="button"
+              onClick={openAgentConnect}
+              className="text-ink-secondary hover:text-ink-primary underline decoration-hairline-strong underline-offset-4 transition-colors cursor-pointer"
+            >
+              {dict.agentHintAction}
             </button>
           </div>
         </div>
