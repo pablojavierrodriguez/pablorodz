@@ -7,6 +7,7 @@ import { useTheme } from '@/lib/theme-context'
 import { profile } from '@/lib/content'
 import pkg from '@/package.json'
 import { openSiteSpecs } from '@/components/site-specs-modal'
+import { openAgentConnect } from '@/components/agent-connect-modal'
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -141,11 +142,13 @@ export function CommandPalette() {
     window.addEventListener('pablorodz:open-palette', onCustomOpen)
     window.addEventListener('pablorodz:open-specs', onOtherModalOpen)
     window.addEventListener('pablorodz:open-xray', onOtherModalOpen)
+    window.addEventListener('pablorodz:open-agent-connect', onOtherModalOpen)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('pablorodz:open-palette', onCustomOpen)
       window.removeEventListener('pablorodz:open-specs', onOtherModalOpen)
       window.removeEventListener('pablorodz:open-xray', onOtherModalOpen)
+      window.removeEventListener('pablorodz:open-agent-connect', onOtherModalOpen)
     }
   }, [isOpen, closePalette])
 
@@ -236,6 +239,14 @@ export function CommandPalette() {
         keywords: ['cv', 'resume', 'pdf', 'download', 'spanish', 'espanol', 'descargar'],
       },
       {
+        id: 'act-agent-connect',
+        title: a.connectAgent,
+        subtitle: a.connectAgentSub,
+        group: 'actions',
+        badge: 'MCP',
+        keywords: ['mcp', 'agent', 'ai', 'claude', 'antigravity', 'cursor', 'copilot', 'llms', 'api', 'recruiter', 'agente'],
+      },
+      {
         id: 'act-specs',
         title: a.openSpecs,
         subtitle: `Next.js ${pkg.dependencies.next.replace(/^[\^~]/, '').split('.').slice(0, 2).join('.')} · TypeScript · IBM Plex`,
@@ -307,6 +318,10 @@ export function CommandPalette() {
           closePalette()
           break
         }
+        case 'act-agent-connect':
+          closePalette()
+          openAgentConnect()
+          break
         case 'act-specs':
           closePalette()
           openSiteSpecs()

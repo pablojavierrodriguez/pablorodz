@@ -47,7 +47,7 @@
           "id": "agents",
           "title": "Agentes / IDE",
           "sub": "Cursor · Claude Code · Antigravity",
-          "detail": "Sin respirarle en la nuca al LLM ni inflar AGENTS.md con micro-reglas: el agente lee tareas y criterios directo por MCP."
+          "detail": "Sin microgestionar al LLM ni inflar AGENTS.md con micro-reglas: el agente lee tareas y criterios directo por MCP."
         },
         {
           "id": "mcp",
@@ -116,7 +116,7 @@
       "kicker": "OSS Core",
       "badge": "TM Forum ODA",
       "title": "Ordenar incidentes y despacho a escala",
-      "desc": "Si monitoreo, tickets y despacho hablan idiomas distintos, todo cae en traspasos manuales. Unificamos el flujo y separamos qué resolver de quién sale a la calle.",
+      "desc": "Si monitoreo, tickets y despacho hablan idiomas distintos, todo cae en traspasos manuales. Unificamos el flujo y separamos qué resolver de quién ejecuta en campo.",
       "nodes": [
         {
           "id": "itsm",
@@ -136,14 +136,14 @@
           "id": "wfm",
           "label": "WFM",
           "sub": "Quién y cuándo",
-          "owner": "Asigna cuadrillas, ruteo y ejecución en la calle con roadmap independiente.",
+          "owner": "Asigna cuadrillas, ruteo y ejecución en campo con roadmap independiente.",
           "resilience": "Alineado a TM Forum ODA y ~20% de reducción de FTE en tareas repetitivas de assurance."
         }
       ]
     },
     "dom": {
       "badge": "Uso diario · Local-first PWA",
-      "desc": "App de finanzas personales sin suscripciones ni custodia: tus datos viven en tu dispositivo (con sync opcional a Supabase y bot de Telegram). Cargás gastos en una línea (\"café 2500 mp\") y ves tu proyección mensual antes de gastar.",
+      "desc": "App de finanzas personales sin suscripciones ni custodia: tus datos viven en tu dispositivo (con sync opcional a Supabase y bot de Telegram). Cargás gastos en una línea (\"café 2500 débito\") y ves tu proyección mensual antes de gastar.",
       "status": "Privado · MIT pronto"
     },
     "c3admin": {
@@ -163,6 +163,7 @@
     "kicker": "03 / Contacto",
     "title": "Contacto",
     "subtitle": "Disponible para roles remotos de arquitectura y producto, y proyectos freelance B2B.",
+    "connectAgent": "Conectar Agente IA",
     "emailLabel": "Email",
     "copy": "Copiar",
     "copied": "Copiado",
@@ -202,6 +203,8 @@
     "versionLabel": "Release",
     "localTimeLabel": "Hora local",
     "releasesHeading": "Releases del Portfolio",
+    "agentAccessLabel": "Acceso Agentes",
+    "agentAccessValue": "MCP + llms.txt",
     "liveLabel": "en vivo",
     "sourceLabel": "Fuente en GitHub"
   },
@@ -266,7 +269,7 @@
             "step": "01",
             "title": "UI y Captura sin Fricción",
             "sub": "PWA Mobile-first (375px) + Desktop",
-            "nodes": ["Parser 1 línea (\"café 2500 mp\")", "Import PDF / CSV", "Cortina Privacidad y Biometría"]
+            "nodes": ["Parser 1 línea (\"café 2500 débito\")", "Import PDF / CSV", "Cortina Privacidad y Biometría"]
           },
           {
             "step": "02",
@@ -369,8 +372,33 @@
       "cvEn": "Descargar CV en Inglés (PDF)",
       "cvEs": "Descargar CV en Español (PDF)",
       "openSpecs": "Abrir Ficha Técnica",
+      "connectAgent": "Conectar Agente IA (MCP / llms.txt)",
+      "connectAgentSub": "Claude Code, Antigravity, Cursor, Copilot o cualquier LLM",
       "copyEmail": "Copiar email",
       "copiedEmail": "Email copiado al portapapeles"
     }
+  },
+  "agentConnect": {
+    "kicker": "Acceso Agentes · Read-Only · Sin Auth",
+    "title": "Conectar Agente IA",
+    "dialogLabel": "Conectar un agente o harness de IA a pablorodz",
+    "subtitle": "Conectá Claude Code, Antigravity, Cursor, Copilot o cualquier LLM directo a mi perfil verificado, X-Rays, ADRs y datos de screening.",
+    "close": "Cerrar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "tabsLabel": "Métodos de conexión para agentes",
+    "tabs": {
+      "claude": "Claude Code",
+      "ide": "Antigravity / IDE",
+      "llm": "Chat / LLM",
+      "curl": "CLI / API"
+    },
+    "claudeHint": "Ejecutá esto una sola vez en tu terminal para conectar el servidor MCP remoto (Streamable HTTP):",
+    "ideHint": "Agregá este servidor en la configuración MCP de Antigravity, Cursor o VS Code Copilot:",
+    "llmHint": "Pegá esta URL en ChatGPT, Claude o Perplexity, o copiá el prompt listo para evaluar fit:",
+    "curlHint": "Obtené Markdown directo por negociación de contenido o consultá la API JSON estructurada:",
+    "starterPromptLabel": "Prompt sugerido de evaluación",
+    "starterPrompt": "Analizá el perfil de Pablo Javier Rodríguez desde {url}/llms-full.txt (o vía el servidor MCP pablorodz) y evaluá su fit para este rol: [pegar JD]. Destacá resultados verificados, decisiones de arquitectura, datos de screening (remoto, UTC-3, EN B2) y eventuales gaps.",
+    "directEndpointsLabel": "Endpoints directos para máquinas"
   }
 }

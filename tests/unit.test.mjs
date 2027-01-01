@@ -30,6 +30,12 @@ function loadTsModule(relPath, mocks = {}) {
       return JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
     }
     if (spec.startsWith('./') || spec.startsWith('../')) {
+      if (spec.endsWith('.json')) {
+        const jsonCandidate = path.resolve(path.dirname(fullPath), spec)
+        if (fs.existsSync(jsonCandidate)) {
+          return JSON.parse(fs.readFileSync(jsonCandidate, 'utf8'))
+        }
+      }
       const candidate = path.resolve(path.dirname(fullPath), `${spec}.ts`)
       if (fs.existsSync(candidate)) {
         return loadTsModule(path.relative(ROOT, candidate), mocks)
@@ -208,4 +214,170 @@ test('live-stats route lowers CDN Cache-Control on aggregate endpoint when any p
   } finally {
     globalThis.fetch = origFetch
   }
+})
+
+test('agent-profile compiles SSOT into JSON, llms.txt, llms-full.txt, and deterministic role-fit evidence', () => {
+  const agentProfile = loadTsModule('lib/agent-profile.ts')
+
+  const enData = agentProfile.buildAgentProfile('en', undefined, 'https://pablorodz.vercel.app')
+  assert.equal(enData.identity.handle, 'pablorodz')
+  assert.equal(enData.screening.workMode, '100% Remote')
+  assert.ok(enData.screening.languages.some((l) => l.cefr === 'B2'))
+  assert.ok(enData.xrays.gripm.adrs.length > 0)
+  assert.ok(enData.xrays.eam)
+  assert.ok(enData.xrays.oss)
+
+  const llms = agentProfile.renderLlmsTxt('https://pablorodz.vercel.app')
+  assert.match(llms, /https:\/\/pablorodz\.vercel\.app\/mcp/)
+  assert.match(llms, /https:\/\/pablorodz\.vercel\.app\/llms-full\.txt/)
+
+  const llmsFull = agentProfile.renderLlmsFullTxt('en', 'https://pablorodz.vercel.app')
+  assert.match(llmsFull, /ADR-0001/)
+  assert.match(llmsFull, /BMC Helix/)
+  assert.match(llmsFull, /Upper-Intermediate \(B2\)/)
+
+  const fit = agentProfile.evaluateRoleFit({
+    roleTitle: 'Staff Solutions Architect',
+    requirements: ['TM Forum ODA', 'MCP', 'Quantum Computing'],
+    jobDescription: 'Onsite role in Madrid requiring enterprise integrations',
+    lang: 'en',
+  })
+  assert.ok(fit.hardConstraintFlags.length === 1)
+  assert.ok(fit.matchedCompetencies.some((c) => c.id === 'telecom-oss-itsm'))
+  assert.ok(fit.matchedCompetencies.some((c) => c.id === 'ai-mcp-agents'))
+  assert.deepEqual(fit.unmatchedOrUnverifiedRequirements, ['Quantum Computing'])
+})
+
+test('mcp-server handles JSON-RPC 2.0 lifecycle, tools, resources, prompts, and errors', async () => {
+  const mcp = loadTsModule('lib/mcp-server.ts')
+
+  // 1. Initialize & protocol negotiation
+  const initRes = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'initialize',
+    params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } },
+  })
+  assert.equal(initRes.id, 1)
+  assert.equal(initRes.result.protocolVersion, '2025-06-18')
+  assert.equal(initRes.result.serverInfo.name, 'pablorodz')
+
+  // 2. Notification returns null (-> HTTP 202)
+  const notifRes = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    method: 'notifications/initialized',
+  })
+  assert.equal(notifRes, null)
+
+  // 3. Tools list & call
+  const toolsList = await mcp.handleMcpMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' })
+  assert.equal(toolsList.result.tools.length, 6)
+
+  const xrayCall = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    id: 3,
+    method: 'tools/call',
+    params: { name: 'get_project_xray', arguments: { id: 'gripm', lang: 'en' } },
+  })
+  const parsedXray = JSON.parse(xrayCall.result.content[0].text)
+  assert.equal(parsedXray.id, 'gripm')
+  assert.ok(parsedXray.adrs.length >= 4)
+
+  const expCall = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    id: 4,
+    method: 'tools/call',
+    params: { name: 'get_experience', arguments: { topic: 'BMC Helix', lang: 'en' } },
+  })
+  const parsedExp = JSON.parse(expCall.result.content[0].text)
+  assert.equal(parsedExp.count, 1)
+
+  // 4. Resources & Prompts
+  const resRead = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    id: 5,
+    method: 'resources/read',
+    params: { uri: 'pablorodz://screening' },
+  })
+  assert.match(resRead.result.contents[0].text, /100% Remote/)
+
+  const promptGet = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    id: 6,
+    method: 'prompts/get',
+    params: { name: 'recruiter_brief', arguments: { lang: 'es' } },
+  })
+  assert.equal(promptGet.result.messages.length, 1)
+
+  // 5. Method not found (-32601) and invalid params (-32602)
+  const unknownMethod = await mcp.handleMcpMessage({ jsonrpc: '2.0', id: 7, method: 'unknown/method' })
+  assert.equal(unknownMethod.error.code, -32601)
+
+  const badResource = await mcp.handleMcpMessage({
+    jsonrpc: '2.0',
+    id: 8,
+    method: 'resources/read',
+    params: { uri: 'pablorodz://does-not-exist' },
+  })
+  assert.equal(badResource.error.code, -32602)
+})
+
+test('proxy negotiates Accept: text/markdown on / and attaches Link discovery headers', () => {
+  const rewriteCalls = []
+  const proxyMod = loadTsModule('proxy.ts', {
+    'next/server': {
+      NextResponse: {
+        rewrite(url) {
+          const headers = new Map()
+          const res = {
+            type: 'rewrite',
+            url: String(url),
+            headers: {
+              set: (k, v) => headers.set(k, v),
+              get: (k) => headers.get(k),
+            },
+          }
+          rewriteCalls.push(res)
+          return res
+        },
+        next() {
+          const headers = new Map()
+          return {
+            type: 'next',
+            headers: {
+              set: (k, v) => headers.set(k, v),
+              get: (k) => headers.get(k),
+            },
+            cookies: { set() {} },
+          }
+        },
+      },
+    },
+  })
+
+  const makeUrl = (raw) => {
+    const u = new URL(raw)
+    u.clone = () => makeUrl(u.toString())
+    return u
+  }
+
+  // 1. Agent requesting Markdown on /
+  const mdRes = proxyMod.proxy({
+    nextUrl: makeUrl('https://pablorodz.vercel.app/'),
+    headers: new Headers({ accept: 'text/markdown', 'accept-language': 'es-AR' }),
+    cookies: { get: () => undefined },
+  })
+  assert.equal(mdRes.type, 'rewrite')
+  assert.equal(mdRes.url, 'https://pablorodz.vercel.app/llms-full.txt?lang=es')
+  assert.match(mdRes.headers.get('Link'), /\/llms\.txt/)
+
+  // 2. Normal browser request on /
+  const htmlRes = proxyMod.proxy({
+    nextUrl: makeUrl('https://pablorodz.vercel.app/'),
+    headers: new Headers({ accept: 'text/html' }),
+    cookies: { get: () => undefined },
+  })
+  assert.equal(htmlRes.type, 'next')
+  assert.match(htmlRes.headers.get('Link'), /\/mcp/)
+  assert.equal(htmlRes.headers.get('Vary'), 'Accept')
 })

@@ -163,6 +163,7 @@
     "kicker": "03 / Contact",
     "title": "Contact",
     "subtitle": "Available for remote architecture and product roles, as well as B2B freelance engagements.",
+    "connectAgent": "Connect AI Agent",
     "emailLabel": "Email",
     "copy": "Copy",
     "copied": "Copied",
@@ -202,6 +203,8 @@
     "versionLabel": "Release",
     "localTimeLabel": "Local Time",
     "releasesHeading": "Product Releases",
+    "agentAccessLabel": "Agent Access",
+    "agentAccessValue": "MCP + llms.txt",
     "liveLabel": "live",
     "sourceLabel": "Source on GitHub"
   },
@@ -266,7 +269,7 @@
             "step": "01",
             "title": "UI & Frictionless Capture",
             "sub": "Mobile-first PWA (375px) + Desktop",
-            "nodes": ["1-Line Parser (\"cafe 2500 mp\")", "PDF / CSV Import", "Privacy Curtain & Biometrics"]
+            "nodes": ["1-Line Parser (\"cafe 2500 card\")", "PDF / CSV Import", "Privacy Curtain & Biometrics"]
           },
           {
             "step": "02",
@@ -369,8 +372,33 @@
       "cvEn": "Download Resume - English (PDF)",
       "cvEs": "Download Resume - Spanish (PDF)",
       "openSpecs": "Open Site Specs",
+      "connectAgent": "Connect AI Agent (MCP / llms.txt)",
+      "connectAgentSub": "Claude Code, Antigravity, Cursor, Copilot, or any LLM",
       "copyEmail": "Copy email address",
       "copiedEmail": "Email copied to clipboard"
     }
+  },
+  "agentConnect": {
+    "kicker": "Agent Access · Read-Only · No Auth",
+    "title": "Connect AI Agent",
+    "dialogLabel": "Connect an AI agent or harness to pablorodz",
+    "subtitle": "Connect Claude Code, Antigravity, Cursor, Copilot, or any LLM directly to my verified profile, X-Rays, ADRs, and screening facts.",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "tabsLabel": "Agent connection methods",
+    "tabs": {
+      "claude": "Claude Code",
+      "ide": "Antigravity / IDE",
+      "llm": "Chat / LLM",
+      "curl": "CLI / API"
+    },
+    "claudeHint": "Run this once in your terminal to attach the remote Streamable HTTP MCP server:",
+    "ideHint": "Add this server entry to Antigravity, Cursor, or VS Code Copilot MCP config:",
+    "llmHint": "Paste this URL into ChatGPT, Claude, or Perplexity, or use the ready-made evaluation prompt:",
+    "curlHint": "Fetch Markdown directly via content negotiation or query the structured JSON API:",
+    "starterPromptLabel": "Starter evaluation prompt",
+    "starterPrompt": "Analyze Pablo Javier Rodriguez's profile from {url}/llms-full.txt (or via the pablorodz MCP server) and evaluate his fit for this role: [paste JD]. Highlight verified outcomes, architectural decisions, screening facts (remote, UTC-3, EN B2), and any gaps.",
+    "directEndpointsLabel": "Direct machine-readable endpoints"
   }
 }

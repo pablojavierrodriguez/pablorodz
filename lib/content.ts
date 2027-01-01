@@ -239,3 +239,163 @@ export const education = {
     'LeSS (Large-Scale Scrum) Practitioner',
   ],
 }
+
+// ─── RECRUITER SCREENING FACTS & SKILLS MATRIX ───────────────────────────────
+export interface RecruiterFacts {
+  workMode: { es: string; en: string }
+  hiringModels: { es: string[]; en: string[] }
+  availability: { es: string; en: string }
+  noticePeriod: { es: string; en: string }
+  location: {
+    country: string
+    timezone: string
+    overlap: { es: string; en: string }
+  }
+  languages: {
+    name: { es: string; en: string }
+    level: { es: string; en: string }
+    cefr: string
+  }[]
+  targetRoles: { es: string[]; en: string[] }
+  notLookingFor: { es: string[]; en: string[] }
+}
+
+export const recruiterFacts: RecruiterFacts = {
+  workMode: {
+    es: '100% Remoto',
+    en: '100% Remote',
+  },
+  hiringModels: {
+    es: [
+      'Cualquier modalidad de contratación mientras sea 100% remota (contractor global, EOR o relación de dependencia)',
+      'Freelance B2B selectivo por proyecto (arquitectura, workflows, integraciones y entrega end-to-end)',
+    ],
+    en: [
+      'Open to any hiring model as long as the role is 100% remote (global contractor, EOR, or direct full-time employment)',
+      'Selective project-based B2B freelance engagements (architecture, workflows, integrations, and end-to-end delivery)',
+    ],
+  },
+  availability: {
+    es: 'Abierto a conversaciones para roles remotos de arquitectura o producto técnico, y proyectos freelance B2B selectivos.',
+    en: 'Open to conversations for remote architecture or technical product roles, plus selective B2B freelance engagements.',
+  },
+  noticePeriod: {
+    es: 'Preaviso estándar (2 a 4 semanas) para roles full-time; disponibilidad selectiva para proyectos freelance B2B.',
+    en: 'Standard notice period (2-4 weeks) for full-time roles; selective availability for B2B freelance projects.',
+  },
+  location: {
+    country: 'Argentina',
+    timezone: 'America/Argentina/Buenos_Aires (ART, UTC-3)',
+    overlap: {
+      es: 'Solapamiento completo con EE. UU. y Américas; solapamiento parcial con Europa (mañana ART / tarde CET).',
+      en: 'Full working-hours overlap with US & Americas; partial overlap with Europe (ART morning / CET afternoon).',
+    },
+  },
+  languages: [
+    {
+      name: { es: 'Español', en: 'Spanish' },
+      level: { es: 'Nativo', en: 'Native' },
+      cefr: 'Native',
+    },
+    {
+      name: { es: 'Inglés', en: 'English' },
+      level: {
+        es: 'Intermedio Alto (B2) · Fluidez profesional escrita y oral',
+        en: 'Upper-Intermediate (B2) · Professional working proficiency (written & spoken)',
+      },
+      cefr: 'B2',
+    },
+  ],
+  targetRoles: {
+    es: [
+      'Solutions Architect',
+      'Integration Architect / Enterprise Architect',
+      'Technical Product Manager / Technical Product Owner',
+      'Product Architect / AI-Enabled Systems Architect',
+      'Consultoría y entrega B2B freelance (sistemas internos, workflows e integraciones)',
+    ],
+    en: [
+      'Solutions Architect',
+      'Integration Architect / Enterprise Architect',
+      'Technical Product Manager / Technical Product Owner',
+      'Product Architect / AI-Enabled Systems Architect',
+      'B2B freelance architecture & delivery (internal systems, workflows, and integrations)',
+    ],
+  },
+  notLookingFor: {
+    es: ['Roles presenciales o híbridos con asistencia obligatoria a oficina'],
+    en: ['Onsite-only or mandatory-office hybrid roles'],
+  },
+}
+
+export interface SkillGroup {
+  id: string
+  domain: { es: string; en: string }
+  skills: string[]
+  evidenceIds: string[]
+}
+
+export const skillsMatrix: SkillGroup[] = [
+  {
+    id: 'enterprise-architecture',
+    domain: {
+      es: 'Arquitectura de Soluciones e Integraciones Enterprise',
+      en: 'Solutions & Enterprise Integration Architecture',
+    },
+    skills: [
+      'System of Record (SoR) Boundaries',
+      'Event-Driven & Async Integrations',
+      'API-First Contracts & Idempotency',
+      'TM Forum ODA (Open Digital Architecture)',
+      'Enterprise EAM / ERP Decoupling (IBM MAS, SAP S/4HANA)',
+      'Architecture Decision Records (ADRs)',
+    ],
+    evidenceIds: ['solutions-architect', 'technical-product-owner', 'eam', 'oss'],
+  },
+  {
+    id: 'telecom-oss-itsm',
+    domain: {
+      es: 'Telecom OSS, ITSM y Operaciones a Escala',
+      en: 'Telecom OSS, ITSM & Operations at Scale',
+    },
+    skills: [
+      'BMC Helix ITSM & NetOps',
+      'Work Order Management (WOM) & Workforce Management (WFM)',
+      'Zero-Disruption Core Platform Migrations (3,500+ users)',
+      'ITSM Automation & Predictive AI Workflows',
+      'ITIL Foundation & PPO',
+    ],
+    evidenceIds: ['solutions-architect', 'technical-product-owner', 'process-analyst', 'oss'],
+  },
+  {
+    id: 'product-delivery',
+    domain: {
+      es: 'Product Management Técnico & Delivery',
+      en: 'Technical Product Management & Delivery',
+    },
+    skills: [
+      'Data-Driven Discovery & KPI Ownership',
+      'Technical Backlog Prioritization',
+      'Cross-Functional Alignment (Business, Engineering, Ops)',
+      'LeSS (Large-Scale Scrum) & Agile Delivery',
+      'UX & Process Redesign (FCR / AHT optimization)',
+    ],
+    evidenceIds: ['technical-product-owner', 'business-analyst-po', 'cto-processes', 'cablevision'],
+  },
+  {
+    id: 'software-ai-mcp',
+    domain: {
+      es: 'Ingeniería de Software, Local-First & Agentes IA (MCP)',
+      en: 'Software Engineering, Local-First & AI Agents (MCP)',
+    },
+    skills: [
+      'Model Context Protocol (MCP) Servers & Agent Harnesses',
+      'TypeScript, Node.js, React 18/19, Next.js 16, Vite',
+      'PostgreSQL, Supabase, Row-Level Security (RLS), RBAC',
+      'Local-First Architecture (IndexedDB, Outbox Sync, Git-backed SoR)',
+      'PWA & Capacitor Android Delivery',
+      'Deterministic CI Quality Gates & Automated Testing',
+    ],
+    evidenceIds: ['gripm', 'gripm-playbook', 'dom', 'c3admin'],
+  },
+]

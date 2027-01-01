@@ -55,10 +55,12 @@ export function ProductXRayModal() {
     window.addEventListener('pablorodz:open-xray', onOpen)
     window.addEventListener('pablorodz:open-specs', onOtherModal)
     window.addEventListener('pablorodz:open-palette', onOtherModal)
+    window.addEventListener('pablorodz:open-agent-connect', onOtherModal)
     return () => {
       window.removeEventListener('pablorodz:open-xray', onOpen)
       window.removeEventListener('pablorodz:open-specs', onOtherModal)
       window.removeEventListener('pablorodz:open-palette', onOtherModal)
+      window.removeEventListener('pablorodz:open-agent-connect', onOtherModal)
     }
   }, [])
 

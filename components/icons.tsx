@@ -148,3 +148,13 @@ export function ScanIcon({ size = 16, className, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function TerminalIcon({ size = 16, className, ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" className={className} {...baseProps} {...props}>
+      <rect x="2" y="3" width="12" height="10" />
+      <path d="M4.5 6.5L7 8.5L4.5 10.5" />
+      <path d="M8.5 10.5H11.5" />
+    </svg>
+  )
+}

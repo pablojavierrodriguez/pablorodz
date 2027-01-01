@@ -13,12 +13,17 @@ import {
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
+  TerminalIcon,
 } from '@/components/icons'
+import { openAgentConnect } from '@/components/agent-connect-modal'
 
 export function ContactSection() {
   const { lang } = useLanguage()
   const dict = getDictionary(lang).contact
   const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const linkedinPath = profile.links.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com/, '')
+  const githubPath = profile.links.github.replace(/^https?:\/\/(www\.)?github\.com/, '')
 
   const handleCopyEmail = async () => {
     try {
@@ -47,6 +52,14 @@ export function ContactSection() {
           </div>
 
           <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-2 font-mono text-xs shrink-0">
+            <button
+              type="button"
+              onClick={openAgentConnect}
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 sm:py-1.5 rounded-md border border-hairline-strong bg-surface-2 text-ink-primary hover:border-accent transition-colors cursor-pointer"
+            >
+              <TerminalIcon size={12} className="text-positive" />
+              <span>{dict.connectAgent}</span>
+            </button>
             <a
               href={profile.cv.en}
               download
@@ -123,7 +136,7 @@ export function ContactSection() {
                     className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
                   />
                   <span className="truncate">
-                    <span className="hidden sm:inline">linkedin.com</span>/in/pablojavierrodriguez
+                    <span className="hidden sm:inline">linkedin.com</span>{linkedinPath}
                   </span>
                 </p>
               </div>
@@ -149,7 +162,7 @@ export function ContactSection() {
                     className="text-ink-muted group-hover:text-accent transition-colors shrink-0"
                   />
                   <span className="truncate">
-                    <span className="hidden sm:inline">github.com</span>/pablojavierrodriguez
+                    <span className="hidden sm:inline">github.com</span>{githubPath}
                   </span>
                 </p>
               </div>

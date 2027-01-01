@@ -1,7 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
+const DISCOVERY_LINK_HEADER = [
+  '</llms.txt>; rel="describedby"; type="text/markdown"',
+  '</mcp>; rel="service"; type="application/json"',
+  '</api/profile>; rel="alternate"; type="application/json"',
+].join(', ')
+
+function prefersMarkdown(acceptHeader: string | null): boolean {
+  if (!acceptHeader) return false
+  const lower = acceptHeader.toLowerCase()
+  return lower.includes('text/markdown') || lower.includes('text/x-markdown')
+}
+
 export function proxy(request: NextRequest) {
-  const { searchParams } = request.nextUrl
+  const { pathname, searchParams } = request.nextUrl
   const urlLang = searchParams.get('lang')
   const cookieLang = request.cookies.get('lang')?.value
 
@@ -23,6 +35,19 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // Content negotiation for AI agents requesting Markdown directly from /
+  if (pathname === '/' && prefersMarkdown(request.headers.get('accept'))) {
+    const rewriteUrl = request.nextUrl.clone()
+    rewriteUrl.pathname = '/llms-full.txt'
+    if (resolvedLang === 'es') {
+      rewriteUrl.searchParams.set('lang', 'es')
+    }
+    const mdResponse = NextResponse.rewrite(rewriteUrl)
+    mdResponse.headers.set('Vary', 'Accept, Accept-Language')
+    mdResponse.headers.set('Link', DISCOVERY_LINK_HEADER)
+    return mdResponse
+  }
+
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-lang', resolvedLang)
 
@@ -31,6 +56,11 @@ export function proxy(request: NextRequest) {
       headers: requestHeaders,
     },
   })
+
+  if (pathname === '/') {
+    response.headers.set('Link', DISCOVERY_LINK_HEADER)
+    response.headers.set('Vary', 'Accept')
+  }
 
   // Keep cookie in sync so future reloads immediately have the preference
   if (cookieLang !== resolvedLang) {
@@ -46,6 +76,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|images|cv|favicon.ico|apple-icon|icon|opengraph-image|twitter-image|robots.txt|sitemap.xml).*)',
+    '/((?!api|mcp|llms\\.txt|llms-full\\.txt|\\.well-known|_next/static|_next/image|images|cv|favicon.ico|apple-icon|icon|opengraph-image|twitter-image|robots.txt|sitemap.xml).*)',
   ],
 }

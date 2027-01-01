@@ -9,6 +9,7 @@ import { getFallbackVersion } from '@/lib/live-stats'
 import { profile } from '@/lib/content'
 import pkg from '@/package.json'
 import { ArrowUpRightIcon, CloseIcon } from '@/components/icons'
+import { openAgentConnect } from '@/components/agent-connect-modal'
 import { lockBodyScroll, handleFocusTrapKeyDown } from '@/lib/modal-utils'
 
 const emptySubscribe = () => () => {}
@@ -76,10 +77,12 @@ export function SiteSpecsModal() {
     window.addEventListener('pablorodz:open-specs', onOpen)
     window.addEventListener('pablorodz:open-palette', onOtherModal)
     window.addEventListener('pablorodz:open-xray', onOtherModal)
+    window.addEventListener('pablorodz:open-agent-connect', onOtherModal)
     return () => {
       window.removeEventListener('pablorodz:open-specs', onOpen)
       window.removeEventListener('pablorodz:open-palette', onOtherModal)
       window.removeEventListener('pablorodz:open-xray', onOtherModal)
+      window.removeEventListener('pablorodz:open-agent-connect', onOtherModal)
     }
   }, [])
 
@@ -131,6 +134,12 @@ export function SiteSpecsModal() {
     {
       label: dict.localTimeLabel,
       value: `${mounted ? time : '--:--:--'} ART (UTC-3)`,
+    },
+    {
+      label: dict.agentAccessLabel,
+      value: dict.agentAccessValue,
+      opensAgentConnect: true,
+      accent: true,
     },
   ]
 
@@ -192,6 +201,18 @@ export function SiteSpecsModal() {
                   <span>{row.value}</span>
                   <ArrowUpRightIcon size={11} />
                 </a>
+              ) : row.opensAgentConnect ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleClose()
+                    openAgentConnect()
+                  }}
+                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-positive font-medium tabular-nums hover:underline cursor-pointer"
+                >
+                  <span>{row.value}</span>
+                  <ArrowUpRightIcon size={11} />
+                </button>
               ) : (
                 <span
                   className={
