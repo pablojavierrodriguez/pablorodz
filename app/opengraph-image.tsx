@@ -194,10 +194,10 @@ export default async function Image() {
             }}
           >
             <span style={{ fontSize: 20, fontWeight: 700, color: '#f4f4f5', marginBottom: '4px', fontFamily: 'monospace' }}>
-              B2B &amp; OSS
+              B2B &amp; SaaS
             </span>
             <span style={{ fontSize: 12, color: '#a1a1aa', lineHeight: 1.35 }}>
-              Enterprise integration &amp; SaaS
+              Enterprise integration &amp; systems
             </span>
           </div>
         </div>
